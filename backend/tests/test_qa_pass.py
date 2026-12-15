@@ -98,8 +98,8 @@ def test_validate_rejects_extras_on_covered_card_and_uncovered_without_extras():
 def test_open_questions_resolved_with_answers_and_q18_open():
     cfg = cards_mod.load_cards_file(CONFIG / "cards.yaml")
     oq = cfg["open_questions"]
-    assert set(oq) == {f"Q{i}" for i in range(1, 21)}
-    assert all(v["status"] == "resolved" and v["answer"] for k, v in oq.items() if k != "Q18")
+    assert {f"Q{i}" for i in range(1, 21)} <= set(oq)
+    assert all(v["status"] == "resolved" and v["answer"] for k, v in oq.items() if k not in ("Q18", "Q21", "Q22"))
     assert oq["Q18"]["status"] == "open"
 
 

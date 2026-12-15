@@ -80,9 +80,9 @@ export default function CardExplain({ explain, openAll }) {
                 {explain.citations.map((c, i) => (
                   <li key={i}>
                     <span className="nowrap">
-                      {c.external ? <a href={c.url} target="_blank" rel="noreferrer">{c.file}{c.date ? ' (' + c.date + ')' : ''}</a> : c.url ? <a href={c.url} target="_blank" rel="noreferrer">{c.date} @ {c.at}</a> : <span>{c.date} @ {c.at} <span className="muted">(no video link)</span></span>}
+                      {c.other_creator ? <span>{c.file} @ {c.at}{c.date ? ' (' + c.date + ')' : ''}</span> : c.external ? <a href={c.url} target="_blank" rel="noreferrer">{c.file}{c.date ? ' (' + c.date + ')' : ''}</a> : c.url ? <a href={c.url} target="_blank" rel="noreferrer">{c.date} @ {c.at}</a> : <span>{c.date} @ {c.at} <span className="muted">(no video link)</span></span>}
                     </span>{' '}
-                    "{c.en}" {c.external ? <span className="badge warn">not a transcript</span> : <span className="muted">· {c.file}</span>}
+                    "{c.en}" {c.other_creator ? <span className="badge warn" title="Unnamed second channel in Drive folder 2; not Shanghao">other creator, not Shanghao</span> : c.external ? <span className="badge warn">not a transcript</span> : <span className="muted">· {c.file}</span>}
                   </li>
                 ))}
               </ul>

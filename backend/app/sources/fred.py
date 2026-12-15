@@ -8,6 +8,7 @@ URL = ("https://api.stlouisfed.org/fred/series/observations?series_id={sid}&api_
 # id -> (fred series, label, unit, stale_days, decimals)
 FRED = {
     "fred_hy_oas": ("BAMLH0A0HYM2", "ICE BofA US High Yield OAS", "%", 6, 2),
+    "fred_bbb_oas": ("BAMLC0A4CBBB", "ICE BofA BBB US Corporate OAS", "%", 6, 2),
     "fred_ccc_oas": ("BAMLH0A3HYC", "ICE BofA CCC & lower OAS", "%", 6, 2),
     "fred_ig_oas": ("BAMLC0A0CM", "ICE BofA US Corporate (IG) OAS", "%", 6, 2),
     "fred_t10y2y": ("T10Y2Y", "10Y minus 2Y Treasury spread", "pp", 6, 2),
@@ -31,7 +32,7 @@ FRED = {
 }
 # Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
 # everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.
-FULL_HISTORY = {"fred_hy_oas", "fred_ccc_oas", "fred_ig_oas", "fred_term_premium", "fred_unrate", "fred_payems"}
+FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "fred_term_premium", "fred_unrate", "fred_payems"}
 FULL_START = "1990-01-01"
 SERIES = [(sid, lab, unit, st, dec, "FRED") for sid, (_f, lab, unit, st, dec) in FRED.items()]
 

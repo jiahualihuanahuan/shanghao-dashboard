@@ -56,6 +56,56 @@ def trailing_mean(s: Series, n: int = 3) -> Series:
     return [(s[i][0], sum(v for _, v in s[i - n + 1:i + 1]) / n) for i in range(n - 1, len(s))]
 
 
+MA_WINDOW = 200      # trading days of the moving average (second-creator tutorial uses 200)
+SLOPE_DAYS = 20      # slope = % change of the 200d average over this many trading days
+
+
+def _ma200(s: Series, n: int = MA_WINDOW) -> Series:
+    out, run = [], 0.0
+    for i, (d, v) in enumerate(s):
+        run += v
+        if i >= n:
+            run -= s[i - n][1]
+        if i >= n - 1:
+            out.append((d, run / n))
+    return out
+
+
+def ma200_zscore(s: Series, n: int = MA_WINDOW) -> Series:
+    """Z-score of the close versus its own n-day average: (close - MA) / stdev of the last n closes.
+    OUR implementation of the 'Z-Score' idea in the tutorial (the notebook code is not in the transcript)."""
+    out = []
+    for i in range(n - 1, len(s)):
+        w = [v for _, v in s[i - n + 1:i + 1]]
+        m = sum(w) / n
+        sd = (sum((x - m) ** 2 for x in w) / n) ** 0.5
+        if sd > 0:
+            out.append((s[i][0], (s[i][1] - m) / sd))
+    return out
+
+
+def ma200_slope(s: Series, n: int = MA_WINDOW, k: int = SLOPE_DAYS) -> Series:
+    """% change of the n-day average over the last k days ('slope of the 200-day line'; deep red = falling)."""
+    ma = _ma200(s, n)
+    return [(ma[i][0], 100.0 * (ma[i][1] / ma[i - k][1] - 1.0)) for i in range(k, len(ma))]
+
+
+def net_liquidity(walcl_m: Series, tga_bn: Series, rrp_bn: Series) -> Series:
+    """Fed net liquidity ($bn) = Fed total assets - Treasury General Account - overnight reverse repo, on each weekly
+    WALCL date using the latest TGA / RRP value on or before it (formula explained in the second-creator liquidity video)."""
+    import bisect
+
+    def at(s, d):
+        i = bisect.bisect_right([x[0] for x in s], d) - 1
+        return s[i][1] if i >= 0 else None
+    out = []
+    for d, v in walcl_m:
+        t, r = at(tga_bn, d), at(rrp_bn, d)
+        if t is not None and r is not None:
+            out.append((d, v / 1000.0 - t - r))
+    return out
+
+
 CORR_WINDOW = 60  # observations (trading days) in the rolling Brent / 10Y correlation
 
 
@@ -113,6 +163,14 @@ DERIVED = {
     "spx_drawdown_pct": ("S&P 500 drawdown from 52w high", "%", 1, 4, "Yahoo (unofficial)", ["yh_spx"],
                          lambda s: _drawdown(s.get("yh_spx") or [])),
     "sox": ("PHLX Semiconductor index", "idx", 0, 4, "Yahoo (unofficial)", ["yh_sox"], lambda s: s.get("yh_sox") or []),
+    "spx_z200": ("S&P 500 Z-score vs its 200-day average", "z", 2, 5, "Yahoo (calculated)", ["yh_spx"],
+                 lambda s: ma200_zscore(s.get("yh_spx") or [])),
+    "spx_ma200_slope": ("S&P 500 200-day average slope (% over 20 days)", "%", 2, 5, "Yahoo (calculated)", ["yh_spx"],
+                        lambda s: ma200_slope(s.get("yh_spx") or [])),
+    "fed_net_liquidity": ("Fed net liquidity (assets - TGA - reverse repo)", "$bn", 0, 14, "FRED / Treasury (calculated)",
+                          ["fred_walcl", "tga_open", "fred_rrp"],
+                          lambda s: net_liquidity(s.get("fred_walcl") or [], s.get("tga_open") or [], s.get("fred_rrp") or [])),
+    "bbb_oas": ("US BBB corporate OAS", "%", 2, 6, "FRED", ["fred_bbb_oas"], lambda s: s.get("fred_bbb_oas") or []),
     "hy_oas": ("US HY OAS", "%", 2, 6, "FRED", ["fred_hy_oas"], lambda s: s.get("fred_hy_oas") or []),
     "ccc_oas": ("CCC & lower OAS", "%", 2, 6, "FRED", ["fred_ccc_oas"], lambda s: s.get("fred_ccc_oas") or []),
     "ig_oas": ("US IG OAS", "%", 2, 6, "FRED", ["fred_ig_oas"], lambda s: s.get("fred_ig_oas") or []),

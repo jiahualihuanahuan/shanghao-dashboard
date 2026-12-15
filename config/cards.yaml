@@ -101,6 +101,14 @@ open_questions:
     question: 'Oil-vs-rates link (new card): he says the 10Y has been tied to crude and diesel since the war began, but gives no correlation level. TBD unless you want a rolling-correlation alert.'
     status: resolved
     answer: 'Research default: rolling 60-day correlation of daily changes, no alert (the link has faded since October).'
+  Q21:
+    question: 'Drive folder 2 (586 .srt) has no channel name in its files. Which creator is it? It is NOT Shanghao: no ''Shanghao''/''市场概述'' titles, different style (daily ''复盘'', member programme, retail trading). Should its views stay labelled ''other creator, unnamed''?'
+    status: open
+    answer: 'Open: needs Jenny to name the channel (or confirm it stays unnamed). Until then every citation from it is labelled ''other creator, not Shanghao''.'
+  Q22:
+    question: The 200-day Z-score/slope cards use our own definitions (Z = (close - 200d mean)/stdev of last 200 closes; slope = % change of the 200d mean over 20 days) because the tutorial's code is not in the transcript. Accept, and what alert level (tutorial default for deeply oversold is Z <= -1.5)?
+    status: open
+    answer: 'Open: levels left TBD (null).'
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -216,6 +224,12 @@ cards:
       at: 00:22:52
       zh: 你不是不应该看30年看10年但是呢10年期利率本身的变化并没有
       en: '...you should not look at the 30Y, look at the 10Y.'
+    - external: true
+      other_creator: true
+      file: 30年期国债飙到金融危机前夕高位！美股受得了吗？
+      at: 00:00:18
+      zh: 长端的利率已经是来到了5%以上了 非常大的一个压力
+      en: Long-end yields are above 5%, a big pressure; the whole curve has shifted up in parallel since the start of the year and 20Y/30Y rose more than short bonds.
     open_questions:
     - Q1
   curve:
@@ -239,6 +253,12 @@ cards:
       at: 00:02:12
       zh: 整个利率应该变得steep就是变得更陡termpremium要变高而
       en: The whole curve should become steeper; term premium should rise rather than fall.
+    - external: true
+      other_creator: true
+      file: 100%胜率经济衰退指标：国债收益率曲线 (Treasuries Yield Curve)
+      at: 00:15:23
+      zh: 每一次这个inverted yield curve发生之后没有一次这个美国的经济是没有进入衰退的目前这个指标的胜率是100%
+      en: After every inverted yield curve (10Y minus 2Y below zero) the US economy has entered a recession; the signal's record is 100%, but it is a fever sign, not a timetable.
     open_questions:
     - Q1
   move:
@@ -417,6 +437,12 @@ cards:
       at: 00:09:54
       zh: fci其实不是很好这但不光看这个包括看呃liquidity的
       en: The FCI is still not good; credit spreads have not fully recovered either.
+    - external: true
+      other_creator: true
+      file: 流动性危机？目前还没有，但是不要放松警惕！
+      at: 00:14:59
+      zh: 不管是这个NFCI还是刚才的OFR他都告诉我的是现在整体市场的状态是一个宽松的这样的一种状态
+      en: Both NFCI and the OFR index say financial conditions are loose despite QT; below zero = loose, and they return above zero when a crisis hits.
     open_questions:
     - Q13
   hy:
@@ -440,6 +466,12 @@ cards:
       at: 00:15:59
       zh: 越是边缘的越是风险大的影响越大美国CCC的影响最大然后IG的其实影响不是
       en: The more marginal and risky, the bigger the impact; US CCC is hit most.
+    - external: true
+      other_creator: true
+      file: 通胀爆表，美股却V型反转：AI债的恐慌，会不会传染到整个美股？
+      at: 00:12:46
+      zh: 如果我们把这些垃圾债都打包看一个综合指数的话最近这一段时间有一些上涨
+      en: The packaged junk-bond index rose recently but is not extreme versus April 2025; watch whether the lowest tiers' rise spreads up the ladder.
     open_questions:
     - Q3
     bands:
@@ -470,6 +502,12 @@ cards:
       at: 00:03:05
       zh: 因为newcloud都被列入成CCC所以newcloudnewcloud很多债
       en: New clouds are classed as CCC, so many of their bonds have problems at the same time.
+    - external: true
+      other_creator: true
+      file: AI借钱，真的借爆了吗？
+      at: 00:04:11
+      zh: CCC这边的这个所谓的利率或者说这个spread呢是来到了接近13%
+      en: 'The CCC spread is close to 13%: fear exists but is concentrated in BBB/CCC and below, not across the credit ''building''.'
     open_questions:
     - Q3
     bands:
@@ -499,6 +537,12 @@ cards:
       at: 00:16:15
       zh: 这些csp的发债基本上结束了从八九月份就结束了就差不多发了差不多两千五
       en: Hyperscaler (CSP) bond issuance basically finished by Aug-Sep.
+    - external: true
+      other_creator: true
+      file: AI借钱，真的借爆了吗？
+      at: 00:02:36
+      zh: 这边的这个3B评级呢现在是1.05讲的是这个spread
+      en: A BBB-rated borrower pays the 10Y Treasury (about 5.1%) plus about 1.05 of spread, i.e. about 6.15%.
     open_questions:
     - Q3
     bands:
@@ -567,6 +611,12 @@ cards:
       url: https://bidclub.ai/e/shanghaojin-2026-12-15
       en: He mentions CoreWeave and Nebius short interest of about 25-30% and that CoreWeave's recent financing is GPU-backed.
       date: '2026-12-15'
+    - external: true
+      other_creator: true
+      file: AI借钱，真的借爆了吗？
+      at: 00:00:03
+      zh: AI借钱去搞AI是不是已经借到爆了
+      en: Asks whether AI is borrowing too much to fund AI; the same week IG corporate bonds (LQD) rose, so he does not see a general debt crisis.
     open_questions:
     - Q12
   ff:
@@ -720,6 +770,12 @@ cards:
       at: 00:15:25
       zh: 通胀这个东西它是有滞后性的对于油价也有滞后性对于关税也有滞后性对于房
       en: Inflation lags oil, tariffs and housing; leading indicators should show it easing in Q1.
+    - external: true
+      other_creator: true
+      file: 30年数据揭秘：石油，通胀，美股之间真正的危险信号
+      at: 00:14:42
+      zh: 这个甜点其实就是在于4%以及以下的这样的一些空间里面
+      en: Stocks' 'sweet spot' is CPI inflation at or below 4% (very high below 1%); he finds the macro backdrop supportive of the bull trend.
     open_questions:
     - Q13
   ccpi:
@@ -874,6 +930,13 @@ cards:
       at: 00:01:33
       zh: S&P的合理的价位4000到4800那极端情况下可能会击穿那么如果说没有你把这
       en: In a 1-2 quarter recession the fair S&P price would be 4000-4800 (April 2025 tariff scenario).
+    - external: true
+      other_creator: true
+      file: 纳斯达克跌破200日均线！三个关键价格区间！回撤还是崩盘？
+      at: 00:00:14
+      zh: 纳斯达克100指数这边呢如果我看一下的话它其中有79个股票是跌的只有22个是涨的整体在这个趋势方面今天我们也看到的是跌破了200日的均线
+      en: '2026-03-20: Nasdaq-100 and S&P 500 closed below their 200-day averages with new lows (S&P low 6473.52); he calls the 8.5% pullback a normal correction, not a crash.'
+      date: '2026-03-20'
     open_questions:
     - Q7
   dd:
@@ -1079,6 +1142,12 @@ cards:
       at: 00:11:41
       zh: 明年降10%后年降30%到40%但是这个可能并不完全是
       en: The market prices capex -10% next year and -30% in 2028, which may not be true.
+    - external: true
+      other_creator: true
+      file: MSFT资本支出大降？META暴增百亿！GOOG⧸AMZN继续砸钱！
+      at: 00:03:12
+      zh: Capital expenditure这个话题资本支出的话题现在基本上是主导这个市场价格变化的这样的一种话题
+      en: Capex is the topic that now dominates price moves; Google's quarterly capex rose about 107% y/y to roughly $35.7bn (Q1 2026).
     open_questions:
     - Q13
   aicapex:
@@ -1130,6 +1199,12 @@ cards:
       at: 00:37:14
       zh: 油价缓解之后对这个流动性二阶的影响间接影响是非常正面的他只是不是直接直接的什
       en: As oil eases, the second-order effect on liquidity is very positive.
+    - external: true
+      other_creator: true
+      file: 2026下半场机构前瞻：通胀，大科技资本支出，资产配置
+      at: 00:01:28
+      zh: 这个油价每涨10块钱的时候它就能给这个通胀贡献30个basis point到35个basis point
+      en: 'JPMorgan citing a Fed survey: each +$10 on oil adds about 30-35bp to inflation; a $40 rise is about +1pp (a different rule of thumb from Shanghao''s).'
     open_questions:
     - Q11
   crack:
@@ -1501,3 +1576,115 @@ cards:
       en: Hedge-fund long/short ratio is at its 10-year low (most short positioning).
     open_questions:
     - Q10
+  bbb:
+    coverage: not_covered
+    new_card: true
+    added_in: transcript-pass-2
+    attribution: 'Not Shanghao''s view: an idea from a second, unnamed creator (Drive folder 2, files below). Shanghao is not on record about the BBB tier.'
+    measures: 'ICE BofA BBB US corporate option-adjusted spread (FRED BAMLC0A4CBBB): the extra yield the lowest investment-grade tier pays over Treasuries.'
+    how_to_read: 'Rising BBB spreads mean stress has reached the investment-grade edge (where Oracle/Meta-type borrowers sit). Read it together with the HY and CCC cards: stress usually starts at CCC and climbs the ladder.'
+    his_view: 'Not discussed by Shanghao. The second creator (not Shanghao) ranks credit by rating (''a building with leaks on the lower floors''): BBB around 1.05 over Treasuries was not alarming while CCC was near 13%.'
+    direction: Widening = bearish; stable BBB with only CCC wide = contained.
+    thresholds:
+    - name: Level TBD (percentile bands are shown instead)
+      value: null
+      unit: '%'
+    bands:
+      series: bbb_oas
+      percentiles:
+      - 50
+      - 75
+      - 90
+      - 95
+    citations:
+    - external: true
+      other_creator: true
+      file: AI借钱，真的借爆了吗？
+      at: 00:02:36
+      zh: 这边的这个3B评级呢现在是1.05讲的是这个spread
+      en: A BBB-rated borrower pays the 10Y Treasury (about 5.1%) plus about 1.05 of spread.
+    - external: true
+      other_creator: true
+      file: 通胀爆表，美股却V型反转：AI债的恐慌，会不会传染到整个美股？
+      at: 00:09:35
+      zh: 首先我们看这个US Corporate这个等级就是所谓的Investment Grade对吧那这个方面的利差它没有说涨很多
+      en: Investment-grade spreads have not risen much and are not above April 2025; the tiers below (BB, B, CCC) widened more.
+    open_questions:
+    - Q21
+  net_liq:
+    coverage: not_covered
+    new_card: true
+    added_in: transcript-pass-2
+    attribution: 'Not Shanghao''s formula: from a second, unnamed creator (Drive folder 2). Shanghao follows TGA, reverse repo and the Fed balance sheet separately (see their cards).'
+    measures: Fed net liquidity in $bn = Fed total assets (WALCL) - Treasury General Account - overnight reverse repo, computed on each weekly WALCL date from free FRED/FiscalData series.
+    how_to_read: Rising = more reserves/liquidity in the system (supportive of risk assets); falling = draining (TGA rebuild, QT). It is one gauge, not a signal on its own.
+    his_view: Not discussed by Shanghao as a single number. The second creator explains the formula and notes financial-conditions indices still look loose despite QT.
+    direction: Rising = bullish liquidity; falling = bearish liquidity.
+    thresholds:
+    - name: Level TBD
+      value: null
+      unit: $bn
+    citations:
+    - external: true
+      other_creator: true
+      file: 流动性危机？目前还没有，但是不要放松警惕！
+      at: 00:16:41
+      zh: 首先从这个Total Assets开始用它减去刚才的这个TGA再减去现在我们看的这个Reverse Repo你就能得到这个美联储的Fed Net Liquidity
+      en: Start from Fed total assets, subtract the TGA and the reverse repo to get Fed net liquidity.
+    open_questions:
+    - Q21
+  spx_z200:
+    coverage: not_covered
+    new_card: true
+    added_in: transcript-pass-2
+    attribution: 'Not Shanghao''s method: from a second, unnamed creator''s tutorial (Drive folder 2). The calculation here is our own implementation of the idea.'
+    measures: How far the S&P 500 close is from its own 200-day average, in standard deviations of the last 200 closes ((close - 200d mean) / stdev). Our implementation; the tutorial's notebook code is not in the transcript.
+    how_to_read: Very negative = stretched below the average (mean reversion favours buyers); very positive = stretched above it (favours sellers).
+    his_view: Not discussed by Shanghao. The second creator (not Shanghao) prefers buying when the Z-score is deeply negative and the 200-day slope is flattening toward zero.
+    direction: Deeply negative = oversold (potentially bullish); extreme positive = overbought (potentially bearish).
+    thresholds:
+    - name: 'Alert level TBD: the tutorial''s tool defaults to -1.5 for ''deeply oversold'' (a tool default, not a stated rule)'
+      value: null
+      unit: z
+    citations:
+    - external: true
+      other_creator: true
+      file: 200日均线斜率与Z-Score模版教程
+      at: 00:05:15
+      zh: 想把这个deeply oversold它的定义是低于1.5个z-square
+      en: The tool defines 'deeply oversold' as below -1.5 Z; change the 200 to 60 days if you prefer.
+    - external: true
+      other_creator: true
+      file: 200日均线斜率与Z-Score模版教程
+      at: 00:08:41
+      zh: 我希望Zscore是深红色非常低的这样的一种情况
+      en: 'As a buyer he wants a very low Z-score: mean reversion then works for the long side; a very high one is a reason to sell.'
+    open_questions:
+    - Q22
+  spx_slope200:
+    coverage: not_covered
+    new_card: true
+    added_in: transcript-pass-2
+    attribution: 'Not Shanghao''s method: from a second, unnamed creator''s tutorial (Drive folder 2). Our own implementation (percent change of the 200-day average over 20 trading days).'
+    measures: 'Slope of the S&P 500''s 200-day average: percent change of the average over the last 20 trading days.'
+    how_to_read: Negative and getting more negative = trend deteriorating; negative but rising toward 0 = the downtrend is losing force, which the creator prefers for entries; positive = uptrend.
+    his_view: Not discussed by Shanghao. The second creator (not Shanghao) looks for a slope that has been deep red (negative) and is now flattening to about 0, where a stop-loss is easy to place.
+    direction: Flattening from negative to 0 = improving; accelerating negative = bearish.
+    thresholds:
+    - name: Level TBD
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: 200日均线斜率与Z-Score模版教程
+      at: 00:06:18
+      zh: 如果已经出现深红色往下走的情况现在的200日均线坡度是接近于0还是一个越来越加速的这样的一种负值
+      en: If the slope is already deep red and falling, check whether it is approaching 0 or accelerating more negative; buyers prefer a slope turning from negative to 0.
+    open_questions:
+    - Q22
+other_sources:
+- name: Second creator (unnamed, NOT Shanghao)
+  drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv
+  files: 586
+  note: 'Retail US-stock daily-review channel (style: welcome back to my show, let''s review; member programme; small-account trading challenge). No channel name in the files. Views from it are always labelled other creator and are never presented as Shanghao''s.'

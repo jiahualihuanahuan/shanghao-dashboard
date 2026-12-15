@@ -108,7 +108,10 @@ def validate(cfg: dict, chart_ids: set, video_dates: set, drive_only_dates: set 
             errs.append(f"{cid}: {c.get('coverage')} card needs at least one citation")
         for ct in c.get("citations") or []:
             if ct.get("external"):
-                if not (ct.get("url") and ct.get("en") and ct.get("file")):
+                if ct.get("other_creator"):      # Drive transcript of another channel: no public link, file + time instead
+                    if not (ct.get("file") and ct.get("en") and ct.get("at")):
+                        errs.append(f"{cid}: other-creator citation needs file, at and en")
+                elif not (ct.get("url") and ct.get("en") and ct.get("file")):
                     errs.append(f"{cid}: external citation needs url, file (source label) and en")
                 continue
             if ct.get("date") not in video_dates | set(drive_only_dates):
