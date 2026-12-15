@@ -24,6 +24,8 @@ FRED = {
     "fred_brent": ("DCOILBRENTEU", "Brent spot (EIA via FRED)", "USD/bbl", 7, 2),
     "fred_jp10y": ("IRLTLT01JPM156N", "Japan 10Y govt yield (OECD, monthly)", "%", 75, 2),
     "fred_usd_broad": ("DTWEXBGS", "Broad trade-weighted USD", "idx", 7, 2),
+    # NY Fed ACM 10Y term premium (daily, lags a few days). Added for the transcript-review card "term_premium".
+    "fred_term_premium": ("THREEFYTP10", "NY Fed ACM 10Y term premium", "%", 8, 2),
 }
 SERIES = [(sid, lab, unit, st, dec, "FRED") for sid, (_f, lab, unit, st, dec) in FRED.items()]
 

@@ -3,6 +3,7 @@ import { api } from './api'
 import ChartCard from './components/ChartCard'
 import { AlertsPanel, NotesFeed, Overview, SourcesTable, ViewPanel } from './components/Views'
 import StancePanel from './components/Stance'
+import OpenQuestions from './components/OpenQuestions'
 
 const REFRESH_MS = 60_000
 
@@ -16,6 +17,8 @@ export default function App() {
   const [tick, setTick] = useState(0)
   const [health, setHealth] = useState(null)
   const [error, setError] = useState(null)
+  // expand every card's explanation; also via ?explain=1 in the URL (handy for screenshots/sharing)
+  const [explainAll, setExplainAll] = useState(new URLSearchParams(window.location.search).get('explain') === '1')
 
   const load = useCallback(async () => {
     try {
@@ -34,6 +37,7 @@ export default function App() {
     { id: 'stance', title: 'Shanghao stance' },
     { id: 'view', title: 'Shanghao view' },
     { id: 'notes', title: 'Notes feed' },
+    { id: 'questions', title: 'Open questions' },
     { id: 'alerts', title: `Alerts${alerts && alerts.triggered_count ? ` (${alerts.triggered_count})` : ''}` },
     { id: 'sources', title: 'Sources' },
   ]
@@ -52,6 +56,9 @@ export default function App() {
           {health && <span className="badge muted" title="Episodes transcribed / total">transcripts {health.transcripts.transcribed}/{health.transcripts.total}</span>}
           {health && <span className={'badge ' + (health.fred_key ? 'ok' : 'warn')}>{health.fred_key ? 'FRED key set' : 'add FRED key'}</span>}
           {alerts && <span className={'badge ' + (alerts.triggered_count ? 'bad' : 'ok')}>{alerts.triggered_count} alerts</span>}
+          <label className="badge muted pointer" title="Open the plain-English explanation on every card">
+            <input type="checkbox" checked={explainAll} onChange={(e) => setExplainAll(e.target.checked)} /> explain all cards
+          </label>
           {error && <span className="badge bad">API: {error}</span>}
         </div>
       </header>
@@ -65,12 +72,13 @@ export default function App() {
         {panel && (
           <div>
             <div className="small muted topic">{panel.topic} · {panel.topic_name}</div>
-            <div className="grid">{panel.charts.map((c) => <ChartCard key={c.id} chart={c} tick={tick} />)}</div>
+            <div className="grid">{panel.charts.map((c) => <ChartCard key={c.id} chart={c} tick={tick} explainAll={explainAll} />)}</div>
           </div>
         )}
         {tab === 'stance' && <StancePanel />}
         {tab === 'view' && <ViewPanel />}
         {tab === 'notes' && <NotesFeed />}
+        {tab === 'questions' && <OpenQuestions />}
         {tab === 'alerts' && <AlertsPanel alerts={alerts} history={history} />}
         {tab === 'sources' && ov && <SourcesTable rows={ov.sources} />}
       </main>

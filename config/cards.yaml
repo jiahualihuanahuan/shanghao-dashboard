@@ -1,0 +1,788 @@
+# Per-card explanations for the dashboard (the ONE editable file for card metadata).
+#
+# Keys under `cards:` are the chart ids in backend/app/panels.py. The backend serves this file at /api/cards and
+# merges it into /api/panels; the UI shows it under "What this means" on every card. Edit freely, then restart (or
+# POST /api/alerts/reload) - no code change needed.
+#
+# Fields per card
+#   coverage      covered | partial | not_covered   (how much of the transcripts talk about this indicator)
+#   measures      what the number is
+#   how_to_read   plain-English reading guide
+#   his_view      what Shanghao Jin says, in English, honestly stating "not discussed" where he does not
+#   direction     which direction he treats as bullish / bearish (omit if he never said)
+#   thresholds    list of {name, op, value, unit, as_of, direction, note}. value: null  =>  UI shows "threshold TBD".
+#                 NEVER invent a number: if the transcripts do not give one, leave it null and add an open question.
+#   citations     {date, file, at, zh, en}: episode date, Google Drive transcript file name, approx. hh:mm:ss in that
+#                 file's .srt, a short Chinese excerpt (ASR text, may contain errors) and an English rendering.
+#   open_questions ids into the `open_questions:` list below.
+#
+# Built from the 91 Whisper transcripts in Jenny's Drive folder 1kUKzfhgm06mk0o_RO0uS9U9zjHJMOT5c (episodes
+# 2024-05-28 .. 2026-12-08). Transcripts themselves are NOT in this repo. ASR can garble finance terms.
+as_of: "2026-12-15"
+transcripts: "91 episodes, Drive folder 1kUKzfhgm06mk0o_RO0uS9U9zjHJMOT5c; latest episode 2026-12-08"
+
+open_questions:
+  Q1: "US 10Y levels: he gave different levels in different regimes - 4.0% floor and 4.2% fair value (late 2025), 4.6% 'dangerous' only when 10Y vol rises with it (2026-05), ~4.75% 'too pessimistic' (2026-08), 5.5% as a possible next convexity-hedging trigger (2026-10). Which of these should the dashboard treat as the CURRENT threshold? (The existing alert us10y_ge_4_6 ships disabled for this reason.)"
+  Q2: "Rate volatility: he says 'rate vol rising' is the key risk but never gives a MOVE number or a 6m10y swaption-vol level. MOVE is only a proxy. What MOVE level (or % rise over what window) should count as 'rising'?"
+  Q3: "Credit spreads (HY, CCC, IG OAS): he talks about CCC 'blowing out' and spreads widening but gives no numeric levels in the transcripts. Do you want numeric levels (from you or from history), or leave them as TBD?"
+  Q4: "Unemployment rate: transcripts give 4.6-4.7% (2025-07-02, market positioned for >4.5%), 'above 4.6% by Q3 2026' (2026-03-24) and 4% only as what OTHER people think triggers cuts (2024-06-07). The existing alert unrate_ge_4 says 'he said ~4% makes Fed cuts likely' - the 2024-06-07 episode does not say that (he calls non-farm payrolls the tier-one data and says the 4% print is noisy). Keep, reword or remove that alert, and which level is current?"
+  Q5: "Non-farm payrolls: 120k (2024-06-07, 'growth focus' threshold quoting Goldman) and 125k (2024-06-11), <120k = weak trend and <80k = Fed worries about jobs more than inflation (2025-07-08). Are these still valid in 2026 (immigration, AI-sensitive jobs), and are they 3-month averages or single prints?"
+  Q6: "Fed funds / hikes: since 2026-09 he expects the Fed to hike and says ~100bp of hikes are already priced (2026-12-01/08). That number comes from fed-funds futures (CME FedWatch has no free API). Should we show it as a manual input, or skip?"
+  Q7: "S&P 500 forward P/E: he cites 23-24x (bull-market peak), ~20x ('multiple stays compressed') and 18x (2026-11-03 low). Alerts currently use 18 and 23. Which are the intended levels, and what free source should feed this manual input?"
+  Q8: "VIX: he says ~18 is still 'historically low' (2026-07-21) and that VIX would need 45-50 to push the semis 'seesaw' down (2026-08-04) - both are observations, not alert rules. Confirm if either should be a threshold. VIX term structure, SKEW and put/call are NOT discussed anywhere - keep, hide or relabel those cards?"
+  Q9: "Dealer gamma: he says negative gamma amplifies moves (Goldman chart), but gives no level. Our GEX is a rough estimate with different units. Is 'below zero' the right line, and do you trust this estimate enough to show it?"
+  Q10: "Positioning: his numbers (CTA/systematic sold ~$250bn in a month, ~$40bn left to sell; hedge-fund long/short ratio at a 10-year low, ~1.5 mentioned; prime-book net/gross leverage) come from Goldman/prime-broker data (paid). The CFTC COT cards are only a loose proxy. Add a manual-input card for these?"
+  Q11: "Oil and diesel crack: he gives scenario numbers (oil ~105 in 2026-05; 120-150 if the Hormuz disruption lasts 1-2 months) but no rule, and no crack level. Which numbers, if any, should be thresholds?"
+  Q12: "CoreWeave: the stock is never named in the 91 transcripts - he talks about 'new cloud' (neocloud) credit rated CCC and GPU-backed loans. Keep CoreWeave as the equity proxy, swap for another proxy (e.g. HY/CCC OAS), or drop the card?"
+  Q13: "Cards with no transcript coverage (SOFR, SOFR p99 spread, VIX/VIX3M ratio, put/call, Nikkei, yen COT, bitcoin COT, COT asset managers; TGA/RRP only in passing): keep as 'not discussed', move to a hidden 'extras' group, or remove?"
+  Q14: "The Drive folder has two episodes newer than config/videos.csv (2026-12-01 titled '市场概率2026年12月1日' and 2026-12-08). They have no YouTube ids, so citations to them have no deep link. Please give the ids (or add rows to videos.csv)."
+  Q15: "Timestamps in citations come from the Whisper .srt files in your Drive folder (hh:mm:ss). I have not checked them against the YouTube player; they may drift by seconds. Is that acceptable?"
+  Q16: "config/stance.yaml was written before the 2026-12-01 and 2026-12-08 episodes (Fed hike on 2026-12-09, financial-conditions recovery, systematic selling). Should I update it?"
+  Q17: "ASR garble: on 2025-11-25 he lists funding gauges ('not only TGA... reverse repo... 'collegial landing rate'') - the third term is mis-transcribed (collateral / SRF?). What is it? It may be a liquidity indicator worth a card."
+  Q18: "Style: your standing rule says web apps follow the Northyard style (/workspace/design/northyard-style.md) but that file is not on the box, so I kept the repo's existing dark theme. Share the guide if you want a restyle."
+  Q19: "Term premium (new card): he calls a rising term premium 'inevitable' (2026-11-10) but gives no level. TBD unless you want one."
+  Q20: "Oil-vs-rates link (new card): he says the 10Y has been tied to crude and diesel since the war began, but gives no correlation level. TBD unless you want a rolling-correlation alert."
+
+proposals:   # indicators he stresses that are NOT built (no free source, or not stressed enough)
+  - name: "Goldman Sachs Financial Conditions Index (GS FCI)"
+    why: "He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute."
+    evidence: "2026-08-04 'FCI: up is bad, down is good'; 2026-12-01 'the FCI is still not good'"
+  - name: "Rate-volatility swaption surface (3m10y / 6m10y)"
+    why: "He watches 6m10y swaption vol directly; no free feed. MOVE is only a proxy."
+    evidence: "2026-10-06 'three-month-ten-year and six-month-ten-year'"
+  - name: "Hedge-fund long/short ratio and prime-book net/gross leverage"
+    why: "He calls positioning 'very empty' using Goldman prime-broker data (paid). No free equivalent; CFTC COT is only a loose proxy."
+    evidence: "2026-11-03 'long/short ratio at a 10-year low'; 2026-09-29 and 2026-08-04 prime book 95%"
+  - name: "CTA / systematic / vol-control dollar flows"
+    why: "He quotes $ billions sold or still to sell (e.g. $250bn sold, ~$40bn left); these are bank-research estimates, not public data."
+    evidence: "2026-12-08 'sold $250bn in the past month'; 2026-03-24 'sold $78bn in a week'"
+  - name: "Sovereign and corporate CDS (France, Europe, US, neoclouds)"
+    why: "He reads CDS as a liquidity gauge (Nov-Dec 2026) but CDS quotes are paid data."
+    evidence: "2026-11-10 'CDS of France and several European countries... look not good'"
+  - name: "Fed-funds futures / CME FedWatch hike pricing"
+    why: "'~100bp of hikes priced' (Dec 2026); there is no free official API for the implied path."
+    evidence: "2026-12-01 'the market now prices 100bp of hikes'"
+  - name: "Banks and financials (XLF / KRE, free via Yahoo)"
+    why: "He says he is most pessimistic on banks and financials (2026-11-10) but mainly on political/regulatory grounds mentioned once; not clearly a recurring indicator, so not built."
+    evidence: "2026-11-10 'banks and financial companies are what I find dangerous'"
+  - name: "Shelter / rent inflation (FRED CUSR0000SAH1)"
+    why: "He cites falling rents as a lagging disinflation driver (2026-09-29, 12-08) but gives no level; not stressed enough as an indicator."
+    evidence: "2026-09-29 'rent keeps falling'; 2026-12-08 'inflation lags rental and housing'"
+  - name: "Forward P/E live feed"
+    why: "Already a manual-input card; he cites it often but forward P/E needs paid consensus data."
+    evidence: "2026-11-03 '23x to 18x'"
+
+cards:
+  us10y:
+    coverage: covered
+    measures: "Yield on the 10-year US Treasury note: the benchmark long-term borrowing rate (live delayed value, Treasury par yield as fallback)."
+    how_to_read: "A higher yield means tighter financial conditions and a lower valuation multiple for stocks. Pay attention to how fast it rises and whether rate volatility rises with it, not only the level."
+    his_view: "A liquidity and valuation signal, not a simple equity sell signal. Late 2025: 4.2% is fair value because heavy Treasury supply keeps it from falling. May 2026: a break of 4.6% is 'a very dangerous signal' mainly because 10Y volatility rises with it. Aug 2026: using the 10Y alone as a liquidity gauge is one-directional, so watch financial-conditions indices too. Oct 2026: watch how quickly it climbs; 5.5% could trigger another convexity-hedging wave."
+    direction: "Bearish when it rises fast together with rate volatility; an orderly, low-vol rise is not by itself a sell signal."
+    thresholds:
+      - name: "Fair value (late 2025)"
+        value: 4.2
+        op: "~"
+        unit: "%"
+        as_of: "2025-11-18"
+        direction: "He cleared his swaption position at 4.14%, calling 4.2% fair value for year-end"
+      - name: "'Dangerous' if broken while 10Y vol rises"
+        value: 4.6
+        op: ">"
+        unit: "%"
+        as_of: "2026-05-19"
+        direction: "bearish only with rising rate vol"
+      - name: "Possible next convexity-hedging wave"
+        value: 5.5
+        op: ">"
+        unit: "%"
+        as_of: "2026-10-13"
+        direction: "bearish"
+    citations:
+      - {date: "2025-11-18", file: "市场概述2025年11月18日", at: "00:27:54", zh: "认为4.2是一个fairvalue的话那么其实大部分都已经知道了所以", en: "I think 4.2 is fair value, so most of it is already known and I cleared my Treasury position (Swaption cleared at 4.14)."}
+      - {date: "2026-05-19", file: "市场概述2026年5月16日", at: "00:10:12", zh: "10年期破4.6这是一个很危险的信号我觉得10年期破4.6本身不一定对资本市场造", en: "10Y breaking 4.6 is a very dangerous signal... it resonates with rising 10Y volatility."}
+      - {date: "2026-08-04", file: "市场概述2026年8月4日", at: "00:18:18", zh: "把10年期利率纯粹的当作流动性指标或者对股市的影响其实是比较单方向的因为10", en: "Treating the 10Y purely as a liquidity gauge is one-directional; for liquidity watch FCI instead."}
+      - {date: "2026-10-06", file: "市场概述2026年10月6日", at: "00:16:48", zh: "你得关注它到五点一多快他一个月跑上去了那你就要小心他的我在哪里就", en: "Don't just watch that it reached ~5.1; watch how fast it got there (a month) - then be careful."}
+      - {date: "2026-10-13", file: "市场概述2026年10月13日", at: "00:11:44", zh: "跑到比方说这里要跑到5.5然后5.5以上然后再又会出来一波那么这个没有", en: "Rates would need to reach ~5.5 and above for another wave of hedging flows."}
+    open_questions: ["Q1"]
+  us30y:
+    coverage: partial
+    measures: "Yield on the 30-year Treasury bond."
+    how_to_read: "Shows the very long end of the curve; mostly pension funds and long-horizon investors set it."
+    his_view: "He downplays it: the 30Y is not a very important reference because its main buyers are pension funds; the real market risk is the 10Y and 5Y. In Aug 2026 he repeated that you should watch the 10Y, not the 30Y. No numeric level given for the 30Y."
+    direction: "No separate bullish/bearish rule; follow the 10Y card."
+    thresholds:
+      - name: "30Y level"
+        value: null
+        unit: "%"
+    citations:
+      - {date: "2026-05-19", file: "市场概述2026年5月16日", at: "00:09:52", zh: "30年我觉得不一定要作为作为一个很重要的参考因为30年主要买家其实", en: "The 30Y is not necessarily a very important reference; its main buyers are pension funds (30Y was ~5.2-5.3 then)."}
+      - {date: "2026-08-25", file: "市场概述2026年8月25日", at: "00:22:52", zh: "你不是不应该看30年看10年但是呢10年期利率本身的变化并没有", en: "...you should not look at the 30Y, look at the 10Y."}
+    open_questions: ["Q1"]
+  curve:
+    coverage: partial
+    measures: "10-year minus 2-year Treasury yield (percentage points): the slope of the curve."
+    how_to_read: "Positive and rising = steeper curve (long rates rising faster than short rates); negative = inverted."
+    his_view: "He expects a steeper curve over time (term premium rising) rather than a flat one. In 2025 he said steepening should come from the front end falling rather than long yields rising; in June 2026 he said the curve should get steeper because the term premium has to rise. No numeric threshold."
+    direction: "Steepening driven by falling short rates (2025) was his base case; steepening driven by rising long yields is the liquidity-risk version."
+    thresholds:
+      - name: "Slope level"
+        value: null
+        unit: "pp"
+    citations:
+      - {date: "2025-09-09", file: "2025年9月9日", at: "00:12:37", zh: "Steepen应该是由前端带动后端后端利率在往上跑的概率不是特别大,就是", en: "Steepening is possible but should be driven by the front end, not by long yields rising."}
+      - {date: "2026-06-23", file: "市场概述2026年6月23日", at: "00:02:12", zh: "整个利率应该变得steep就是变得更陡termpremium要变高而", en: "The whole curve should become steeper; term premium should rise rather than fall."}
+    open_questions: ["Q1"]
+  move:
+    coverage: partial
+    measures: "ICE BofA MOVE index: implied volatility of US Treasury options. A free proxy for the 6-month-into-10-year swaption volatility he watches."
+    how_to_read: "Higher = more expected rate swings = dealers and levered holders must hedge more, which drains liquidity. A fast climb matters more than the level."
+    his_view: "Rate volatility, not the rate level, is the core liquidity risk in 2026. He watches 3m10y and 6m10y swaption vol (not MOVE) and compares the speed of the rise to a flood. Oct 2026: selling of swaptions plus a 'gamma squeeze'-like unwind pushed rates up. Nov 2026: what hurts credit is rate volatility, not a steady rise in yields. He gives no number."
+    direction: "Bearish when rising (especially together with a rising 10Y yield); easing vol = liquidity repair."
+    thresholds:
+      - name: "'Rising' MOVE level or % rise"
+        value: null
+        unit: "pts"
+    citations:
+      - {date: "2026-05-19", file: "市场概述2026年5月16日", at: "00:10:22", zh: "共振了10年期的波动率的上升就是10年期的那个10年期的VOL上升如果", en: "The break of 4.6 resonates with rising 10Y volatility."}
+      - {date: "2026-10-06", file: "市场概述2026年10月6日", at: "00:17:02", zh: "三个月十年和六个月十年没去远了这是什么意思就是我买一个六个月的o", en: "Look at the 3-month-10-year and 6-month-10-year swaption vol (buying a 6-month option on the 10-year)."}
+      - {date: "2026-10-06", file: "市场概述2026年10月6日", at: "00:11:44", zh: "10年期的VOL上升的更快所以更像什么像发洪水要发过来然后洪水把前面", en: "10Y vol is rising faster this time - like a flood coming."}
+      - {date: "2026-11-10", file: "市场概述2026年11月10日", at: "00:30:36", zh: "影响大的是利率波动利率的波动率大所以并不影响我们前面说的Fu", en: "Credit is hurt by rate volatility, not by a steady rise in yields."}
+    open_questions: ["Q2"]
+  sofr:
+    coverage: not_covered
+    measures: "Secured Overnight Financing Rate: the benchmark overnight repo rate."
+    how_to_read: "Sharp moves away from the Fed's policy range signal funding stress."
+    his_view: "Not discussed in the transcripts (SOFR is never named)."
+    thresholds:
+      - name: "SOFR level"
+        value: null
+        unit: "%"
+    citations:
+      []
+    open_questions: ["Q13"]
+  sofr_sp:
+    coverage: not_covered
+    measures: "Gap between the 99th-percentile SOFR rate and the median (percentage points)."
+    how_to_read: "A widening gap means some borrowers pay far more than typical: a sign of funding strain."
+    his_view: "Not discussed in the transcripts."
+    thresholds:
+      - name: "Spread level"
+        value: null
+        unit: "pp"
+    citations:
+      []
+    open_questions: ["Q13"]
+  tga:
+    coverage: partial
+    measures: "Cash balance of the US Treasury at the Fed (Treasury General Account); rises when Treasury issues debt faster than it spends."
+    how_to_read: "A rising TGA drains bank reserves (tighter liquidity); a falling TGA adds liquidity."
+    his_view: "Only in passing: in Nov 2025 he said liquidity cannot be read from TGA alone; you need several gauges (TGA, reverse repo and one more term that the ASR garbled) 'like a doctor reading a patient's indicators'. No level."
+    thresholds:
+      - name: "TGA level"
+        value: null
+        unit: "$bn"
+    citations:
+      - {date: "2025-11-25", file: "市场概述2025年11月25日", at: "00:18:17", zh: "你不能只看TGE啊只能看那个reverserepo啊然后然", en: "Liquidity has many indicators; you can't look only at the TGA, also reverse repo and a third gauge (ASR garbled)."}
+    open_questions: ["Q13", "Q17"]
+  walcl:
+    coverage: partial
+    measures: "Total assets on the Federal Reserve's balance sheet (weekly, FRED WALCL)."
+    how_to_read: "Rising = the Fed is adding liquidity (QE/reserve purchases); falling = quantitative tightening."
+    his_view: "He does not quote the figure. His 2026 point is who buys the growing government debt: bank balance-sheet relief (ESLR), QE or yield-curve control. He says the Fed 'stopped managing the long end', which tied yields to oil and drove the Oct-Nov 2026 liquidity shock, and that Warsh will not change his long-held beliefs, so liquidity release gets split."
+    direction: "Fed stepping in at the long end (QE/ESLR/discount window) = liquidity positive; refusing to = negative."
+    thresholds:
+      - name: "Balance sheet level or change"
+        value: null
+        unit: "$M"
+    citations:
+      - {date: "2026-11-10", file: "市场概述2026年11月10日", at: "00:24:51", zh: "不管我是ESLR通过我让银行更多的杠杆用私营的资本去买还是", en: "Whether via ESLR (banks lever up), or by controlling the long end (QE or Operation-Twist style) - all of these give debt a buyer."}
+      - {date: "2026-12-01", file: "市场概率2026年12月1日", at: "00:04:28", zh: "美联储不去管后端利率不是他生气但不去管后端利率那么上周开始减缓", en: "...second, the Fed does not manage the long-end rates."}
+    open_questions: ["Q13"]
+  rrp:
+    coverage: partial
+    measures: "Cash parked at the Fed overnight reverse-repo facility, mostly by money funds."
+    how_to_read: "A big balance is spare liquidity that can flow into Treasury bills; near zero means that buffer is gone."
+    his_view: "Only a passing mention (Nov 2025): reverse repo is one of several liquidity gauges, none of them enough alone. No level."
+    thresholds:
+      - name: "RRP level"
+        value: null
+        unit: "$bn"
+    citations:
+      - {date: "2025-11-25", file: "市场概述2025年11月25日", at: "00:18:19", zh: "reverserepo啊然后然后看那个collegialland", en: "Look at reverse repo, TGA and other gauges together, not any one alone."}
+    open_questions: ["Q13", "Q17"]
+  nfci:
+    coverage: partial
+    measures: "Chicago Fed National Financial Conditions Index: higher = tighter financial conditions."
+    how_to_read: "Above zero = tighter than average; below zero = looser than average."
+    his_view: "He tracks Goldman Sachs' Financial Conditions Index (GS FCI, paid) rather than the Chicago Fed's; this card is a free cousin, not the same index. His rule: up = worse liquidity, down = better. He dates the Oct 2026 shock from the FCI turning up around Oct 1 and a partial repair from late November. No numeric level."
+    direction: "Rising = bearish (tighter liquidity); falling = easing."
+    thresholds:
+      - name: "FCI level"
+        value: null
+        unit: "idx"
+    citations:
+      - {date: "2026-08-04", file: "市场概述2026年8月4日", at: "00:18:52", zh: "这上去是差下来是好现在呢我觉得还是在一个没有说那么差的水平就", en: "On the FCI: up is bad, down is good (it was at an average level then)."}
+      - {date: "2026-10-06", file: "市场概述2026年10月6日", at: "00:17:22", zh: "GSFinancialConditionIndex就是它导致的流动性变差啊看上去比较明确的是", en: "The GS Financial Condition Index shows liquidity worsening around the war and the July event."}
+      - {date: "2026-12-01", file: "市场概率2026年12月1日", at: "00:09:54", zh: "fci其实不是很好这但不光看这个包括看呃liquidity的", en: "The FCI is still not good; credit spreads have not fully recovered either."}
+    open_questions: ["Q13"]
+  hy:
+    coverage: partial
+    measures: "ICE BofA US high-yield (junk) bond option-adjusted spread over Treasuries."
+    how_to_read: "A wider spread means investors demand more compensation for credit risk, i.e. funding is getting harder for weaker borrowers."
+    his_view: "He treats HY/IG spreads as the channel through which liquidity stress reaches stocks (Oct-Nov 2026). The weakest credit reacts first, then it spreads to better credit. No numeric level."
+    direction: "Bearish when widening; easing spreads = liquidity repair."
+    thresholds:
+      - name: "HY OAS level"
+        value: null
+        unit: "%"
+    citations:
+      - {date: "2026-11-03", file: "市场概述2026年11月3日", at: "00:02:50", zh: "highyield和investmentgrade的债券这个是影响到股市的然后欧洲的债和fxcar", en: "Over the past month, HY and IG bonds affected equities; European bonds and FX carry showed the macro liquidity stress."}
+      - {date: "2026-10-13", file: "市场概述2026年10月13日", at: "00:15:59", zh: "越是边缘的越是风险大的影响越大美国CCC的影响最大然后IG的其实影响不是", en: "The more marginal and risky, the bigger the impact; US CCC is hit most."}
+    open_questions: ["Q3"]
+  ccc:
+    coverage: covered
+    measures: "ICE BofA CCC-and-lower option-adjusted spread: the riskiest tier of US credit."
+    how_to_read: "Spikes show the weakest borrowers losing access to funding; typically the first place stress appears."
+    his_view: "A key early-warning tier. Oct 2026: the selloff in semis was not fundamental - 'CCC bonds blew out', and because neocloud companies are rated CCC their bonds all got hit together. Roughly 10% of the market is CCC. No numeric threshold."
+    direction: "Bearish when widening fast; this tier leads the rest of credit."
+    thresholds:
+      - name: "CCC OAS level"
+        value: null
+        unit: "%"
+    citations:
+      - {date: "2026-10-27", file: "市场概述2026年10月27日", at: "00:06:53", zh: "CCC的债券blowout了就是那个出了问题了快递spread变宽了你", en: "The decline was not fundamental: CCC bonds blew out and credit spreads widened."}
+      - {date: "2026-10-27", file: "市场概述2026年10月27日", at: "00:03:05", zh: "因为newcloud都被列入成CCC所以newcloudnewcloud很多债", en: "New clouds are classed as CCC, so many of their bonds have problems at the same time."}
+    open_questions: ["Q3"]
+  ig:
+    coverage: partial
+    measures: "ICE BofA US investment-grade corporate option-adjusted spread."
+    how_to_read: "A wider spread means even high-quality issuers pay more; usually the last tier to move."
+    his_view: "IG was affected less than CCC in Oct 2026, partly because hyperscaler bond issuance for the year had finished. Dec 2026: credit spreads are not fully recovered. IG refinancing wall includes software borrowers. No level."
+    thresholds:
+      - name: "IG OAS level"
+        value: null
+        unit: "%"
+    citations:
+      - {date: "2026-10-13", file: "市场概述2026年10月13日", at: "00:16:05", zh: "IG的其实影响不是那么大因为IG影响不是那么大的中间有个原因就是美", en: "IG is affected less."}
+      - {date: "2026-10-13", file: "市场概述2026年10月13日", at: "00:16:15", zh: "这些csp的发债基本上结束了从八九月份就结束了就差不多发了差不多两千五", en: "Hyperscaler (CSP) bond issuance basically finished by Aug-Sep."}
+    open_questions: ["Q3"]
+  dxy:
+    coverage: partial
+    measures: "US dollar index (DXY): the dollar against a basket of major currencies."
+    how_to_read: "A weaker dollar usually loosens global financial conditions; a stronger dollar tightens them."
+    his_view: "Dec 2026: liquidity started to repair as the dollar weakened (from ~Nov 20). Jan 2026: he saw the dollar in a bottoming area after falling ~7% in 2025 and called it a 'US-stocks dollar' that tracks equities. No numeric level."
+    direction: "Dollar weakening = easing liquidity; strengthening = tighter."
+    thresholds:
+      - name: "DXY level"
+        value: null
+        unit: "idx"
+    citations:
+      - {date: "2026-12-01", file: "市场概率2026年12月1日", at: "00:01:56", zh: "美元在开始走弱美元走弱其实是随着呃我们说11月20号左右", en: "Liquidity recovered a little last week, first because the dollar began to weaken."}
+      - {date: "2026-01-20", file: "市场概述2026年1月20日", at: "00:31:22", zh: "美元继续下跌的空间不是特别大这个上周我其实讲过就我觉得你们人民币这是比", en: "The dollar's room to fall further this year is not that large (after ~7% last year)."}
+      - {date: "2026-01-06", file: "市场概述2026年1月6日", at: "00:06:18", zh: "美元现在很大程度上已经是已经是美股美元所以他和美股是比较挂钩的就是我我不认为就是", en: "The dollar is now largely a 'US-stocks dollar' and is tied to US equities."}
+    open_questions: ["Q13"]
+  ai_debt:
+    coverage: partial
+    measures: "CoreWeave share price, used as an equity proxy for AI-infrastructure ('neocloud') credit risk."
+    how_to_read: "Falling sharply = investors doubt the funding of AI data-centre builders."
+    his_view: "CoreWeave is never named in the transcripts. He does stress neocloud financing: Oct-Nov 2026 stress went from rates to credit to neoclouds to AI stocks; he says there is not a lack of money for neoclouds but a lack of certainty; Dec 2026: watch neocloud financing, including GPU-collateralised loans."
+    direction: "Neocloud funding stress = bearish for AI/semis; improving certainty = bullish."
+    thresholds:
+      - name: "Proxy level"
+        value: null
+        unit: "USD"
+    citations:
+      - {date: "2026-10-27", file: "市场概述2026年10月27日", at: "00:03:05", zh: "因为newcloud都被列入成CCC所以newcloudnewcloud很多债", en: "New clouds are rated CCC, so their bonds suffer together."}
+      - {date: "2026-11-03", file: "市场概述2026年11月3日", at: "00:07:43", zh: "甚至不是没有足够的钱给到NewCloud或者更小的NewCloud这种资而是在金融", en: "It is not even that there is not enough money for New Clouds - it's that markets can't see certainty."}
+      - {date: "2026-12-01", file: "市场概率2026年12月1日", at: "00:06:02", zh: "可以看一下那个newcloud他们融资的情况甚至我觉得呃newcloud新的融资他们如", en: "Look at how the neoclouds are financing, e.g. GPU-backed loans."}
+    open_questions: ["Q12"]
+  ff:
+    coverage: partial
+    measures: "Effective federal funds rate: the Fed's overnight policy rate."
+    how_to_read: "Rising rates tighten financial conditions; the market-implied path matters more than today's level."
+    his_view: "2026 shift to a hiking cycle: in Sept he said the odds of one hike moved to ~86% after CPI (ASR unclear); in Dec he said ~100bp of hikes were already priced, the Dec hike was certain, and later hikes were not a given because inflation data should improve from Q1. The pricing comes from futures, which have no free source here."
+    direction: "He reads the ~100bp already priced as the market doing the Fed's work; after the hike, a very hawkish Fed could be a short-term opportunity (2026-12-08)."
+    thresholds:
+      - name: "Fed funds level"
+        value: null
+        unit: "%"
+    citations:
+      - {date: "2026-09-15", file: "市场概述2026年9月15日", at: "00:04:44", zh: "对于加息是犹豫的但是呢他们也可以顺从去加一次息所以这是加一", en: "Even doves are hesitant about a hike but could go along with one; the odds jumped after CPI."}
+      - {date: "2026-12-01", file: "市场概率2026年12月1日", at: "00:11:23", zh: "现在整个市场定价了100个basispointhike大概大概定价了100100个几点加息吧我觉", en: "The market now prices ~100bp of hikes, which I think is already fully priced."}
+      - {date: "2026-12-08", file: "市场概述2026年12月8日", at: "00:10:36", zh: "因为市场已经帮他加了100个点加了1%了所以你让那个市场把那个加的1%吐", en: "The market has already hiked 100bp for him."}
+    open_questions: ["Q6"]
+  unrate:
+    coverage: covered
+    measures: "US unemployment rate (monthly, household survey)."
+    how_to_read: "Rising unemployment moves the Fed from fighting inflation to supporting growth, which also challenges valuations."
+    his_view: "He ranks non-farm payrolls above the unemployment rate (the household survey is noisy). 2025-07: markets are waiting for unemployment to reach 4.6-4.7% (>4.5% likely by year-end) and valuations are high relative to the economy. 2026-03: expects unemployment above 4.6% around Q3 2026, after which the Fed leans toward growth even with high oil. 2026-12: unemployment is ~4%. The '4%' in June 2024 was what others think triggers cuts, not his view."
+    direction: "Rising toward 4.6%+ = bearish for valuations but eventually dovish for the Fed."
+    thresholds:
+      - name: "Unemployment at which Fed tilts to growth / valuations too high"
+        value: 4.6
+        op: ">="
+        unit: "%"
+        as_of: "2026-03-24"
+        direction: "bearish for valuations, dovish for Fed"
+      - name: "Market positioned for >4.5% by year-end 2025"
+        value: 4.5
+        op: ">"
+        unit: "%"
+        as_of: "2025-07-02"
+    citations:
+      - {date: "2025-07-02", file: "市场概述2025年7月1日（重发）", at: "00:05:06", zh: "unemployment到4.64.7超过4.5这个可能性很大我也觉得可能性", en: "Many are waiting for unemployment to reach 4.6-4.7 (above 4.5) by year-end; I think that is quite possible."}
+      - {date: "2026-03-24", file: "市场概述2026年3月24日", at: "00:17:21", zh: "失业率可能会在4.6以上失业率开始上升到4.6以上以后那么对于联储就", en: "Around Q3 unemployment may rise above 4.6; then the Fed leans toward the growth side, even with oil high."}
+      - {date: "2024-06-07", file: "NFP vs Unemployment", at: "00:00:23", zh: "失业率4%其实很多特别是币圈的小朋友吧都觉得这个失业率到了4", en: "Many crypto people think a 4% unemployment rate means cuts; non-farm payrolls matter more."}
+      - {date: "2026-12-08", file: "市场概述2026年12月8日", at: "00:17:16", zh: "失业率呢确实在4%所以这个数据其实对于联储的决策在在那个今天", en: "Unemployment really is at 4%."}
+    open_questions: ["Q4"]
+  nfp:
+    coverage: covered
+    measures: "Month-to-month change in US non-farm payrolls (thousands)."
+    how_to_read: "Strong gains mean the labour market is solid; sustained weakness pushes the Fed toward cutting."
+    his_view: "Tier-one data for him, better than unemployment. 2024: the Fed switches to growth focus only when payrolls fall to ~120-125k (3-6 month average). 2025-07: below 120k = a downtrend, below 80k = the Fed sees unemployment as worse than inflation. 2026: AI-sensitive jobs are shrinking by 10-20k per month and data-centre construction only offsets a few thousand."
+    direction: "Strong prints delay cuts (usually not a big equity negative); sub-120k trend is the weakness line."
+    thresholds:
+      - name: "Growth-focus line (3-6m avg.)"
+        value: 120
+        op: "<"
+        unit: "k"
+        as_of: "2024-06-07"
+        direction: "Fed pivots to growth"
+      - name: "Fed worries about jobs more than inflation"
+        value: 80
+        op: "<"
+        unit: "k"
+        as_of: "2025-07-08"
+    citations:
+      - {date: "2024-06-07", file: "NFP vs Unemployment", at: "00:02:44", zh: "threshold可能是在能放payroll到12万就是这个数据能放", en: "The threshold for the Fed turning to growth concerns is around 120k non-farm payrolls (it was 270k then)."}
+      - {date: "2024-06-11", file: "2024年6月11日", at: "00:06:37", zh: "要到12.5万所以这个变化是很大的我们没有达到过12.5万", en: "For the Fed to turn to growth as priority payrolls must fall to ~125k on average; we're not even close."}
+      - {date: "2025-07-08", file: "市场概述2025年7月8日", at: "00:13:33", zh: "低于8万那美联储就可以开始觉得这个失业的情况要比通", en: "Below 120k = downward trend; below 80k the Fed can start to feel unemployment is worse than inflation."}
+      - {date: "2026-09-29", file: "市场概述2026年9月29日", at: "00:16:46", zh: "AIsensitive的职业大概减少1万到2万到1万5千人datacenter建设能够补", en: "AI-sensitive jobs fall by ~10-20k per month; data-centre construction offsets only a few thousand."}
+    open_questions: ["Q5"]
+  ahe:
+    coverage: partial
+    measures: "Year-over-year growth in average hourly earnings (private sector)."
+    how_to_read: "Fast wage growth feeds services inflation; slow wage growth means inflation is not self-sustaining."
+    his_view: "His 2026 argument that inflation is not sustainable: hourly pay has not turned up since the start of 2026; wages and rents are growing below core inflation, so core inflation is being driven by goods (partly tariffs) and oil. A stronger-than-expected wage print shows a solid economy, not overheating. No level."
+    direction: "Wages below core inflation = dovish/not a spiral; a wage spiral would be hawkish."
+    thresholds:
+      - name: "Wage growth level"
+        value: null
+        unit: "%"
+    citations:
+      - {date: "2026-09-08", file: "市场概述2026年9月8日", at: "00:03:38", zh: "小时薪水一直没有看到抬头那么这个也是从今年开始吧26年开始就基本上", en: "Hourly pay has not turned up since the start of 2026, so there is no sustainable inflation."}
+      - {date: "2026-09-15", file: "市场概述2026年9月15日", at: "00:14:08", zh: "全部低于核心通胀率就是你不管是consumercredit还", en: "Consumer credit, hourly wages and rents all grow below core inflation."}
+    open_questions: ["Q13"]
+  cpi:
+    coverage: partial
+    measures: "Year-over-year change in the CPI (all items)."
+    how_to_read: "Higher = faster price growth; the Fed reacts to its trend more than a single print."
+    his_view: "He splits inflation into services, rent and imported goods and says 2026's push comes from goods (tariffs, oil). Inflation lags oil, tariffs and housing, so he expects better CPI data from early 2027 (Goldman PCE forecast shows tariff and oil effects fading). No numeric level."
+    direction: "Cooling = dovish/bullish; hot print raises hike odds."
+    thresholds:
+      - name: "CPI YoY level"
+        value: null
+        unit: "%"
+    citations:
+      - {date: "2026-09-29", file: "市场概述2026年9月29日", at: "00:18:03", zh: "PCE上升主要力量是关税是这一块啊所以你会看到这个力量是往下但是通", en: "The main force behind rising PCE is tariffs, not oil."}
+      - {date: "2026-12-01", file: "市场概率2026年12月1日", at: "00:07:41", zh: "pce的一个预测呃到2028年往下跑那我觉得他现在预测的是", en: "Goldman's PCE forecast: tariff effect shrinking, oil effect fading by 2027."}
+      - {date: "2026-12-08", file: "市场概述2026年12月8日", at: "00:15:25", zh: "通胀这个东西它是有滞后性的对于油价也有滞后性对于关税也有滞后性对于房", en: "Inflation lags oil, tariffs and housing; leading indicators should show it easing in Q1."}
+    open_questions: ["Q13"]
+  ccpi:
+    coverage: partial
+    measures: "Year-over-year change in core CPI (excluding food and energy)."
+    how_to_read: "The underlying inflation trend the Fed targets."
+    his_view: "Core inflation in 2026 comes from goods (partly tariffs), not services or wages (Sept). He expects the Fed to lean to growth if unemployment rises above 4.6%, even with core PCE high. No numeric level."
+    thresholds:
+      - name: "Core CPI YoY level"
+        value: null
+        unit: "%"
+    citations:
+      - {date: "2026-09-15", file: "市场概述2026年9月15日", at: "00:14:24", zh: "核心通胀率是商品来的商品带来的商品中间有一块是关税是我们可爱大", en: "Core inflation comes from goods, and part of goods is the tariff."}
+      - {date: "2026-03-24", file: "市场概述2026年3月24日", at: "00:17:21", zh: "失业率可能会在4.6以上失业率开始上升到4.6以上以后那么对于联储就", en: "If unemployment rises above 4.6 the Fed leans toward growth, even with core PCE high."}
+    open_questions: ["Q4"]
+  vix:
+    coverage: covered
+    measures: "CBOE VIX: implied 30-day volatility of the S&P 500 (and VIX3M for 3 months)."
+    how_to_read: "Higher = more fear/hedging demand. A spike can force volatility-targeting funds to sell."
+    his_view: "In 2026 he says a low VIX hides big moves because stock correlation is at record lows (software up, hardware down). VIX ~18 is 'historically low', and in June only reached the 20s versus 40-60 in 2025. VIX would need to hit 45-50 for a broad crash to pull the semis 'seesaw' down."
+    direction: "Rising with falling stocks = deleveraging risk; very low = complacent or correlation-compressed."
+    thresholds:
+      - name: "Still 'historically low'"
+        value: 18
+        op: "~"
+        unit: "pts"
+        as_of: "2026-07-21"
+      - name: "VIX needed to push semis down with the market"
+        value: 45
+        op: ">="
+        unit: "pts"
+        as_of: "2026-08-04"
+        note: "observation, not an alert rule"
+    citations:
+      - {date: "2026-07-21", file: "市场概述2026年7月21日", at: "00:10:02", zh: "VIX现在波动率还只有18这个数据基本上在18虽然不在我们跟24年2", en: "VIX is only 18 now; correlation is compressed, so the index volatility does not show the damage."}
+      - {date: "2026-08-04", file: "市场概述2026年8月4日", at: "00:15:46", zh: "你得让VIX升到50以上你才能够把半导体一起压下去不然的话这个东西", en: "You'd need VIX above 50 to push semis down together with everything else."}
+      - {date: "2026-06-09", file: "市场概述2026年6月9日", at: "00:03:53", zh: "vix上周其实只跑到20几那相对于去年跑到4060这种去年好像跑到过", en: "VIX only reached the low 20s last week, versus 40-60 last year."}
+    open_questions: ["Q8"]
+  vts:
+    coverage: not_covered
+    measures: "VIX divided by VIX3M. Above 1 = inverted term structure (near-term fear higher than 3-month)."
+    how_to_read: "Inversion signals acute short-term stress."
+    his_view: "Not discussed in the transcripts."
+    thresholds:
+      - name: "Inversion line (standard market convention, NOT his)"
+        value: 1
+        op: ">"
+        unit: "x"
+        note: "not from transcripts"
+    citations:
+      []
+    open_questions: ["Q8", "Q13"]
+  skew:
+    coverage: partial
+    measures: "Cboe SKEW index: how expensive far out-of-the-money puts are versus calls (tail-risk hedging demand)."
+    how_to_read: "Higher = more demand for crash protection."
+    his_view: "The Cboe SKEW index is never named. He mentions option skew generally: Mar 2026 call/put skew showed many buying puts in equities and credit; Oct 2025 put skew in CDS was 'very severe', but he did not think it threatened the stock market."
+    thresholds:
+      - name: "SKEW level"
+        value: null
+        unit: "pts"
+    citations:
+      - {date: "2026-03-03", file: "市场概述2026年3月3日", at: "00:06:39", zh: "call和pullskew差了很多也就是说市场上有很多人在那里买买pullo", en: "Call and put skew are very different: many are buying puts in stocks and in credit."}
+      - {date: "2025-10-28", file: "市场概述2025年10月28日", at: "00:27:03", zh: "CDS上面的putskew是非常非常严重的就是你买那个protection买那个pu", en: "Put skew in CDS is extremely severe; I don't think that is a stock-market risk."}
+    open_questions: ["Q8", "Q13"]
+  gex:
+    coverage: partial
+    measures: "Rough estimate of dealers' net gamma exposure on the S&P 500 (our estimate from the Cboe delayed chain, not Goldman's figure)."
+    how_to_read: "Positive gamma damps moves (dealers sell rallies and buy dips); negative gamma amplifies them."
+    his_view: "Negative gamma is a key amplifier: in Dec 2026 he showed a Goldman chart with gamma negative, so moves in both directions are exaggerated, and warned of risk around the Fed meeting and CPI. In 2026-08 CTA selling at the extreme can flip gamma negative and push the whole market down. No numeric level."
+    direction: "Negative gamma = bearish amplification (and violent rebounds); positive = stabilising."
+    thresholds:
+      - name: "Gamma level"
+        value: null
+        unit: "$bn"
+    citations:
+      - {date: "2026-12-08", file: "市场概述2026年12月8日", at: "00:12:06", zh: "我们看到Gamma是负的现在负Gamma比较严重这是高盛的一个图这", en: "Gamma is negative and quite severely so (Goldman chart): when you sell, the dealers sell with you."}
+      - {date: "2026-08-04", file: "市场概述2026年8月4日", at: "00:16:20", zh: "CTA砸盘影响是砸到最极端的时候Gamma变负比方说那个negativegamma的时候", en: "CTA selling at the extreme makes gamma negative and could push the seesaw down."}
+    open_questions: ["Q9"]
+  pc:
+    coverage: not_covered
+    measures: "Put open interest divided by call open interest on SPX options (up to 45 days)."
+    how_to_read: "Higher = more hedging demand."
+    his_view: "Not discussed in the transcripts (put/call ratio never appears)."
+    thresholds:
+      - name: "Ratio level"
+        value: null
+        unit: "x"
+    citations:
+      []
+    open_questions: ["Q8", "Q13"]
+  spx:
+    coverage: partial
+    measures: "S&P 500 index level."
+    how_to_read: "The price level of US large-cap stocks."
+    his_view: "He argues the index level means little by itself - 'you can't say 7600 points' - because it embeds earnings; use the forward P/E instead. Earlier (Apr 2025) he gave 4000-4800 as fair value in a tariff recession scenario; not a current level."
+    thresholds:
+      - name: "S&P level"
+        value: null
+        unit: "idx"
+    citations:
+      - {date: "2026-09-15", file: "市场概述2026年9月15日", at: "00:19:30", zh: "你应该看ForwardPE来代表我真正的估值在哪里ForwardPE已经被", en: "Don't say 7600 points; look at the forward PE to see where true valuation is."}
+      - {date: "2025-04-08", file: "市场概述2025年4月8日", at: "00:01:33", zh: "S&P的合理的价位4000到4800那极端情况下可能会击穿那么如果说没有你把这", en: "In a 1-2 quarter recession the fair S&P price would be 4000-4800 (April 2025 tariff scenario)."}
+    open_questions: ["Q7"]
+  dd:
+    coverage: partial
+    measures: "How far the S&P 500 is below its 52-week high (%)."
+    how_to_read: "A deep drawdown signals stress or a regime change."
+    his_view: "No drawdown rule. In Sept 2026 he noted that past hiking cycles (2018, 2022) saw 20-25% pullbacks but argued a hike does not automatically mean a crash."
+    thresholds:
+      - name: "Drawdown level"
+        value: null
+        unit: "%"
+    citations:
+      - {date: "2026-09-15", file: "市场概述2026年9月15日", at: "00:06:46", zh: "都是20到25的这个回调那么是不是一定是说加息就是美联储加息就是整", en: "The 2018 and 2022 cycles saw 20-25% pullbacks; but does a Fed hike necessarily mean a crash? I'll analyse..."}
+    open_questions: ["Q8"]
+  es_lev:
+    coverage: partial
+    measures: "CFTC weekly Traders in Financial Futures: net position of leveraged funds in S&P 500 e-mini futures (contracts)."
+    how_to_read: "Very net-short = crowded bearish positioning that can reverse violently; very long = vulnerable."
+    his_view: "His positioning data are dollar flows from Goldman/prime brokers (CTA/systematic, vol-control, momentum; hedge-fund long/short ratio), not CFTC contracts. Dec 2026: systematic funds sold ~$250bn in a month and could sell only ~$40bn more, so shorts are near their limit; Nov 2026: hedge-fund long/short ratio at a 10-year low, comparable to the tariff and Iran shocks. Crowded shorts = violent rebound risk."
+    direction: "Extreme short positioning = contrarian bullish (squeeze fuel), though it can amplify selling on the way down."
+    thresholds:
+      - name: "Net position level"
+        value: null
+        unit: "ct"
+    citations:
+      - {date: "2026-12-08", file: "市场概述2026年12月8日", at: "00:09:05", zh: "在过去一个月里面卖出2500亿那么这个卖的2500亿里面很有可能这个星期", en: "Systematic funds (CTA, vol-control, momentum) sold $250bn over the past month."}
+      - {date: "2026-12-08", file: "市场概述2026年12月8日", at: "00:09:30", zh: "最多可以再卖400亿但是再卖400亿把它砸下去以后这个时点就是", en: "If prices fall further they can sell at most another ~$40bn."}
+      - {date: "2026-11-03", file: "市场概述2026年11月3日", at: "00:05:02", zh: "现在已经到了过去10年以来做空投中最浓厚的时候了可能26年年初的时候有一次吧那个时候那个时", en: "Hedge-fund long/short ratio is at its 10-year low (most short positioning)."}
+      - {date: "2026-03-24", file: "市场概述2026年3月24日", at: "00:26:00", zh: "上一周一周大概卖了78个billion再上周也是卖了挺多的所以上一周其实你看这市", en: "Last week systematic selling was about $78bn."}
+    open_questions: ["Q10"]
+  es_am:
+    coverage: not_covered
+    measures: "CFTC weekly: net position of asset managers in S&P 500 e-mini futures."
+    how_to_read: "Long-only/real-money positioning in index futures."
+    his_view: "Not discussed (asset-manager COT is never mentioned)."
+    thresholds:
+      - name: "Net position level"
+        value: null
+        unit: "ct"
+    citations:
+      []
+    open_questions: ["Q10", "Q13"]
+  pe:
+    coverage: covered
+    measures: "S&P 500 forward price/earnings ratio (manual input - no free live source)."
+    how_to_read: "Valuation relative to expected earnings; compression means stocks fall or earnings grow faster than prices."
+    his_view: "Valuation compression is his persistent 2026 theme: the forward P/E fell 20-plus% from 23 to 18; in a bull market earnings rise but the multiple stays around 20x instead of 23-24x because global liquidity is tight. By late Oct the semis P/E was lower than during the 2025 tariff shock."
+    direction: "Compression = bearish near term, but low P/E with low positioning sets up rebounds."
+    thresholds:
+      - name: "2026 low"
+        value: 18
+        op: "~"
+        unit: "x"
+        as_of: "2026-11-03"
+      - name: "Where the multiple stays in a bull market"
+        value: 20
+        op: "~"
+        unit: "x"
+        as_of: "2026-11-10"
+      - name: "Prior bull-market level (23-24x)"
+        value: 23
+        op: "~"
+        unit: "x"
+        as_of: "2026-11-10"
+    citations:
+      - {date: "2026-11-03", file: "市场概述2026年11月3日", at: "00:07:02", zh: "从23到18所以在我们认为整个市场的受到的压力是非常大", en: "From a valuation view the market fell 20-something percent, from 23x to 18x."}
+      - {date: "2026-11-10", file: "市场概述2026年11月10日", at: "00:21:44", zh: "你可能一直在20倍左右这个叫压估值压到20倍左右那为什么在一个牛", en: "In a bull market the multiple stays near 20x rather than returning to 23-24x ('multiple compression')."}
+      - {date: "2026-10-27", file: "市场概述2026年10月27日", at: "00:27:57", zh: "forwardPE的估值是比关税时期还要低在半导体上比那个比GPD发布的时候还要低所", en: "Forward PE is now lower than at the tariff shock."}
+    open_questions: ["Q7"]
+  semis:
+    coverage: covered
+    measures: "Semiconductor basket (SOX, NVDA, TSM, AMD, INTC, MU, AVGO) rebased to 100 at the start of the window."
+    how_to_read: "Shows which chip names lead or lag; use it with the positioning and liquidity cards."
+    his_view: "Optimistic on semis (Nov 2026: 'I'm not pessimistic... very optimistic') and sees the selloff as a liquidity shock, not a fundamental top; positioning and valuation are very low (Dec 2026: shorts crowded, Q1 rebound seen). Memory is the weakest part: at best it holds current prices; he is wary of memory in semis. Compute demand is a 'many short planks' problem (power, optics, memory)."
+    direction: "Bullish on semis vs financials/banks; memory is his least favourite part."
+    thresholds:
+      - name: "Rebased level"
+        value: null
+        unit: "100=start"
+    citations:
+      - {date: "2026-11-10", file: "市场概述2026年11月10日", at: "00:23:10", zh: "半导体我不悲观而且相反我还是很乐观我前面花了20分钟讲这", en: "I'm not pessimistic on semis; the ones I find dangerous are banks and financials."}
+      - {date: "2026-11-03", file: "市场概述2026年11月3日", at: "00:19:02", zh: "最好情况就稳在现在的情况下然后就稳在现在的价钱然后市场不太给估值然后", en: "For memory the best case is it holds at current prices."}
+      - {date: "2026-12-01", file: "市场概率2026年12月1日", at: "00:33:18", zh: "现在仓位已经非常严重扭曲做空能不能继续砸一砸我也不知道就是已经这样你往", en: "Positioning is already seriously distorted to the short side - I'm more optimistic for Q1."}
+    open_questions: ["Q13"]
+  csp:
+    coverage: partial
+    measures: "Hyperscalers (MSFT, AMZN, GOOGL, META) and CoreWeave, rebased to 100."
+    how_to_read: "Shows market confidence in cloud and AI capex returns."
+    his_view: "He believes the hyperscalers' capex guidance is responsible because it is based on their own customer demand (Microsoft, Sept 2026). Capex is still limited by supply of chips (a seller's market). Their bond issuance for the year was done by Aug-Sep 2026. No stock-price level."
+    thresholds:
+      - name: "Rebased level"
+        value: null
+        unit: "100=start"
+    citations:
+      - {date: "2026-09-08", file: "市场概述2026年9月8日", at: "00:33:17", zh: "所以他给出这个预期我觉得是负责任然后最后说一下Athopic的AR65个别", en: "Microsoft's capex guidance is responsible because it is based on its own customers."}
+      - {date: "2026-11-03", file: "市场概述2026年11月3日", at: "00:15:18", zh: "还是一个卖方市场那么确实我们会看得到就是因为他的现在规模够", en: "Even with bigger capex they can't buy enough chips; it's still a seller's market."}
+    open_questions: ["Q12"]
+  sw:
+    coverage: partial
+    measures: "Software ETF (IGV) versus semiconductor ETF (SMH), both rebased to 100."
+    how_to_read: "A widening gap shows capital rotating between software and hardware; very low correlation hides turbulence in the index."
+    his_view: "Jul-Aug 2026: software rising while hardware falls kept stock correlation (and VIX) very low; hedge-fund 3-month momentum was long software / short semis, and he said that when this pairs trade unwinds correlation has to move. He treats 'does software still rise when hardware falls?' as the thing to watch. No numeric threshold."
+    thresholds:
+      - name: "Relative level"
+        value: null
+        unit: "100=start"
+    citations:
+      - {date: "2026-07-14", file: "市场概述2026年7月14日", at: "00:14:32", zh: "硬件昨天在跌软件还在涨比方说NOW我们之前讲的软件软件Cloud", en: "Watch whether software still rises when hardware is falling."}
+      - {date: "2026-08-25", file: "市场概述2026年8月25日", at: "00:20:25", zh: "在做多软件和做空半导体这个是有一段相反的过程所以你就相当于Mom", en: "Hedge funds' 3-month momentum is long software and short semis."}
+    open_questions: ["Q8"]
+  capex:
+    coverage: partial
+    measures: "Hyperscaler capex guidance (manual input)."
+    how_to_read: "Rising capex = demand for chips and power; a cut would threaten the semis story."
+    his_view: "Growth rates, not the level: guidance implies ~100% growth this year, +50% next year, +17% the year after; the market already prices ~-10% for 2027 and -30% for 2028 which he thinks is overdone. Valuation looks through capex before it turns positive."
+    thresholds:
+      - name: "Capex level"
+        value: null
+        unit: "$bn"
+    citations:
+      - {date: "2026-11-03", file: "市场概述2026年11月3日", at: "00:15:38", zh: "明年增加50%后年预期是17%之类的这个是公司给出的预期", en: "Capex growth: 100% this year, +50% next year, +17% the year after (company guidance)."}
+      - {date: "2026-12-01", file: "市场概率2026年12月1日", at: "00:11:41", zh: "明年降10%后年降30%到40%但是这个可能并不完全是", en: "The market prices capex -10% next year and -30% in 2028, which may not be true."}
+    open_questions: ["Q13"]
+  aicapex:
+    coverage: partial
+    measures: "Total AI capex estimate (manual input)."
+    how_to_read: "Aggregate spend on AI infrastructure; compare with financing capacity."
+    his_view: "He talks about financing rather than a single total: neocloud financing ~$230bn this year to ~$420bn next; hyperscaler capex needing ~$1.1 trillion next year (hypothetical), with the private loan market ($18 trn) able to absorb it. No threshold."
+    thresholds:
+      - name: "AI capex level"
+        value: null
+        unit: "$trn"
+    citations:
+      - {date: "2026-10-27", file: "市场概述2026年10月27日", at: "00:09:26", zh: "融资大概是230个别年吧今年然后明年到420个别年然后这个", en: "Neocloud-level financing is about $230bn this year and $420bn next year."}
+      - {date: "2026-11-03", file: "市场概述2026年11月3日", at: "00:08:02", zh: "比方说你明年需要1.1万亿的CapEx然后你后年需要多少你大后年需要多少你再之后需", en: "For example next year you might need $1.1 trillion of capex..."}
+    open_questions: ["Q13"]
+  brent:
+    coverage: covered
+    measures: "Brent crude futures price (USD/bbl)."
+    how_to_read: "Oil drives inflation expectations and, since the 2026 war, long-term yields."
+    his_view: "Oil matters because the 10Y has been following crude and diesel since the Iran war and the Fed stopped managing the long end. Oil ~105 in May 2026; he said a prolonged disruption could take it to 120-150. When oil eases (Nov-Dec), liquidity improves second-hand. Crude is less dangerous than diesel/products."
+    direction: "Oil up = bearish via rates and inflation; easing oil = liquidity repair."
+    thresholds:
+      - name: "Oil level that matters"
+        value: null
+        unit: "USD/bbl"
+        note: "scenario numbers only (100-150)"
+    citations:
+      - {date: "2026-10-06", file: "市场概述2026年10月6日", at: "00:10:35", zh: "跟着是原油价格走的背后可以总结我一个逻辑原油价格涨然后通胀预", en: "The 10Y yield actually follows crude oil."}
+      - {date: "2026-05-19", file: "市场概述2026年5月16日", at: "00:06:28", zh: "现在105我今天早上没注意看然后大概在100块钱以上", en: "Oil is ~105 now; the oil price did not go as high as it could have."}
+      - {date: "2026-11-10", file: "市场概述2026年11月10日", at: "00:37:14", zh: "油价缓解之后对这个流动性二阶的影响间接影响是非常正面的他只是不是直接直接的什", en: "As oil eases, the second-order effect on liquidity is very positive."}
+    open_questions: ["Q11"]
+  crack:
+    coverage: covered
+    measures: "Ultra-low-sulphur diesel (heating oil futures x42) minus Brent: the refining margin on diesel."
+    how_to_read: "A wide crack means refined fuel is much more expensive than crude, hitting consumers and inflation."
+    his_view: "The most dangerous variable in energy: refined products, not crude, drive felt inflation and rates (Sept-Nov 2026). The crack could not be fixed because refining capacity in the Middle East and Russia was destroyed. In Dec 2026 a narrowing crack was 'more encouraging' than falling crude. No numeric level."
+    direction: "Wider = bearish; narrowing = easing inflation and rate vol."
+    thresholds:
+      - name: "Crack level"
+        value: null
+        unit: "USD/bbl"
+    citations:
+      - {date: "2026-09-29", file: "市场概述2026年9月29日", at: "00:22:16", zh: "原油里面最危险的其实是啊这个crack你叫什么列就列解差就", en: "In oil, the most dangerous thing is the crack (the gap between crude and products)."}
+      - {date: "2026-10-06", file: "市场概述2026年10月6日", at: "00:35:04", zh: "真正的问题是两个第一个是柴油这个东西解决不了裂解这个解决不了产能一方面", en: "The two real problems: first diesel (cracks can't be solved)."}
+      - {date: "2026-12-01", file: "市场概率2026年12月1日", at: "00:04:54", zh: "crackspread在比较好就是说我们不管什么原因我炼油的呃就是我们就", en: "The crack spread is getting better - more encouraging than crude easing."}
+    open_questions: ["Q11"]
+  ng:
+    coverage: partial
+    measures: "Natural gas futures (USD/MMBtu)."
+    how_to_read: "Gas matters for heating and power costs, especially in Europe."
+    his_view: "A European winter-heating and supply risk in the Iran war context: gas exports recovered to ~25-33% of pre-war levels (Oct 2026), supply side tight with little room for error. No level for US natural gas."
+    thresholds:
+      - name: "Gas level"
+        value: null
+        unit: "USD/MMBtu"
+    citations:
+      - {date: "2026-10-13", file: "市场概述2026年10月13日", at: "00:10:19", zh: "对天然气的这个取暖需求会移植上去那么这个上去的时候其实在在能源市", en: "Winter heating demand for gas in Europe leaves very little room for error."}
+      - {date: "2026-03-03", file: "市场概述2026年3月3日", at: "00:24:41", zh: "反应比较大的是天然气对欧洲影响我觉得会对美国大很多吧对欧洲对日", en: "Oil didn't react that much; gas reacted more, with a bigger impact on Europe."}
+    open_questions: ["Q11"]
+  usdjpy:
+    coverage: partial
+    measures: "Dollar/yen exchange rate."
+    how_to_read: "A rising USD/JPY means a weaker yen, which fuels yen carry trades and can unwind violently if reversed."
+    his_view: "Not a core input: in Jan 2026 he did not see the yen carry trade as a big market risk; in Nov 2025 a weaker yen from Japanese fiscal stimulus would add carry flows into the US. He gave no level."
+    thresholds:
+      - name: "USD/JPY level"
+        value: null
+        unit: "JPY"
+    citations:
+      - {date: "2026-01-27", file: "市场概述2026年1月27日", at: "00:31:52", zh: "没有看到日元利率或者DollarYenrateYenrat", en: "I don't see yen rates or dollar-yen having a big carry-trade impact on the market (short-term uncertainty though)."}
+      - {date: "2025-11-18", file: "市场概述2025年11月18日", at: "00:14:40", zh: "日元兑美元走弱还要增加carrytrade钱还要到美国去所以这些东西呢就是你会看到在", en: "If the yen weakens further against the dollar the carry trade increases and money goes to the US."}
+    open_questions: ["Q13"]
+  nikkei:
+    coverage: not_covered
+    measures: "Nikkei 225 index."
+    how_to_read: "Japanese equity market level."
+    his_view: "Not discussed (the Nikkei is never named)."
+    thresholds:
+      - name: "Nikkei level"
+        value: null
+        unit: "idx"
+    citations:
+      []
+    open_questions: ["Q13"]
+  jp10:
+    coverage: partial
+    measures: "Japan 10-year government bond yield (OECD monthly via FRED)."
+    how_to_read: "Rising JGB yields squeeze Japanese financial institutions and can pull global long yields up."
+    his_view: "Japan is the weak point in the debt story: rates rising from zero cause big losses at financial institutions and Japan's debt ratio is very high (Sept 2026). No level."
+    thresholds:
+      - name: "JGB level"
+        value: null
+        unit: "%"
+    citations:
+      - {date: "2026-09-08", file: "市场概述2026年9月8日", at: "00:23:54", zh: "日本利率基本上从零升上来的这个过程里面会让日本的金融机构蒙受巨大的损", en: "Japanese rates rising from zero will cause huge losses at Japanese financial institutions."}
+    open_questions: ["Q13"]
+  cot_jy:
+    coverage: not_covered
+    measures: "CFTC: leveraged-fund net position in yen futures."
+    how_to_read: "Positioning in the yen (carry trade proxy)."
+    his_view: "Not discussed."
+    thresholds:
+      - name: "Net position"
+        value: null
+        unit: "ct"
+    citations:
+      []
+    open_questions: ["Q13"]
+  btc:
+    coverage: partial
+    measures: "Bitcoin price (USD)."
+    how_to_read: "A liquidity-sensitive risk asset."
+    his_view: "Dec 2026: bitcoin fell to ~$40-45k; he sees it as a trading asset like gold with trading opportunities but not a tech revolution (AI is its competitor). Bitcoin has no ROI and is driven by liquidity (Jun 2024); big money was not selling in Jan 2026. No level."
+    thresholds:
+      - name: "BTC level"
+        value: null
+        unit: "USD"
+    citations:
+      - {date: "2026-12-08", file: "市场概述2026年12月8日", at: "00:35:44", zh: "比特币呢现在是一个交易类资产也就是它有可能会反弹因为毕竟IC破掉是胡扯", en: "Bitcoin is now a trading asset - it has many trading opportunities but is not a tech revolution."}
+      - {date: "2026-01-06", file: "市场概述2026年1月6日", at: "00:31:07", zh: "大资金我身边大资金还是没有卖币的所以我之前就说了就是这个推动后面推动的很", en: "The big money around me has still not sold coins."}
+    open_questions: ["Q13"]
+  cot_btc:
+    coverage: not_covered
+    measures: "CFTC: leveraged-fund net position in CME bitcoin futures."
+    how_to_read: "Positioning in bitcoin futures."
+    his_view: "Not discussed."
+    thresholds:
+      - name: "Net position"
+        value: null
+        unit: "ct"
+    citations:
+      []
+    open_questions: ["Q13"]
+  cny:
+    coverage: partial
+    measures: "USD/CNY (and USD/CAD) ECB reference rates; tariff policy itself has no data feed."
+    how_to_read: "Yuan strength/weakness reflects China-US pressure but the yuan is managed."
+    his_view: "He calls the yuan a controlled currency and removed it from his EM basket. Tariffs: in Dec 2026 their effect on PCE is shrinking (tariffs ~15%), and a large part of 2026 core inflation came from tariffs. No tariff rule for dashboards."
+    thresholds:
+      - name: "USD/CNY level"
+        value: null
+        unit: "CNY"
+    citations:
+      - {date: "2026-10-13", file: "市场概述2026年10月13日", at: "00:13:08", zh: "相当于是个controlcurrency是一个受控的currency然后如果你说F", en: "I took the yuan out of the EM basket because it is a controlled currency."}
+      - {date: "2026-12-01", file: "市场概率2026年12月1日", at: "00:07:58", zh: "就是关税蓝色是油价然后呃这个图可能还是两周前吧一周多前然后蓝", en: "In the PCE forecast chart dark blue is tariffs and blue is oil; both are fading."}
+    open_questions: ["Q13"]
+  oil_rates:
+    coverage: covered
+    new_card: true   # added in the transcript review
+    measures: "Brent crude and the US 10Y yield, both rebased to 100 at the start of the window, so you can see whether they move together."
+    how_to_read: "If the lines move in lockstep, the 10Y is being priced off oil rather than off Fed policy, the 2026 liquidity-shock channel."
+    his_view: "Since the Iran war, the Fed stopped managing the long end, so the 10Y has been following crude and diesel (Oct 2026). Easing oil lowers rate vol, which repairs liquidity (Nov-Dec 2026). By Nov 2026 he says the long end should trend higher even without that oil link. No numeric correlation threshold."
+    direction: "Tight co-movement = bearish liquidity regime; decoupling = repair."
+    thresholds:
+      - name: "Co-movement level (e.g. rolling correlation)"
+        value: null
+    citations:
+      - {date: "2026-10-06", file: "市场概述2026年10月6日", at: "00:10:35", zh: "跟着是原油价格走的背后可以总结我一个逻辑原油价格涨然后通胀预", en: "The 10Y actually follows crude oil."}
+      - {date: "2026-10-27", file: "市场概述2026年10月27日", at: "00:20:50", zh: "利率呢就跟着油价开始波动就这么回事那么啊我不知道战争会怎么样啊就这个事情全世", en: "The Fed doesn't want to manage the long end, so rates started to fluctuate with oil."}
+    open_questions: ["Q20"]
+  term_premium:
+    coverage: covered
+    new_card: true   # added in the transcript review
+    measures: "NY Fed ACM 10-year term premium: the extra yield investors demand for holding 10-year Treasuries instead of rolling short bills (FRED series THREEFYTP10; needs the free FRED key)."
+    how_to_read: "Rising = investors demand more compensation for holding long bonds (heavier supply, more inflation/rate-vol risk)."
+    his_view: "A core long-term call: Jun 2026 'term premium should rise, not fall' and the curve should steepen; Nov 2026 'term premium rising is inevitable' because fiscal issuance cannot stop, even if yields do not rise in a straight line. Jan 2026: low rate vol allowed a 'term-premium carry trade' (borrow short, buy long) to continue until inflation returns. No level."
+    direction: "Rising term premium = bearish for long bonds and equity valuation; carry trades work while vol is low."
+    thresholds:
+      - name: "Term premium level"
+        value: null
+        unit: "%"
+    citations:
+      - {date: "2026-06-23", file: "市场概述2026年6月23日", at: "00:02:17", zh: "termpremium要变高而不是变低所以这个是我个人的看法所以我说一", en: "The term premium should be higher, not lower."}
+      - {date: "2026-11-10", file: "市场概述2026年11月10日", at: "00:30:06", zh: "这个Termpremium上升就是必然这是一个长期必然的事情我并不是说现在的国债", en: "The term premium rising is inevitable - a long-term certainty."}
+      - {date: "2026-01-27", file: "市场概述2026年1月27日", at: "00:21:40", zh: "termpremiumcarrytrade会延续一段时间直到什么时候呢直到第二次inflation", en: "The term-premium carry trade continues for a while, until inflation comes back."}
+    open_questions: ["Q19"]

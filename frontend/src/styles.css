@@ -43,3 +43,15 @@ code { background:#0e1627; padding:1px 5px; border-radius:4px; }
 .nowrap { white-space: nowrap; }
 .stance ul { margin: 4px 0 12px 18px; padding: 0; }
 .stance li { margin: 4px 0; }
+
+/* ---- per-card explanations (config/cards.yaml) ---- */
+.explain { border-top: 1px dashed var(--line); margin-top: 8px; padding-top: 6px; }
+.explain-bar { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+.explain-bar .link { margin-left: auto; padding-top: 0; }
+.explain-body { margin-top: 6px; font-size: 13px; }
+.explain-body p { margin: 6px 0; }
+.explain-body ul { margin: 4px 0 6px 18px; padding: 0; }
+.explain-body li { margin: 3px 0; }
+.cites li { color: var(--text); }
+.pointer { cursor: pointer; }
+.oq li { margin: 8px 0; }

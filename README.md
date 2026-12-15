@@ -28,7 +28,7 @@ docker compose up -d
 
 | Tab | Topic | Main indicators |
 |---|---|---|
-| Liquidity & rates | T1 | US 10Y/30Y (live + Treasury), 10Y-2Y, MOVE (rate-vol proxy), SOFR + p99 spread, TGA, Fed assets / RRP / NFCI (FRED) |
+| Liquidity & rates | T1 | US 10Y/30Y (live + Treasury), 10Y-2Y, **10Y term premium (FRED)**, **Brent vs 10Y (rebased)**, MOVE (rate-vol proxy), SOFR + p99 spread, TGA, Fed assets / RRP / NFCI (FRED) |
 | Credit & funding | T2 | HY / CCC / IG OAS (FRED), dollar index, CoreWeave as an AI-credit proxy |
 | Fed & labor | T3 | Fed funds, unemployment, payroll change, wages, CPI / core CPI YoY (all FRED) |
 | Positioning, flows & valuation | T4/T5 | VIX, VIX3M, term-structure ratio, SKEW, SPX gamma *estimate*, put/call OI, S&P drawdown, CFTC leveraged-fund / asset-manager positions, forward P/E (manual) |
@@ -36,6 +36,7 @@ docker compose up -d
 | Tariffs, energy, Japan & crypto | T7-T10 | Brent, ULSD-Brent crack, nat gas, USD/JPY, Nikkei, Japan 10Y, yen COT, Bitcoin, USD/CNY |
 | Shanghao stance | all | Curated summary (`config/stance.yaml`): latest stance, what would change his mind, levels he has cited, timeline of calls 2024-05 → 2026-11, his framework - every item linked to its episode |
 | Shanghao view | all | Per indicator: his latest dated statements with `youtu.be/<id>?t=<sec>` links (links to the video start for untimed transcripts) |
+| Open questions | - | Thresholds/rules the transcripts leave unclear (shown as "threshold TBD" on the cards), proposed-but-not-built indicators, per-card transcript coverage |
 | Notes feed | non-data topics | Politics, AI financing, power/supply chain, Intel foundry... newest first, each labelled by basis |
 | Alerts | - | Current rule status, thresholds, history |
 | Sources | - | Per-source status, age, errors |
@@ -65,6 +66,24 @@ want on the dashboard.
 
 **Gamma estimate caveat:** `net_gex` assumes dealers are long calls / short puts and sums gamma x open interest for
 options expiring within 45 days. It is a rough indicator, not a measurement of dealer positioning.
+
+## Card explanations ("What this means")
+
+Every card has a collapsible **What this means** block (tick **explain all cards** in the header, or open the page with
+`?explain=1`): what it measures, how to read it, Shanghao's view in English, bullish/bearish direction, thresholds, and
+citations (episode date + approximate `hh:mm:ss` + Google Drive transcript file name, with a `youtu.be/<id>?t=<sec>` link when
+the episode id is in `config/videos.csv`).
+
+* **One editable file:** `config/cards.yaml` (keys = chart ids in `backend/app/panels.py`). Served at `/api/cards` and merged into
+  `/api/panels`; no component hardcodes any indicator text, level or direction. The header of the file documents every field.
+* **No guessing:** a threshold with `value: null` is rendered as **"threshold TBD"** and listed under `open_questions:` (shown in the
+  **Open questions** tab). Cards the transcripts never discuss say "not discussed in the transcripts".
+* `backend/tests/test_cards.py` fails if a chart has no entry, a stated threshold lacks an `as_of` date, a covered card has no
+  citation, or a citation date is not a known episode.
+* Built from the 91 transcripts in the Drive folder (2024-05-28 .. 2026-12-08). Two of them (2026-12-01, 2026-12-08) are not yet in
+  `videos.csv`, so their citations have no video link (open question Q14). Transcripts are not stored in this repo.
+* **New cards from the review:** *10Y term premium* (NY Fed ACM via FRED `THREEFYTP10`, needs the free `FRED_API_KEY`) and *Brent vs US 10Y
+  (rebased)*. Indicators he stresses that have no free source are listed as proposals in `cards.yaml` (`proposals:`).
 
 ## The "Shanghao view" and transcripts
 
@@ -117,7 +136,7 @@ transcripts that arrive later appear without a restart. The header chip shows `t
 
 ```
 backend/app        FastAPI app, APScheduler jobs, SQLite, adapters (sources/), derived series, alert evaluator
-config/            alerts.yaml, indicators.yaml, notes.yaml, manual_inputs.yaml, videos.csv   (bind-mounted, editable)
+config/            alerts.yaml, cards.yaml, indicators.yaml, notes.yaml, manual_inputs.yaml, stance.yaml, videos.csv   (bind-mounted, editable)
 frontend/          React + Vite + ECharts, served by nginx in Docker (nginx proxies /api to the backend)
 tools/             check_alerts.py (standalone), transcribe.py (optional), import_transcripts_md.py (Whisper markdown -> <id>.txt)
 ```

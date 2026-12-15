@@ -3,8 +3,9 @@ import { api, fmt } from '../api'
 import Chart from './Chart'
 import { StaleBadge } from './Badges'
 import ViewSnippets from './ViewSnippets'
+import CardExplain from './CardExplain'
 
-export default function ChartCard({ chart, tick }) {
+export default function ChartCard({ chart, tick, explainAll }) {
   const [data, setData] = useState(null)
   const [showView, setShowView] = useState(false)
   const l = chart.latest
@@ -44,6 +45,7 @@ export default function ChartCard({ chart, tick }) {
         <div className="empty muted">loading…</div>
       )}
       {chart.note && <div className="small muted note">{chart.note}</div>}
+      <CardExplain explain={chart.explain} openAll={explainAll} />
       {chart.indicator && (
         <button className="link" onClick={() => setShowView((v) => !v)}>
           {showView ? 'Hide' : 'Show'} what he said

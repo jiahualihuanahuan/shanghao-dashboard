@@ -134,6 +134,12 @@ def view(key: str, limit: int = 6):
     return r
 
 
+@app.get("/api/cards")
+def cards():
+    """Card explanations, thresholds (null = TBD), citations and open questions from config/cards.yaml."""
+    return get_service().cards()
+
+
 @app.get("/api/stance")
 def stance():
     return get_service().stance()

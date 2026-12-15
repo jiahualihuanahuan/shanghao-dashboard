@@ -8,6 +8,7 @@ from pathlib import Path
 import yaml
 
 from . import alerts_core, derived, ingest, sources
+from . import cards as cards_mod
 from .db import DB, now_iso
 from .panels import PANELS
 from .settings import Settings
@@ -52,6 +53,7 @@ class Service:
         self.videos = load_videos(cd / "videos.csv")
         sp = cd / "stance.yaml"
         self.stance_cfg = (yaml.safe_load(sp.read_text(encoding="utf-8")) or {}) if sp.exists() else {}
+        self.cards_cfg = cards_mod.load_cards_file(cd / "cards.yaml")
         self.tindex = TranscriptIndex(self.s.transcripts_dir, self.videos, self.indicators)
         self.tindex.scan()
         _, self.manual_meta = ingest.load_manual(cd / "manual_inputs.yaml")
@@ -108,14 +110,19 @@ class Service:
                 return f"source error: {row['last_error']}"
         return "no data yet (waiting for first refresh)"
 
+    def cards(self) -> dict:
+        """Per-card explanations (config/cards.yaml) with threshold status and citation links."""
+        return cards_mod.prepare(self.cards_cfg, self.videos)
+
     def panels(self) -> list:
         full = self.full_series()
+        explain = self.cards()["cards"]
         out = []
         for p in PANELS:
             charts = []
             for c in p["charts"]:
                 infos = [self._chart_series_info(s, full) for s in c["series"]]
-                charts.append({**c, "latest": infos[0], "members": infos})
+                charts.append({**c, "latest": infos[0], "members": infos, "explain": explain.get(c["id"])})
             out.append({"id": p["id"], "title": p["title"], "topic": p["topic"],
                         "topic_name": self.topics.get(p["topic"], ""), "charts": charts})
         return out
