@@ -23,7 +23,7 @@ def test_script_reports_breach_then_dedupes(tmp_path, fixture_get):
     for a in out["triggered"]:       # contract used by the scheduled routine
         assert {"id", "metric", "value", "threshold", "as_of", "source", "stale", "message", "basis"} <= set(a)
     assert any(g["group"] == "fred" for g in out["sources_without_key"])
-    assert {u["metric"] for u in out["unavailable"]} >= {"hy_oas", "ccc_oas", "unrate", "manual_fwd_pe_sp500"}
+    assert {u["metric"] for u in out["unavailable"]} >= {"hy_oas", "ccc_oas", "unrate", "sahm_gap"}
     json.dumps(out)                                          # must be JSON-serialisable
     out2 = check_alerts.run(CFG, MAN, state, env, get=fixture_get)
     assert not out2["triggered"] and "us10y_ge_5_5" in out2["ongoing"]       # cooldown dedupe

@@ -58,7 +58,7 @@ def test_real_config_indicators_compile_and_videos_seed():
     import yaml
     ind = yaml.safe_load((ROOT / "config" / "indicators.yaml").read_text())
     vids = load_videos(ROOT / "config" / "videos.csv")
-    assert len(vids) == 90 and vids["Vk43i8mBJlA"]["date"] == "2025-12-30"   # title says 2026年12月30日
+    assert len(vids) == 93 and vids["Vk43i8mBJlA"]["date"] == "2025-12-30"   # title says 2026年12月30日
     assert vids["eiD3P7mzSRU"]["date"] == "2025-03-04" and vids["PweaTXhs-aU"]["date"] == "2026-05-05"
     ti = TranscriptIndex(Path("/nonexistent"), vids, ind["indicators"])
     assert len(ti.indicators) >= 15

@@ -41,6 +41,41 @@ def _drawdown(s: Series, n: int = 252) -> Series:
     return out
 
 
+def sahm_gap(unrate: Series) -> Series:
+    """Sahm rule gap = 3-month average of the unemployment rate minus the lowest 3-month average of the PREVIOUS 12 months
+    (St. Louis Fed 'real-time' definition). A reading >= 0.50 is the recession trigger. Monthly input."""
+    avg = [(unrate[i][0], sum(v for _, v in unrate[i - 2:i + 1]) / 3.0) for i in range(2, len(unrate))]
+    return [(avg[i][0], avg[i][1] - min(v for _, v in avg[max(0, i - 12):i])) for i in range(1, len(avg))]
+
+
+def monthly_change(level: Series) -> Series:
+    return [(level[i][0], level[i][1] - level[i - 1][1]) for i in range(1, len(level))]
+
+
+def trailing_mean(s: Series, n: int = 3) -> Series:
+    return [(s[i][0], sum(v for _, v in s[i - n + 1:i + 1]) / n) for i in range(n - 1, len(s))]
+
+
+CORR_WINDOW = 60  # observations (trading days) in the rolling Brent / 10Y correlation
+
+
+def rolling_corr(a: Series, b: Series, window: int = CORR_WINDOW) -> Series:
+    """Rolling Pearson correlation of DAILY CHANGES of a and b (dates aligned by forward fill). No alert is attached:
+    the link is real but unstable (see config/cards.yaml, oil_rates_corr)."""
+    pts = ffill_align(a, b)
+    da = [(pts[i][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]) for i in range(1, len(pts))]
+    out = []
+    for i in range(window - 1, len(da)):
+        w = da[i - window + 1:i + 1]
+        xs, ys = [x[1] for x in w], [x[2] for x in w]
+        mx, my = sum(xs) / window, sum(ys) / window
+        sxx = sum((x - mx) ** 2 for x in xs)
+        syy = sum((y - my) ** 2 for y in ys)
+        if sxx > 0 and syy > 0:
+            out.append((w[-1][0], sum((x - mx) * (y - my) for x, y in zip(xs, ys)) / (sxx * syy) ** 0.5))
+    return out
+
+
 # id -> (label, unit, decimals, stale_days, source, deps(list of base ids), func(series_map)->Series)
 DERIVED = {
     "us10y": ("US 10Y yield (best of live/Treasury)", "%", 3, 4, "Yahoo (unofficial) / US Treasury",
@@ -84,6 +119,18 @@ DERIVED = {
     "sofr": ("SOFR", "%", 2, 5, "NY Fed", ["nyfed_sofr"], lambda s: s.get("nyfed_sofr") or []),
     "sofr_p99_spread": ("SOFR 99th pct - median", "pp", 2, 5, "NY Fed", ["nyfed_sofr_p99_spread"],
                         lambda s: s.get("nyfed_sofr_p99_spread") or []),
+    "sahm_gap": ("Sahm rule gap (3m avg unemployment minus 12m low)", "pp", 2, 50, "FRED UNRATE (calculated)",
+                 ["fred_unrate"], lambda s: sahm_gap(s.get("fred_unrate") or [])),
+    "nfp_mom": ("Nonfarm payrolls, monthly change", "k", 0, 50, "FRED PAYEMS (calculated)", ["fred_payems"],
+                lambda s: monthly_change(s.get("fred_payems") or [])),
+    "nfp_3m": ("Nonfarm payrolls, 3-month average change", "k", 0, 50, "FRED PAYEMS (calculated)", ["fred_payems"],
+               lambda s: trailing_mean(monthly_change(s.get("fred_payems") or []), 3)),
+    "brent_us10y_corr60": ("Rolling 60-day correlation of daily changes: Brent vs US 10Y", "corr", 2, 5,
+                           "Yahoo / Treasury / FRED (calculated)", ["yh_brent", "fred_brent", "yh_tnx", "ust_10y"],
+                           lambda s: rolling_corr(pick(s, "yh_brent", "fred_brent"), pick(s, "yh_tnx", "ust_10y"))),
+    "sofr_iorb": ("SOFR minus IORB (repo funding vs policy floor)", "pp", 2, 6, "NY Fed / FRED (calculated)",
+                  ["nyfed_sofr", "fred_iorb"],
+                  lambda s: _spread(s.get("nyfed_sofr") or [], s.get("fred_iorb") or [], lambda x, y: x - y)),
     "unrate": ("Unemployment rate", "%", 1, 50, "FRED", ["fred_unrate"], lambda s: s.get("fred_unrate") or []),
 }
 

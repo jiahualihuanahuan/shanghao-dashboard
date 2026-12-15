@@ -149,15 +149,6 @@ alerts:
     enabled: false
     basis: heuristic, DISABLED by default until calibrated (crude estimate; assumes dealers are long calls / short puts)
     message: "SPX net gamma estimate {value} $bn/1% (<= {threshold}): negative-gamma regime estimate"
-  - id: unrate_ge_4
-    metric: unrate
-    kind: level
-    op: ">="
-    threshold: 4.0
-    severity: low
-    basis: his stated level (2024-06 episode; may be outdated)
-    episode: W1pUl4cwvOY
-    message: "Unemployment {value}% >= {threshold}% (he said ~4% makes Fed cuts likely)"
   - id: unrate_ge_4_6
     metric: unrate
     kind: level
@@ -166,7 +157,7 @@ alerts:
     severity: medium
     basis: his stated level (2025-07-02 episode; reaffirmed nowhere later, may be outdated)
     episode: ZJTxHVYguQw
-    message: "Unemployment {value}% >= {threshold}% (he said unemployment reaching 4.6-4.7% would make current valuations clearly too high)"
+    message: "Unemployment {value}% >= {threshold}% (unemployment at 4.6-4.7% is the level the market was positioned for and where he said the Fed leans toward growth; not reached - Sahm rule below is the live check)"
   - id: us10y_ge_4_6
     metric: us10y
     kind: level
@@ -195,3 +186,19 @@ alerts:
     basis: his stated level (the 23x starting point)
     episode: ZPJgzAP-iqU
     message: "S&P 500 forward P/E (manual input) {value}x >= {threshold}x"
+  - id: sahm_ge_0_5
+    metric: sahm_gap
+    kind: level
+    op: ">="
+    threshold: 0.5
+    severity: high
+    basis: heuristic - standard Sahm recession rule (not Shanghao's), added at Jenny's request (Q4)
+    message: "Sahm rule gap {value} >= {threshold}: the recession trigger"
+  - id: move_ge_100
+    metric: move
+    kind: level
+    op: ">="
+    threshold: 100
+    severity: low
+    basis: heuristic - 100 is a round number chosen by Jenny, NOT sourced (Q2); 120+ is called crisis-like by a MOVE explainer blog
+    message: "MOVE {value} >= {threshold}: rate volatility elevated"

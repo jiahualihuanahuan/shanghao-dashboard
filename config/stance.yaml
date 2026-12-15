@@ -2,30 +2,44 @@
 # 2026-11-10; WOmqPSy7Bbw / 2026-04-21 had no transcript in the full set). Served at /api/stance and shown in the
 # "Shanghao stance" tab. Paraphrases of auto-transcribed speech (ASR errors possible, flagged with "(ASR?)").
 # Every item cites an episode id from videos.csv. Not investment advice, not buy/sell signals.
-as_of: "2026-11-10"
-source: "Full transcript set (89 of 90 episodes, faster-whisper large-v3 export, no timestamps) + earlier timed ASR"
+as_of: "2026-12-08"   # his views: last episode read is 2026-12-08 (2026-12-15 transcript not in Drive yet; BidClub summary only)
+source: "Drive transcripts (faster-whisper ASR, 91 episodes to 2026-12-08). The context block below is NOT his: it is public news/data, with links."
+
+context:   # external, dated facts shown next to his views (not his words); each has a link
+  - text: "The Fed hiked 25bp on 2026-12-09 to 4.00-4.25% (12-0 vote); the market had priced it, and it came a day after his 2026-12-08 episode that called a December hike 'certain'."
+    source: "AInvest, 2026-12-10"
+    url: "https://www.ainvest.com/news/the-fed-hiked-the-10-year-fell-the-bond-market-is-pricing-something-else-2612/"
+  - text: "December dot plot: median end-2027 policy rate 4.625% (i.e. one to two more hikes of 25bp possible before the pause)."
+    source: "Franklin Templeton, Fed flash insights"
+    url: "https://www.franklintempleton.com/articles/en/2026/12/flash-insights-higher-dots-lower-yields"
+  - text: "November payrolls -6k (vs about +86-92k expected); three-month average +47k; unemployment 4.0%."
+    source: "Axios, 2026-12-04"
+    url: "https://www.axios.com/2026/12/04/payrolls-fed-rates-inflation-immigration"
+  - text: "US 10Y closed at 4.88% on 2026-12-11 (2026 range 3.97-5.31%, peak 2026-10-05)."
+    source: "FRED DGS10"
+    url: "https://fred.stlouisfed.org/series/DGS10"
 
 latest:
-  episode: 63vcms-Sw6w
-  headline: "Short-term liquidity shock, not a fundamental AI top: stays constructive on AI/semis, wary of banks and financials."
+  episode: yiQsFK031T0
+  headline: "Rally on no buying: shorts are still very heavy, the AI debate is half real (ODM stockpiling, deployment) and half policy fight, and the Fed hike on Dec 9 is certain."
   points:
-    - text: "The Oct-Nov selloff is a liquidity shock that started in rates (oil-linked rate volatility after the Fed stopped managing the long end), spread to bonds/FX/European credit and then to AI equities; OpenAI and Anthropic fund-raises drained equity liquidity."
-      episode: 63vcms-Sw6w
-    - text: "Positioning and valuation are 'very empty': semis hedge-fund net exposure negative, buy/sell (long/short) ratio at a 10-year low comparable to the early-2026 Iran shock and the 2025 tariff shock; the market is in a 'downward bubble'. Very low positioning sets up violent rebounds."
-      episode: ZPJgzAP-iqU
-    - text: "After the Democratic sweep (as ASR heard it, including Texas) he sees three macro-liquidity risks: tighter regulation/pressure on the Fed (Warren on the banking committee), Warsh unwilling to support the long end with QE while Congress blocks deregulation, and a government shutdown."
-      episode: 63vcms-Sw6w
-    - text: "Liquidity should repair in steps: Iran easing -> oil down -> rate vol down -> credit buyers return -> liquidity. Expects multiple compression to continue (S&P around 20x instead of 23-24x even with rising earnings); most pessimistic on banks/financials, not on semis."
-      episode: 63vcms-Sw6w
-    - text: "AI demand: token demand is still far above supply ('beginning of the beginning'); coding demand (~300 bn) has not peaked; industry forward compute is priced in contango while public markets discount it; memory is cyclical - best case it holds current prices."
-      episode: ZPJgzAP-iqU
+    - text: "The previous week's rebound was a short squeeze with no real buying (small caps +30-40%), and it faded; long/short positioning is still very negative - the market is still heavily short AI/semis."
+      episode: yiQsFK031T0
+    - text: "The AI debate has two parts: a real one (Taiwan ODMs starting to stockpile - a deployment problem a few people are starting to notice) and a manufactured one (Anthropic/OpenAI stoking fear to push regulation; Jensen/industry pushing open development) - he compares the fight to a 'big brawl' with US two-party and US-China politics mixed in."
+      episode: yiQsFK031T0
+    - text: "Fed: a 25bp December hike is certain; he does not expect the market's ~100bp of further hikes and thinks even 50bp more is too much because inflation lags oil, tariffs and housing (rents are weak); he expects the new chair (Warsh, 'Kevin') to give no forward guidance."
+      episode: yiQsFK031T0
+    - text: "If the Fed turns very hawkish after the hike that is a short-term opportunity: systematic funds could sell at most about $40bn more, so the rebound afterwards would be violent (they sold about $250bn in a month)."
+      episode: yiQsFK031T0
+    - text: "2026-12-01: liquidity had begun to recover from about Nov 20 (weaker dollar, easing financial conditions) while shorts were crowded - the set-up he tied to a year-end rebound."
+      episode: cjgVKvMvoVg
   would_change_mind:
     - text: "A second round of war / oil spike re-igniting the oil -> rates -> liquidity chain."
       episode: ZPJgzAP-iqU
     - text: "Liquidity tightness persisting long enough to spread beyond AI/semis to Apple, Walmart and the broad S&P."
       episode: ZPJgzAP-iqU
-    - text: "Evidence that token demand / AI revenue really stalls (he argues the 2027-28 doubts are being over-priced while liquidity is thin)."
-      episode: 63vcms-Sw6w
+    - text: "Real evidence that deployment/demand stalls (ODM stockpiling spreading), as opposed to regulatory fear."
+      episode: yiQsFK031T0
 
 key_levels:
   - metric: us10y
@@ -35,19 +49,19 @@ key_levels:
     text: "Regime change in 2026: 10Y breaking 4.6% called 'a very dangerous signal' because it coincided with rising 10Y volatility (2026-05-19); by 2026-08-04 he said pricing at ~4.75% was too pessimistic about a hawkish Warsh; long-end yields to trend higher over time."
     episodes: [O5vCeOdh4P0, xEWIQ7fgUIw, YJ8cpZrdvfo]
   - metric: us10y
-    text: "5.5%+ could trigger another convexity-hedging wave (2026-10-13); rates spiked toward ~5.3 (ASR; maturity unclear) in the October shock."
+    text: "5.5%+ could trigger another convexity-hedging wave (2026-10-13; alert enabled; 5.0% is a marker only - the 10Y first closed above it on 2026-09-16 and peaked at 5.31% on 2026-10-05); rates spiked toward ~5.3 (ASR; maturity unclear) in the October shock."
     episodes: [xfiZFQJW3gk, KwpuAfVKNQI]
   - metric: move
     text: "Rate volatility, not the rate level, is the core risk to liquidity and equities (repeated 2026-05 .. 2026-11)."
     episodes: [O5vCeOdh4P0, Ca6l5KCuGoc, ydZQ-kVeYHw, xfiZFQJW3gk]
   - metric: unrate
-    text: "Unemployment ~4% makes Fed cuts likely (2024-06); 4.6-4.7% would make current valuations clearly too high (2025-07)."
+    text: "4.6-4.7% unemployment would make valuations clearly too high and tilt the Fed to growth (2025-07, 2026-03) - not reached; at 4.0% the Fed hiked in Dec 2026. (The old '~4% makes cuts likely' line was dropped.) Sahm-rule gap is the live recession check (not his indicator; -0.03 in Nov 2026)."
     episodes: [W1pUl4cwvOY, ZJTxHVYguQw]
   - metric: nfp
-    text: "Payrolls under ~80k would be needed for a 50bp cut (2024-08-27); trusts payrolls over the unemployment rate when they conflict."
+    text: "Trusts payrolls over the unemployment rate when they conflict. His old 80k/120k lines are retired: breakeven job growth is now ~15-30k a month (Brookings); the dashboard shows the 3-month average (+47k, Nov 2026)."
     episodes: [0i-KND1y-x8, W1pUl4cwvOY]
   - metric: manual_fwd_pe_sp500
-    text: "S&P forward P/E: 22x is already high, a recession takes it to ~15x (2025-05); 19.3x vs 18.1x at the 2025 tariff low (2026-09-15); now compressed to ~20x vs 23-24x at the peak."
+    text: "S&P forward P/E (now 16.6x vs 10y avg 19.1x, Dec 2026): 22x is already high, a recession takes it to ~15x (2025-05); 19.3x vs 18.1x at the 2025 tariff low (2026-09-15); now compressed to ~20x vs 23-24x at the peak."
     episodes: [aEda4v32hvc, sZi9d2wjmFE, 63vcms-Sw6w]
   - metric: spx
     text: "In a recession the S&P could fall to ~4000 (2025-04-15, during the tariff shock)."
@@ -116,3 +130,6 @@ timeline:
   - period: "2026-10 .. 2026-11"
     stance: "Oil-linked rate volatility caused a liquidity shock that spread to AI; admits underestimating liquidity vs AI fundamentals; says rate vol is easing, positioning and valuation are extremely low; stays bullish AI/semis long-term, cautious on financials and on multiples."
     episodes: [ydZQ-kVeYHw, xfiZFQJW3gk, KwpuAfVKNQI, ZPJgzAP-iqU, 63vcms-Sw6w]
+  - period: "2026-12"
+    stance: "Rebound without buyers; positioning very short; December 25bp hike certain but he doubts the market's further ~100bp of hikes (inflation lags); a hawkish Fed after the hike could be a short-term buying chance; AI debate part real (ODM stockpiling), part regulatory fight. (Fed hiked Dec 9 - see context.)"
+    episodes: [cjgVKvMvoVg, yiQsFK031T0]

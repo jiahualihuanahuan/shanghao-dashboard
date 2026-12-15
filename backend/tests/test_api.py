@@ -33,7 +33,7 @@ def client(tmp_path, monkeypatch, fixture_get):
 
 def test_health_and_fred_degrades(client):
     h = client.get("/api/health").json()
-    assert h["ok"] and h["fred_key"] is False and h["transcripts"] == {"transcribed": 1, "total": 90}
+    assert h["ok"] and h["fred_key"] is False and h["transcripts"] == {"transcribed": 1, "total": 93}
     src = {s["group"]: s for s in client.get("/api/sources").json()}
     assert src["yahoo"]["state"] == "ok" and src["fred"]["state"] == "needs_key"
     panels = {p["id"]: p for p in client.get("/api/panels").json()}
@@ -117,7 +117,8 @@ def test_failed_source_reports_state(tmp_path, fixture_get):
 def test_stance_endpoint_resolves_episodes(client):
     d = client.get("/api/stance").json()
     assert d["as_of"] and d["latest"]["headline"]
-    assert d["latest"]["episode"]["id"] == "63vcms-Sw6w" and d["latest"]["episode"]["date"] == "2026-11-10"
+    assert d["latest"]["episode"]["id"] == "yiQsFK031T0" and d["latest"]["episode"]["date"] == "2026-12-08"
+    assert any("4.00-4.25" in c["text"] for c in d["context"]) and all(c["url"] for c in d["context"])
     for t in d["timeline"]:
         assert t["episodes"] and all(e["date"] for e in t["episodes"]), t["period"]   # every cited id is in videos.csv
     for k in d["key_levels"]:

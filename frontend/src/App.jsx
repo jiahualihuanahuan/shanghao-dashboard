@@ -72,7 +72,13 @@ export default function App() {
         {panel && (
           <div>
             <div className="small muted topic">{panel.topic} · {panel.topic_name}</div>
-            <div className="grid">{panel.charts.map((c) => <ChartCard key={c.id} chart={c} tick={tick} explainAll={explainAll} />)}</div>
+            <div className="grid">{panel.charts.filter((c) => !c.extras).map((c) => <ChartCard key={c.id} chart={c} tick={tick} explainAll={explainAll} />)}</div>
+            {panel.charts.some((c) => c.extras) && (
+              <details className="extras">
+                <summary>Extras: not discussed in the transcripts ({panel.charts.filter((c) => c.extras).length}), hidden by default</summary>
+                <div className="grid">{panel.charts.filter((c) => c.extras).map((c) => <ChartCard key={c.id} chart={c} tick={tick} explainAll={explainAll} />)}</div>
+              </details>
+            )}
           </div>
         )}
         {tab === 'stance' && <StancePanel />}

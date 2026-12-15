@@ -4,10 +4,10 @@ manual:
   - id: fwd_pe_sp500
     label: S&P 500 forward P/E (x)
     unit: x
-    value:
-    as_of:
+    value: 16.6
+    as_of: "2026-12-11"
     stale_days: 14
-    note: He uses forward P/E (23x -> 18x in 2026). No free reliable live API.
+    note: "FactSet Earnings Insight (free, weekly), value quoted via FINILA for 2026-12-11; 10-year average 19.1. Update weekly."
   - id: fed_hike_pricing
     label: Market-implied Fed hikes priced (number)
     unit: hikes
@@ -36,3 +36,24 @@ manual:
     as_of:
     stale_days: 14
     note: Prime-broker data is paid; enter what you have.
+  - id: pos_cta_flow_bn
+    label: CTA / systematic net flow over the past month (USD bn, negative = selling)
+    unit: $bn
+    value: -250
+    as_of: "2026-12-08"
+    stale_days: 14
+    note: "From his 2026-12-08 episode ('sold 250bn in the past month', ~40bn more could be sold). Bank-research estimate; paid data."
+  - id: pos_hf_long_short
+    label: Hedge-fund long/short ratio (x)
+    unit: x
+    value:
+    as_of:
+    stale_days: 14
+    note: He says it is at a 10-year low (2026-11-03) and mentioned ~1.5; the exact series is paid (Goldman prime book). Type your own.
+  - id: pos_prime_net
+    label: Prime-book net leverage (%)
+    unit: "%"
+    value:
+    as_of:
+    stale_days: 14
+    note: Goldman prime-book data (paid). Type your own.

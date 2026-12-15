@@ -24,9 +24,15 @@ FRED = {
     "fred_brent": ("DCOILBRENTEU", "Brent spot (EIA via FRED)", "USD/bbl", 7, 2),
     "fred_jp10y": ("IRLTLT01JPM156N", "Japan 10Y govt yield (OECD, monthly)", "%", 75, 2),
     "fred_usd_broad": ("DTWEXBGS", "Broad trade-weighted USD", "idx", 7, 2),
+    # Interest on reserve balances (policy-rate floor): for the "collateralized lending rate minus policy rate" card.
+    "fred_iorb": ("IORB", "Interest rate on reserve balances (IORB)", "%", 6, 2),
     # NY Fed ACM 10Y term premium (daily, lags a few days). Added for the transcript-review card "term_premium".
     "fred_term_premium": ("THREEFYTP10", "NY Fed ACM 10Y term premium", "%", 8, 2),
 }
+# Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
+# everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.
+FULL_HISTORY = {"fred_hy_oas", "fred_ccc_oas", "fred_ig_oas", "fred_term_premium", "fred_unrate", "fred_payems"}
+FULL_START = "1990-01-01"
 SERIES = [(sid, lab, unit, st, dec, "FRED") for sid, (_f, lab, unit, st, dec) in FRED.items()]
 
 
@@ -52,7 +58,7 @@ def fetch(get, env):
     out, errors = {}, []
     for sid, (fid, *_r) in FRED.items():
         try:
-            out[sid] = parse_obs(get(URL.format(sid=fid, key=key, start=start)))
+            out[sid] = parse_obs(get(URL.format(sid=fid, key=key, start=FULL_START if sid in FULL_HISTORY else start)))
         except Exception as e:
             errors.append(f"{fid}: {str(e).replace(key, '***')}")
     if not out:

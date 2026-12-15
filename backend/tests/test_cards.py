@@ -8,7 +8,7 @@ from app.transcripts import load_videos
 
 CONFIG = Path(__file__).resolve().parents[2] / "config"
 # Episodes that exist in the Drive transcript folder but not yet in videos.csv (no YouTube id known): see open question Q14.
-DRIVE_ONLY = {"2026-12-01", "2026-12-08"}
+DRIVE_ONLY: set = set()   # all Drive episodes now have a YouTube id in videos.csv (Q14)
 
 
 def _cfg():
@@ -39,8 +39,8 @@ def test_citation_links_deep_link_when_episode_known():
     api = cards_mod.prepare(_cfg(), videos)
     c = api["cards"]["us10y"]["citations"][1]                                       # 2026-05-19 episode
     assert c["video_id"] == "O5vCeOdh4P0" and re.match(r"^https://youtu\.be/O5vCeOdh4P0\?t=\d+$", c["url"])
-    dec = [c for c in api["cards"]["unrate"]["citations"] if c["date"] == "2026-12-08"][0]
-    assert dec["url"] is None                                                       # id unknown -> no link, no guess
+    dec = [c for c in api["cards"]["unrate"]["citations"] if c.get("date") == "2026-12-08" and not c.get("external")]
+    assert dec and all(c["video_id"] == "yiQsFK031T0" for c in dec)                 # Q14: id now known -> deep link
 
 
 def test_validate_catches_missing_and_invented_entries():

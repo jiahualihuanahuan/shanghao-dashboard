@@ -55,3 +55,12 @@ code { background:#0e1627; padding:1px 5px; border-radius:4px; }
 .cites li { color: var(--text); }
 .pointer { cursor: pointer; }
 .oq li { margin: 8px 0; }
+
+/* Extras: cards he never discusses, collapsed by default */
+details.extras { margin-top: 14px; border: 1px dashed var(--border, #2a3340); border-radius: 8px; padding: 6px 10px; }
+details.extras > summary { cursor: pointer; color: var(--muted, #8a97a8); font-size: 13px; padding: 4px 0; }
+details.extras[open] > summary { margin-bottom: 8px; }
+.oq .resolved { opacity: .85; }
+.oq .tag { font-size: 11px; padding: 1px 6px; border-radius: 8px; margin-left: 6px; }
+.oq .tag.res { background: #1f4d36; color: #9be3b8; }
+.oq .tag.open { background: #5a4415; color: #ffd98a; }

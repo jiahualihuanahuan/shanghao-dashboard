@@ -31,6 +31,12 @@ export default function StancePanel() {
       <h3>Latest stance <Eps eps={L.episode} /></h3>
       <div className="note"><b>{L.headline}</b></div>
       <ul>{L.points.map((p, i) => <li key={i}>{p.text}<Eps eps={p.episode} /></li>)}</ul>
+      {d.context && d.context.length > 0 && (
+        <>
+          <h3>Context since then <span className="muted small">(public news/data, not his views)</span></h3>
+          <ul>{d.context.map((c, i) => <li key={i}>{c.text} <a href={c.url} target="_blank" rel="noreferrer">{c.source}</a></li>)}</ul>
+        </>
+      )}
       <h3>What would change his mind / risks he names</h3>
       <ul>{L.would_change_mind.map((p, i) => <li key={i}>{p.text}<Eps eps={p.episode} /></li>)}</ul>
       <h3>Levels he has cited</h3>

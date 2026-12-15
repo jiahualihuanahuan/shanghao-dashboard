@@ -122,7 +122,12 @@ class Service:
             charts = []
             for c in p["charts"]:
                 infos = [self._chart_series_info(s, full) for s in c["series"]]
-                charts.append({**c, "latest": infos[0], "members": infos, "explain": explain.get(c["id"])})
+                ex = explain.get(c["id"])
+                if ex and ex.get("bands"):      # percentile bands computed from the available history of the named series
+                    ex = {**ex, "bands_data": cards_mod.bands(full.get(ex["bands"]["series"]) or [],
+                                                              tuple(ex["bands"].get("percentiles") or (50, 75, 90, 95)))}
+                charts.append({**c, "latest": infos[0], "members": infos, "explain": ex,
+                               "extras": bool(ex and ex.get("extras"))})
             out.append({"id": p["id"], "title": p["title"], "topic": p["topic"],
                         "topic_name": self.topics.get(p["topic"], ""), "charts": charts})
         return out
@@ -210,7 +215,7 @@ class Service:
             latest["points"] = items(latest.get("points"))
             latest["would_change_mind"] = items(latest.get("would_change_mind"))
         fw = [{**f, "topic_name": self.topics.get(f.get("topic"), "")} for f in c.get("framework") or []]
-        return {"as_of": c.get("as_of"), "source": c.get("source"), "latest": latest, "key_levels": items(c.get("key_levels")),
+        return {"as_of": c.get("as_of"), "source": c.get("source"), "context": c.get("context") or [], "latest": latest, "key_levels": items(c.get("key_levels")),
                 "framework": fw, "timeline": items(c.get("timeline")), "disclaimer": DISCLAIMER}
 
     def notes_feed(self) -> list:
