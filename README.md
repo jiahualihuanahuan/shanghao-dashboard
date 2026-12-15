@@ -1,161 +1,45 @@
-# Shanghao dashboard
+# Shanghao dashboard / 上好宏观看板
 
-A self-hosted, real-time-ish market dashboard that turns the topics covered in the weekly Chinese-language market
-overviews of YouTube channel **@shanghaojin** into live indicators with free public data. Each indicator links to
-what he said about it (from the video transcripts), newest episode first.
+A self-hosted macro dashboard built around the views of the YouTuber Shanghao Jin. Every card says what he said, when, and with a video link; thresholds he never stated stay empty ("threshold TBD").
+一个以 Shanghao Jin 的观点为主线的自托管宏观看板。每张卡片都写明他说了什么、何时说的并附视频链接；他没明确说过的阈值保持空白（"threshold TBD"）。
 
-> **Not investment advice.** The dashboard shows indicators and what a commentator said. It never produces buy/sell
-> signals. Transcript snippets are *auto-transcribed speech* and can contain errors.
+> Not investment advice. Free public data only. The transcripts are **not** in this repo. / 非投资建议；仅使用免费公开数据；转写稿不在本仓库中。
 
-```
-docker compose up -d        # then open http://localhost:8080
-```
+## Core points / 核心要点
 
-## Quick start
-
-```bash
-cp .env.example .env        # optional: add FRED_API_KEY (free), set TRANSCRIPTS_HOST_PATH
-docker compose up -d
-```
-
-* UI: <http://localhost:8080> (`WEB_PORT`, `BIND_ADDR` in `.env`; there is **no login** - keep `BIND_ADDR=127.0.0.1` unless
-  you are on a trusted network).
-* JSON endpoints: `/api/health`, `/api/panels`, `/api/alerts`, `/api/alerts/history`, `/api/view/<indicator>`, `/api/stance`, `/api/notes`, `/api/sources`.
-* Without a `FRED_API_KEY` the FRED panels (credit spreads, jobs, CPI, Fed balance sheet) show **"add FRED key"**; every
-  other panel works. Get a free key at <https://fred.stlouisfed.org/docs/api/api_key.html>. Nothing is registered for you.
-
-## What is in it
-
-| Tab | Topic | Main indicators |
+| # | Point / 要点 | Detail / 详情 |
 |---|---|---|
-| Liquidity & rates | T1 | US 10Y/30Y (live + Treasury), 10Y-2Y, **10Y term premium (FRED)**, **Brent vs 10Y (rebased)**, MOVE (rate-vol proxy), SOFR + p99 spread, TGA, Fed assets / RRP / NFCI (FRED) |
-| Credit & funding | T2 | HY / CCC / IG OAS (FRED), dollar index, CoreWeave as an AI-credit proxy |
-| Fed & labor | T3 | Fed funds, unemployment, payroll change, wages, CPI / core CPI YoY (all FRED) |
-| Positioning, flows & valuation | T4/T5 | VIX, VIX3M, term-structure ratio, SKEW, SPX gamma *estimate*, put/call OI, S&P drawdown, CFTC leveraged-fund / asset-manager positions, forward P/E (manual) |
-| AI & semiconductors | T6 | Semis basket, hyperscalers, software vs semis (rebased), capex figures (manual) |
-| Tariffs, energy, Japan & crypto | T7-T10 | Brent, ULSD-Brent crack, nat gas, USD/JPY, Nikkei, Japan 10Y, yen COT, Bitcoin, USD/CNY |
-| Shanghao stance | all | Curated summary (`config/stance.yaml`): latest stance, what would change his mind, levels he has cited, timeline of calls 2024-05 → 2026-11, his framework - every item linked to its episode |
-| Shanghao view | all | Per indicator: his latest dated statements with `youtu.be/<id>?t=<sec>` links (links to the video start for untimed transcripts) |
-| Open questions | - | Thresholds/rules the transcripts leave unclear (shown as "threshold TBD" on the cards), proposed-but-not-built indicators, per-card transcript coverage |
-| Notes feed | non-data topics | Politics, AI financing, power/supply chain, Intel foundry... newest first, each labelled by basis |
-| Alerts | - | Current rule status, thresholds, history |
-| Sources | - | Per-source status, age, errors |
+| 1 | 10Y yield: speed + rate vol matter more than the level / 10年期收益率：速度和波动率比点位重要 | [core-10y-levels](docs/core-10y-levels.md) |
+| 2 | Rate volatility is the core liquidity risk / 利率波动率是流动性核心风险 | [core-rate-volatility](docs/core-rate-volatility.md) |
+| 3 | Oil → rates → liquidity chain / 油价→利率→流动性传导链 | [core-oil-rates-chain](docs/core-oil-rates-chain.md) |
+| 4 | Jobs: payrolls first; Sahm rule as live check / 就业：非农优先，萨姆规则实时检查 | [core-sahm-rule](docs/core-sahm-rule.md) |
+| 5 | Valuation compression (forward P/E) / 估值压缩（前瞻市盈率） | [core-forward-pe](docs/core-forward-pe.md) |
+| 6 | Positioning and gamma: crowded shorts = violent rebounds / 仓位与Gamma：空头拥挤=剧烈反弹 | [core-positioning-gamma](docs/core-positioning-gamma.md) |
+| 7 | Credit (CCC, HY) as the early warning; AI financing / 信用（CCC、高收益）预警；AI融资 | [core-credit-ai-debt](docs/core-credit-ai-debt.md) |
+| 8 | Methodology: liquidity first / 方法论：先看流动性 | [core-method](docs/core-method.md) |
 
-Every card shows a **stale badge** (latest observation older than expected) and its source. Data panels poll every 60 s;
-the backend refreshes each source on its own cadence.
+## His thresholds at a glance / 阈值速览
 
-## Data sources (all free, public)
+| Indicator / 指标 | Level / 数值 | Meaning / 含义 |
+|---|---|---|
+| US 10Y | 5.5% | Possible next convexity-hedging wave (Oct 2026); alert on / 可能触发下一轮凸性对冲（预警已启用） |
+| US 10Y | 4.6% | "Very dangerous" with rising rate vol (May 2026); stale, alert off / 配合波动率上升“很危险”（已过时，预警关闭） |
+| Unemployment / 失业率 | 4.6% | Fed leans to growth, valuations too high; not reached / 美联储转向保增长（尚未出现） |
+| Forward P/E / 前瞻市盈率 | 18x | 2026 low he cited; already crossed (16.6x) / 他提到的2026低点（已跌破） |
+| VIX | 18, 45-50 | Observations only, no alert rule / 仅为观察，不设规则 |
+| Not his / 非他所说 | MOVE 100, Sahm 0.50, 5.0% 10Y marker | Added by Jenny (labelled on the cards) / 由Jenny加入（卡片上已标注） |
 
-| Source | Used for | Key? | Backend refresh |
-|---|---|---|---|
-| Yahoo Finance chart endpoint (**unofficial**, can break/rate-limit) | indices, yields, FX, futures, stocks, BTC | no | 10 min |
-| Cboe CSV (`cdn.cboe.com`) | VIX/VIX3M official closes, SKEW | no | 3 h |
-| Cboe delayed SPX option chain | gamma exposure *estimate*, put/call OI | no | 20 min |
-| US Treasury yield-curve XML | 3M-30Y par yields | no | 1 h |
-| FiscalData (Daily Treasury Statement) | TGA balance | no | 6 h |
-| NY Fed markets API | SOFR + percentiles | no | 1 h |
-| CFTC TFF weekly file | leveraged funds / asset managers net (ES, NQ, UST10Y, JPY, BTC) | no | 6 h (weekly data) |
-| Frankfurter (ECB reference) | USD/JPY, CNY, CAD, EUR | no | 6 h |
-| CoinGecko | Bitcoin | no | 10 min |
-| FRED API | spreads, labour, CPI, Fed balance sheet, Japan 10Y | **free key** | 3 h |
+Everything else is "threshold TBD". Details and quotes: see the docs above. / 其余均为“待定”。详情与引文见上方文档。
 
-Things he discusses that have **no free live source** (shown as notes / manual inputs instead): swaption and 6m10y
-swap vol, CDS, CTA dollar flows, prime-broker positioning, Fed-funds-futures hike pricing (CME FedWatch), forward P/E,
-DRAM spot prices, power-queue statistics, hyperscaler capex guidance. Use `config/manual_inputs.yaml` for numbers you
-want on the dashboard.
-
-**Gamma estimate caveat:** `net_gex` assumes dealers are long calls / short puts and sums gamma x open interest for
-options expiring within 45 days. It is a rough indicator, not a measurement of dealer positioning.
-
-## Card explanations ("What this means")
-
-Every card has a collapsible **What this means** block (tick **explain all cards** in the header, or open the page with
-`?explain=1`): what it measures, how to read it, Shanghao's view in English, bullish/bearish direction, thresholds, and
-citations (episode date + approximate `hh:mm:ss` + Google Drive transcript file name, with a `youtu.be/<id>?t=<sec>` link when
-the episode id is in `config/videos.csv`).
-
-* **One editable file:** `config/cards.yaml` (keys = chart ids in `backend/app/panels.py`). Served at `/api/cards` and merged into
-  `/api/panels`; no component hardcodes any indicator text, level or direction. The header of the file documents every field.
-* **No guessing:** a threshold with `value: null` is rendered as **"threshold TBD"** and listed under `open_questions:` (shown in the
-  **Open questions** tab). Cards the transcripts never discuss say "not discussed in the transcripts".
-* `backend/tests/test_cards.py` fails if a chart has no entry, a stated threshold lacks an `as_of` date, a covered card has no
-  citation, or a citation date is not a known episode.
-* Built from the 91 transcripts in the Drive folder (2024-05-28 .. 2026-12-08). Two of them (2026-12-01, 2026-12-08) are not yet in
-  `videos.csv`, so their citations have no video link (open question Q14). Transcripts are not stored in this repo.
-* **New cards from the review:** *10Y term premium* (NY Fed ACM via FRED `THREEFYTP10`, needs the free `FRED_API_KEY`) and *Brent vs US 10Y
-  (rebased)*. Indicators he stresses that have no free source are listed as proposals in `cards.yaml` (`proposals:`).
-
-## The "Shanghao view" and transcripts
-
-The backend reads `<video_id>.txt` files from the folder mounted at `/data/transcripts`. Two line formats are accepted:
-`[seconds] text` (timed; snippets deep-link to `?t=<sec>`) and plain `text` lines (untimed, e.g. a Whisper text export;
-snippets link to the video start and show a *no timestamp* badge). Lines starting with `#` are comments. The folder is mounted
-read-only (set `TRANSCRIPTS_HOST_PATH`). **A fresh clone has no transcripts, so the Shanghao view stays empty until you point `TRANSCRIPTS_HOST_PATH` at a folder of `<video_id>.txt` files** (they are not in this repo). It rescans every `TRANSCRIPT_SCAN_MINUTES` (default 5) by modification time, so
-transcripts that arrive later appear without a restart. The header chip shows `transcripts x/90`.
-
-* `config/videos.csv` maps video id -> real upload date and title (titles contain typos, e.g. "2026年12月30日" was
-  uploaded 2025-12-30). Add rows for new episodes.
-* `config/indicators.yaml` lists, per indicator, the keyword regexes used to find relevant passages, including common
-  ASR mis-hearings ("compressorly" for convexity). Edit and `POST /api/alerts/reload` (or restart).
-* Results are ordered **newest episode first**, at most 2 passages per episode, labelled *auto-transcribed (ASR)*.
-* **Importing a combined Whisper export.** `tools/import_transcripts_md.py all_transcripts.md --out <transcripts dir>`
-  splits a markdown file with one `## <video title>` section per episode into `<video_id>.txt` files, matching titles to
-  `videos.csv` (whitespace-insensitive; duplicate titles are resolved by text overlap with an existing timed transcript or
-  with `--assign "<title>=<id>"`). By default it only fills missing ids; `--replace` overwrites (large-v3 text is more
-  accurate but loses the `?t=` deep links). It prints a JSON summary (written / skipped / unmatched / ambiguous).
-* `config/stance.yaml` is a hand-curated summary of the full transcript set (89 of 90 episodes as of 2026-11-10; the
-  2026-04-21 upload `WOmqPSy7Bbw` was missing from the export because it shares a title with `PweaTXhs-aU`). Update it
-  when new episodes arrive; every item must cite an episode id from `videos.csv` (a test checks this).
-* The repository does **not** contain transcripts, audio or database files (`.gitignore`). `tools/transcribe.py`
-  (optional, needs `faster-whisper` + ffmpeg) produces the expected format from audio; YouTube captions do not exist
-  for this channel, so a local ASR pass is the only source.
-
-## Alerts
-
-`config/alerts.yaml` defines threshold rules (`kind`: `level`, `change_abs`, `change_pct`; `window_days` for changes;
-`basis`: **"his stated level"** vs **"heuristic"**; per-rule `cooldown_hours`; `enabled: false` to disable).
-
-* App: evaluated after every refresh. `GET /api/alerts` (all rules + current status), `GET /api/alerts/history`,
-  `POST /api/alerts/reload`. The *Alerts* tab shows rule status and history. A rule re-alerts only after its cooldown.
-* **Standalone script** (Python standard library only, public data only, same adapters and evaluator; written for 3.9+, verified on 3.13 only):
-
-  ```bash
-  python3 tools/check_alerts.py --state ~/.shanghao_alerts_state.json      # prints JSON
-  FRED_API_KEY=... python3 tools/check_alerts.py --all                      # include FRED rules and every rule's status
-  ```
-
-  Output keys: `triggered` (new alerts, each with `id, metric, value, threshold, as_of, source, stale, message, basis,
-  severity`), `ongoing` (still breached, within cooldown), `unavailable`, `source_errors`, `sources_without_key`.
-  `--state` makes a scheduled run report each breach once per cooldown instead of every run.
-* Default thresholds and their basis are listed in `config/alerts.yaml` (comments explain each). Rules marked
-  *his stated level* cite the episode where he gave the figure (e.g. `unrate_ge_4_6`: unemployment 4.6-4.7% =
-  valuations too high, 2025-07-02). `us10y_ge_4_6` (2026-05-19) ships **disabled**: he tied it to rising rate vol and
-  later called ~4.75% over-pessimistic, so the bare level would alert constantly.
-
-## Layout
-
-```
-backend/app        FastAPI app, APScheduler jobs, SQLite, adapters (sources/), derived series, alert evaluator
-config/            alerts.yaml, cards.yaml, indicators.yaml, notes.yaml, manual_inputs.yaml, stance.yaml, videos.csv   (bind-mounted, editable)
-frontend/          React + Vite + ECharts, served by nginx in Docker (nginx proxies /api to the backend)
-tools/             check_alerts.py (standalone), transcribe.py (optional), import_transcripts_md.py (Whisper markdown -> <id>.txt)
-```
-
-## Develop and test
+## Setup and run / 安装与运行
 
 ```bash
-python3 -m venv .venv && .venv/bin/pip install -r backend/requirements-dev.txt
-cd backend && ../.venv/bin/python -m pytest -q          # offline tests, recorded fixtures, no network
-CONFIG_DIR=../config DATA_DIR=/tmp/shdata TRANSCRIPTS_DIR=../transcripts ../.venv/bin/uvicorn app.main:app --port 8000
-cd ../frontend && npm install && npm run dev            # http://localhost:5173 (proxies /api to :8000)
+cp .env.example .env     # set FRED_API_KEY (free: https://fred.stlouisfed.org/docs/api/api_key.html)
+docker compose up -d     # UI: http://localhost:8080
 ```
 
-Environment: `CONFIG_DIR`, `DATA_DIR`, `TRANSCRIPTS_DIR`, `FRED_API_KEY`, `SCHEDULER=0` (disable background jobs),
-`GROUPS=yahoo,cboe_vol` (limit sources), `REFRESH_SCALE`, `YAHOO_PAUSE_S`.
-
-## Known limits
-
-* Yahoo's endpoint is undocumented; if it breaks, the affected cards go stale and the Sources tab shows the error.
-* Free sources are delayed (typically 15 min) or end-of-day; this is not a trading terminal.
-* Transcripts are machine-generated: English finance terms are often garbled, so keyword matching misses some passages.
-* No authentication. Do not expose it to the internet.
+- `FRED_API_KEY` (env var, never committed) enables credit-spread, labour, CPI, term-premium and Fed-balance-sheet cards; without it those cards say "needs FRED key". / 设置后才会显示信用利差、就业、CPI、期限溢价和美联储资产负债表卡片。
+- Editable config in `config/`: `cards.yaml` (explanations, thresholds, citations, open questions), `alerts.yaml`, `manual_inputs.yaml`, `stance.yaml`, `videos.csv`. / 可编辑配置都在 `config/`。
+- Tests: `cd backend && pip install -r requirements-dev.txt && pytest`; frontend: `cd frontend && npm ci && npm run build`.
+- Regenerate the docs after editing `cards.yaml` or `docs/core_points.yaml`: `python tools/gen_core_docs.py` (CI-style check: `--check`). / 修改后重新生成文档。
+- Full reference (data sources, alerts, layout, limits): [docs/reference.md](docs/reference.md).

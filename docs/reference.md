@@ -1,0 +1,165 @@
+# Reference (full notes) / 完整参考
+
+Short overview and core points: [../README.md](../README.md). This page is the former long README.
+
+# Shanghao dashboard
+
+A self-hosted, real-time-ish market dashboard that turns the topics covered in the weekly Chinese-language market
+overviews of YouTube channel **@shanghaojin** into live indicators with free public data. Each indicator links to
+what he said about it (from the video transcripts), newest episode first.
+
+> **Not investment advice.** The dashboard shows indicators and what a commentator said. It never produces buy/sell
+> signals. Transcript snippets are *auto-transcribed speech* and can contain errors.
+
+```
+docker compose up -d        # then open http://localhost:8080
+```
+
+## Quick start
+
+```bash
+cp .env.example .env        # optional: add FRED_API_KEY (free), set TRANSCRIPTS_HOST_PATH
+docker compose up -d
+```
+
+* UI: <http://localhost:8080> (`WEB_PORT`, `BIND_ADDR` in `.env`; there is **no login** - keep `BIND_ADDR=127.0.0.1` unless
+  you are on a trusted network).
+* JSON endpoints: `/api/health`, `/api/panels`, `/api/alerts`, `/api/alerts/history`, `/api/view/<indicator>`, `/api/stance`, `/api/notes`, `/api/sources`.
+* Without a `FRED_API_KEY` the FRED panels (credit spreads, jobs, CPI, Fed balance sheet) show **"add FRED key"**; every
+  other panel works. Get a free key at <https://fred.stlouisfed.org/docs/api/api_key.html>. Nothing is registered for you.
+
+## What is in it
+
+| Tab | Topic | Main indicators |
+|---|---|---|
+| Liquidity & rates | T1 | US 10Y/30Y (live + Treasury), 10Y-2Y, **10Y term premium (FRED)**, **Brent vs 10Y (rebased)**, MOVE (rate-vol proxy), SOFR + p99 spread, TGA, Fed assets / RRP / NFCI (FRED) |
+| Credit & funding | T2 | HY / CCC / IG OAS (FRED), dollar index, CoreWeave as an AI-credit proxy |
+| Fed & labor | T3 | Fed funds, unemployment, payroll change, wages, CPI / core CPI YoY (all FRED) |
+| Positioning, flows & valuation | T4/T5 | VIX, VIX3M, term-structure ratio, SKEW, SPX gamma *estimate*, put/call OI, S&P drawdown, CFTC leveraged-fund / asset-manager positions, forward P/E (manual) |
+| AI & semiconductors | T6 | Semis basket, hyperscalers, software vs semis (rebased), capex figures (manual) |
+| Tariffs, energy, Japan & crypto | T7-T10 | Brent, ULSD-Brent crack, nat gas, USD/JPY, Nikkei, Japan 10Y, yen COT, Bitcoin, USD/CNY |
+| Shanghao stance | all | Curated summary (`config/stance.yaml`): latest stance, what would change his mind, levels he has cited, timeline of calls 2024-05 → 2026-11, his framework - every item linked to its episode |
+| Shanghao view | all | Per indicator: his latest dated statements with `youtu.be/<id>?t=<sec>` links (links to the video start for untimed transcripts) |
+| Open questions | - | Thresholds/rules the transcripts leave unclear (shown as "threshold TBD" on the cards), proposed-but-not-built indicators, per-card transcript coverage |
+| Notes feed | non-data topics | Politics, AI financing, power/supply chain, Intel foundry... newest first, each labelled by basis |
+| Alerts | - | Current rule status, thresholds, history |
+| Sources | - | Per-source status, age, errors |
+
+Every card shows a **stale badge** (latest observation older than expected) and its source. Data panels poll every 60 s;
+the backend refreshes each source on its own cadence.
+
+## Data sources (all free, public)
+
+| Source | Used for | Key? | Backend refresh |
+|---|---|---|---|
+| Yahoo Finance chart endpoint (**unofficial**, can break/rate-limit) | indices, yields, FX, futures, stocks, BTC | no | 10 min |
+| Cboe CSV (`cdn.cboe.com`) | VIX/VIX3M official closes, SKEW | no | 3 h |
+| Cboe delayed SPX option chain | gamma exposure *estimate*, put/call OI | no | 20 min |
+| US Treasury yield-curve XML | 3M-30Y par yields | no | 1 h |
+| FiscalData (Daily Treasury Statement) | TGA balance | no | 6 h |
+| NY Fed markets API | SOFR + percentiles | no | 1 h |
+| CFTC TFF weekly file | leveraged funds / asset managers net (ES, NQ, UST10Y, JPY, BTC) | no | 6 h (weekly data) |
+| Frankfurter (ECB reference) | USD/JPY, CNY, CAD, EUR | no | 6 h |
+| CoinGecko | Bitcoin | no | 10 min |
+| FRED API | spreads, labour, CPI, Fed balance sheet, Japan 10Y | **free key** | 3 h |
+
+Things he discusses that have **no free live source** (shown as notes / manual inputs instead): swaption and 6m10y
+swap vol, CDS, CTA dollar flows, prime-broker positioning, Fed-funds-futures hike pricing (CME FedWatch), forward P/E,
+DRAM spot prices, power-queue statistics, hyperscaler capex guidance. Use `config/manual_inputs.yaml` for numbers you
+want on the dashboard.
+
+**Gamma estimate caveat:** `net_gex` assumes dealers are long calls / short puts and sums gamma x open interest for
+options expiring within 45 days. It is a rough indicator, not a measurement of dealer positioning.
+
+## Card explanations ("What this means")
+
+Every card has a collapsible **What this means** block (tick **explain all cards** in the header, or open the page with
+`?explain=1`): what it measures, how to read it, Shanghao's view in English, bullish/bearish direction, thresholds, and
+citations (episode date + approximate `hh:mm:ss` + Google Drive transcript file name, with a `youtu.be/<id>?t=<sec>` link when
+the episode id is in `config/videos.csv`).
+
+* **One editable file:** `config/cards.yaml` (keys = chart ids in `backend/app/panels.py`). Served at `/api/cards` and merged into
+  `/api/panels`; no component hardcodes any indicator text, level or direction. The header of the file documents every field.
+* **No guessing:** a threshold with `value: null` is rendered as **"threshold TBD"** and listed under `open_questions:` (shown in the
+  **Open questions** tab). Cards the transcripts never discuss say "not discussed in the transcripts".
+* `backend/tests/test_cards.py` fails if a chart has no entry, a stated threshold lacks an `as_of` date, a covered card has no
+  citation, or a citation date is not a known episode.
+* Built from the 91 transcripts in the Drive folder (2024-05-28 .. 2026-12-08). Two of them (2026-12-01, 2026-12-08) are not yet in
+  `videos.csv`, so their citations have no video link (open question Q14). Transcripts are not stored in this repo.
+* **New cards from the review:** *10Y term premium* (NY Fed ACM via FRED `THREEFYTP10`, needs the free `FRED_API_KEY`) and *Brent vs US 10Y
+  (rebased)*. Indicators he stresses that have no free source are listed as proposals in `cards.yaml` (`proposals:`).
+
+## The "Shanghao view" and transcripts
+
+The backend reads `<video_id>.txt` files from the folder mounted at `/data/transcripts`. Two line formats are accepted:
+`[seconds] text` (timed; snippets deep-link to `?t=<sec>`) and plain `text` lines (untimed, e.g. a Whisper text export;
+snippets link to the video start and show a *no timestamp* badge). Lines starting with `#` are comments. The folder is mounted
+read-only (set `TRANSCRIPTS_HOST_PATH`). **A fresh clone has no transcripts, so the Shanghao view stays empty until you point `TRANSCRIPTS_HOST_PATH` at a folder of `<video_id>.txt` files** (they are not in this repo). It rescans every `TRANSCRIPT_SCAN_MINUTES` (default 5) by modification time, so
+transcripts that arrive later appear without a restart. The header chip shows `transcripts x/90`.
+
+* `config/videos.csv` maps video id -> real upload date and title (titles contain typos, e.g. "2026年12月30日" was
+  uploaded 2025-12-30). Add rows for new episodes.
+* `config/indicators.yaml` lists, per indicator, the keyword regexes used to find relevant passages, including common
+  ASR mis-hearings ("compressorly" for convexity). Edit and `POST /api/alerts/reload` (or restart).
+* Results are ordered **newest episode first**, at most 2 passages per episode, labelled *auto-transcribed (ASR)*.
+* **Importing a combined Whisper export.** `tools/import_transcripts_md.py all_transcripts.md --out <transcripts dir>`
+  splits a markdown file with one `## <video title>` section per episode into `<video_id>.txt` files, matching titles to
+  `videos.csv` (whitespace-insensitive; duplicate titles are resolved by text overlap with an existing timed transcript or
+  with `--assign "<title>=<id>"`). By default it only fills missing ids; `--replace` overwrites (large-v3 text is more
+  accurate but loses the `?t=` deep links). It prints a JSON summary (written / skipped / unmatched / ambiguous).
+* `config/stance.yaml` is a hand-curated summary of the full transcript set (89 of 90 episodes as of 2026-11-10; the
+  2026-04-21 upload `WOmqPSy7Bbw` was missing from the export because it shares a title with `PweaTXhs-aU`). Update it
+  when new episodes arrive; every item must cite an episode id from `videos.csv` (a test checks this).
+* The repository does **not** contain transcripts, audio or database files (`.gitignore`). `tools/transcribe.py`
+  (optional, needs `faster-whisper` + ffmpeg) produces the expected format from audio; YouTube captions do not exist
+  for this channel, so a local ASR pass is the only source.
+
+## Alerts
+
+`config/alerts.yaml` defines threshold rules (`kind`: `level`, `change_abs`, `change_pct`; `window_days` for changes;
+`basis`: **"his stated level"** vs **"heuristic"**; per-rule `cooldown_hours`; `enabled: false` to disable).
+
+* App: evaluated after every refresh. `GET /api/alerts` (all rules + current status), `GET /api/alerts/history`,
+  `POST /api/alerts/reload`. The *Alerts* tab shows rule status and history. A rule re-alerts only after its cooldown.
+* **Standalone script** (Python standard library only, public data only, same adapters and evaluator; written for 3.9+, verified on 3.13 only):
+
+  ```bash
+  python3 tools/check_alerts.py --state ~/.shanghao_alerts_state.json      # prints JSON
+  FRED_API_KEY=... python3 tools/check_alerts.py --all                      # include FRED rules and every rule's status
+  ```
+
+  Output keys: `triggered` (new alerts, each with `id, metric, value, threshold, as_of, source, stale, message, basis,
+  severity`), `ongoing` (still breached, within cooldown), `unavailable`, `source_errors`, `sources_without_key`.
+  `--state` makes a scheduled run report each breach once per cooldown instead of every run.
+* Default thresholds and their basis are listed in `config/alerts.yaml` (comments explain each). Rules marked
+  *his stated level* cite the episode where he gave the figure (e.g. `unrate_ge_4_6`: unemployment 4.6-4.7% =
+  valuations too high, 2025-07-02). `us10y_ge_4_6` (2026-05-19) ships **disabled**: he tied it to rising rate vol and
+  later called ~4.75% over-pessimistic, so the bare level would alert constantly.
+
+## Layout
+
+```
+backend/app        FastAPI app, APScheduler jobs, SQLite, adapters (sources/), derived series, alert evaluator
+config/            alerts.yaml, cards.yaml, indicators.yaml, notes.yaml, manual_inputs.yaml, stance.yaml, videos.csv   (bind-mounted, editable)
+frontend/          React + Vite + ECharts, served by nginx in Docker (nginx proxies /api to the backend)
+tools/             check_alerts.py (standalone), transcribe.py (optional), import_transcripts_md.py (Whisper markdown -> <id>.txt)
+```
+
+## Develop and test
+
+```bash
+python3 -m venv .venv && .venv/bin/pip install -r backend/requirements-dev.txt
+cd backend && ../.venv/bin/python -m pytest -q          # offline tests, recorded fixtures, no network
+CONFIG_DIR=../config DATA_DIR=/tmp/shdata TRANSCRIPTS_DIR=../transcripts ../.venv/bin/uvicorn app.main:app --port 8000
+cd ../frontend && npm install && npm run dev            # http://localhost:5173 (proxies /api to :8000)
+```
+
+Environment: `CONFIG_DIR`, `DATA_DIR`, `TRANSCRIPTS_DIR`, `FRED_API_KEY`, `SCHEDULER=0` (disable background jobs),
+`GROUPS=yahoo,cboe_vol` (limit sources), `REFRESH_SCALE`, `YAHOO_PAUSE_S`.
+
+## Known limits
+
+* Yahoo's endpoint is undocumented; if it breaks, the affected cards go stale and the Sources tab shows the error.
+* Free sources are delayed (typically 15 min) or end-of-day; this is not a trading terminal.
+* Transcripts are machine-generated: English finance terms are often garbled, so keyword matching misses some passages.
+* No authentication. Do not expose it to the internet.

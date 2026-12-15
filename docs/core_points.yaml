@@ -1,0 +1,68 @@
+# Hand-written bilingual summaries for docs/core-*.md. Thresholds and citations are NOT written here: tools/gen_core_docs.py
+# pulls them from config/cards.yaml (card ids listed under "cards"), so they cannot drift. Regenerate with:
+#   python tools/gen_core_docs.py        (check only: python tools/gen_core_docs.py --check)
+points:
+  - id: 10y-levels
+    cards: [us10y]
+    title_en: "10-year Treasury yield: speed and rate volatility matter more than the level"
+    title_zh: "10年期美债收益率：速度和利率波动率比点位更重要"
+    logic_en: "He reads the 10Y as a liquidity and valuation signal, not a plain equity sell signal. A slow, low-volatility rise is tolerable; a fast rise together with rising 10Y volatility is the danger. His levels are dated views (4.2% fair in late 2025, 4.6% 'very dangerous' in May 2026, 5.5% as the next possible convexity-hedging trigger in Oct 2026) and the market has since moved through the lower ones."
+    logic_zh: "他把10年期收益率当作流动性和估值信号，而不是简单的股市卖出信号。缓慢、低波动的上行可以承受；快速上行并伴随10年期波动率上升才是危险。他的点位是带日期的观点（2025年底4.2%为公允、2026年5月4.6%为“很危险的信号”、2026年10月5.5%可能触发下一轮凸性对冲），其中较低的点位如今已被突破。"
+    dashboard_en: "Alert at 5.5% (enabled); 5.0% 'has traded above' marker (Jenny's choice, not his); 4.6% alert exists but is disabled."
+    dashboard_zh: "5.5%预警已启用；5.0%为“曾经站上”标记（Jenny设定，非他所说）；4.6%预警存在但默认关闭。"
+  - id: rate-volatility
+    cards: [move, vix]
+    title_en: "Rate volatility is the core liquidity risk"
+    title_zh: "利率波动率是流动性的核心风险"
+    logic_en: "In 2026 he says rate volatility, not the rate level, is what hurts credit and equities: it forces convexity hedging and swaption unwinds. He watches 3m10y and 6m10y swaption vol rather than the MOVE index and gives no number. The dashboard shows MOVE and VIX as percentile bands over the available history and a MOVE 'elevated' line of 100 (a round number chosen by Jenny, not sourced). A low VIX can hide big moves because stock correlation is at record lows."
+    logic_zh: "他认为2026年真正伤害信用和股市的是利率波动率而不是利率水平：它迫使凸性对冲和swaption平仓。他看的是3m10y、6m10y的swaption波动率而不是MOVE指数，也没有给出数字。看板用历史分位带展示MOVE和VIX，并把MOVE“偏高”线设为100（Jenny选的整数，无出处）。VIX偏低可能掩盖大幅波动，因为个股相关性处于历史低位。"
+    dashboard_en: "MOVE >= 100 alert (low severity, unsourced); VIX 18 and 45-50 are observations, not alert rules."
+    dashboard_zh: "MOVE>=100预警（低级别，无出处）；VIX的18和45-50只是他的观察，不作为预警规则。"
+  - id: oil-rates-chain
+    cards: [brent, oil_rates]
+    title_en: "Oil to rates to liquidity: the 2026 transmission chain"
+    title_zh: "油价→利率→流动性：2026年的传导链"
+    logic_en: "Since the Iran war the Fed stopped managing the long end, so the 10Y followed crude and diesel. Higher oil lifts inflation expectations, then rates and rate volatility, then credit and equities. He expects repair in steps when oil eases: oil down, rate vol down, credit buyers return, liquidity returns. Diesel and products matter more than crude. The dashboard adds a rolling 60-day Brent/10Y correlation of daily changes (no alert: the link has faded since October)."
+    logic_zh: "伊朗战争以来美联储不再管理长端，10年期收益率跟随原油和柴油。油价上涨推高通胀预期，进而推高利率和利率波动率，再传导到信用和股市。油价回落时他预期流动性分步修复：油价降→利率波动率降→信用买家回来→流动性恢复。柴油和成品油比原油更危险。看板增加了Brent与10年期日变动的60日滚动相关性（不设预警：十月以来联动已减弱）。"
+    dashboard_en: "No numeric oil level from him; scenario talk only (e.g. 120-150 if disruption lasts)."
+    dashboard_zh: "他没有给出油价数字规则，只有情景讨论（例如持续中断可能到120-150）。"
+  - id: sahm-rule
+    cards: [unrate, nfp, sahm]
+    title_en: "Jobs: payrolls over unemployment; the Sahm rule is the live recession check"
+    title_zh: "就业：非农优先于失业率；萨姆规则是实时衰退检查"
+    logic_en: "He ranks non-farm payrolls above the unemployment rate (the household survey is noisy). His marker is unemployment of 4.6% or more, where he says the Fed leans toward growth and valuations look too high; it was not reached (Nov 2026: 4.0%). His old payroll lines (80k/120k) are retired because breakeven job growth is now only about 15-30k a month. The Sahm rule is NOT his indicator: it was added at Jenny's request (trigger 0.50; Nov 2026 reading -0.03, computed from FRED UNRATE)."
+    logic_zh: "他认为非农就业比失业率更重要（家庭调查噪音大）。他的标记是失业率达到4.6%以上：此时美联储倾向保增长、估值显得过高；该情形尚未出现（2026年11月为4.0%）。他以前的非农线（8万/12万）已作废，因为盈亏平衡的就业增长现在只有每月约1.5-3万。萨姆规则不是他的指标，而是应Jenny要求加入（触发0.50；2026年11月读数-0.03，由FRED UNRATE计算）。"
+    dashboard_en: "Sahm gap >= 0.50 alert; 3-month payroll average is the main line; his 4.6% shown as a dated marker."
+    dashboard_zh: "萨姆缺口>=0.50预警；非农以3个月均值为主线；他的4.6%作为带日期的标记显示。"
+  - id: forward-pe
+    cards: [pe]
+    title_en: "Valuation compression: forward P/E"
+    title_zh: "估值压缩：前瞻市盈率"
+    logic_en: "Multiple compression is his persistent 2026 theme: the S&P forward P/E fell from about 23 to 18, and even in a bull market the multiple stays near 20x (not 23-24x) while global liquidity is tight. A low P/E together with low positioning sets up rebounds. The dashboard uses a manual input: 16.6x on 2026-12-11 against a 10-year average of 19.1x (FactSet); his 18x line is already crossed."
+    logic_zh: "估值压缩是他2026年的主线：标普前瞻市盈率从约23倍降到18倍；全球流动性偏紧时，即使牛市倍数也只在20倍左右（而非23-24倍）。低市盈率加低仓位意味着反弹。看板用手动输入：2026-12-11为16.6倍，十年均值19.1倍（FactSet）；他的18倍线已被跌破。"
+    dashboard_en: "Manual input; alerts at 18x (already crossed) and 23x (not confirmed by any source)."
+    dashboard_zh: "手动输入；18倍预警（已触发）和23倍（无外部来源佐证）。"
+  - id: positioning-gamma
+    cards: [es_lev, gex]
+    title_en: "Positioning and gamma: crowded shorts mean violent rebounds"
+    title_zh: "仓位与Gamma：空头拥挤意味着剧烈反弹"
+    logic_en: "His positioning data are dollar flows from bank prime-broker research (CTA/systematic, long/short ratio), not CFTC contracts. In Dec 2026 systematic funds had sold about $250bn in a month and could sell only about $40bn more; in Nov 2026 the hedge-fund long/short ratio was at a 10-year low. Extreme shorts are contrarian fuel but also amplify selling on the way down, and negative gamma exaggerates moves in both directions. The positioning cards are manual inputs; the gamma card is labelled a model estimate, not Goldman's number."
+    logic_zh: "他用的仓位数据来自投行主经纪商研究的美元资金流（CTA/系统性基金、多空比），而不是CFTC合约数。2026年12月系统性基金一个月卖出约2500亿美元，最多还能再卖约400亿；2026年11月对冲基金多空比处于十年低位。极端空头是反向燃料，但下跌途中也会放大抛压；负Gamma会放大双向波动。仓位卡片为手动输入；Gamma卡片标注为模型估算，并非高盛的数字。"
+    dashboard_en: "No numeric rule from him; levels left TBD."
+    dashboard_zh: "他没有给出数字规则；阈值保持待定。"
+  - id: credit-ai-debt
+    cards: [ccc, hy, ai_debt]
+    title_en: "Credit as the early warning: CCC and neocloud financing"
+    title_zh: "信用是预警：CCC与新云公司融资"
+    logic_en: "He treats high-yield and CCC spreads as the channel through which liquidity stress reaches stocks: the weakest credit reacts first and then stress spreads to better credit. Neocloud companies are rated CCC, so their bonds got hit together in Oct 2026; he says the issue is a lack of certainty, not a lack of money. The dashboard shows percentile bands over the FRED history (only about 3 years are available, and the card says so) rather than invented levels."
+    logic_zh: "他把高收益债和CCC利差视为流动性压力传导到股市的通道：最弱的信用最先反应，然后向更好的信用扩散。新云公司评级为CCC，所以2026年10月它们的债券一起被抛售；他说问题是缺乏确定性而不是缺钱。看板用FRED历史数据的分位带展示（只有约3年数据，卡片中已注明），不编造阈值。"
+    dashboard_en: "No numeric level from him; percentile bands are computed live."
+    dashboard_zh: "他没有给出数字；分位带为实时计算。"
+  - id: method
+    cards: [sofr, dxy]
+    title_en: "Methodology: liquidity first, then positioning, valuation and the AI cycle"
+    title_zh: "方法论：先看流动性，再看仓位、估值和AI周期"
+    logic_en: "His order of analysis: (1) liquidity: Treasury supply, TGA, bank balance sheets, financial-conditions indices, above all rate volatility; (2) positioning and flows; (3) valuation; (4) Fed and labour data; (5) the AI cycle (token demand vs compute supply, capex, financing); (6) credit, tariffs, energy, yen and crypto. He reasons in regimes and chains of causation rather than fixed rules, and admits when he underestimated liquidity. The dashboard follows him: every card says what he said and when, thresholds he never stated stay empty ('threshold TBD'), and anything from another source is labelled."
+    logic_zh: "他的分析顺序：（1）流动性：国债供给、TGA、银行资产负债表、金融条件指数，尤其是利率波动率；（2）仓位与资金流；（3）估值；（4）美联储与就业数据；（5）AI周期（token需求与算力供给、资本开支、融资）；（6）信用、关税、能源、日元与加密。他用“状态”和因果链推理，而不是固定规则，并会承认低估了流动性。看板遵循这一点：每张卡片都写明他说了什么、何时说的；他没说过的阈值保持空白（“threshold TBD”）；来自其他来源的内容都有标注。"
+    dashboard_en: "Liquidity gauges shown here include SOFR (our inference for his 'collateralized lending rate') and the dollar."
+    dashboard_zh: "这里的流动性指标包括SOFR（我们对他所说“collateralized lending rate”的推断）和美元。"

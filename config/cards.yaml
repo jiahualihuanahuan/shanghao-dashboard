@@ -688,7 +688,7 @@ cards:
     measures: Month-to-month change in US non-farm payrolls (thousands).
     how_to_read: Look at the 3-month average, not one print (single prints are revised heavily). Compare it with the breakeven range of roughly 15-30k a month.
     his_view: 'Tier-one data for him, better than unemployment. His old lines (2024: Fed pivots to growth around 120-125k; 2025-07: below 120k = downtrend, below 80k = Fed worries about jobs more than inflation) are RETIRED: with immigration down, breakeven job growth is now only ~15-30k a month (Brookings), so 80k would be a strong print. The card shows the 3-month average as the main line (about +47k after November''s -6k). 2026: AI-sensitive jobs are shrinking by 10-20k per month and data-centre construction offsets only a few thousand.'
-    direction: Strong prints delay cuts (usually not a big equity negative); sub-120k trend is the weakness line.
+    direction: Strong prints delay cuts (usually not a big equity negative); weakness is now a 3-month average near or below the ~15-30k breakeven (his old 120k/80k lines are retired).
     thresholds:
     - name: Breakeven job growth, low end (Brookings, Dec 2026)
       value: 15
