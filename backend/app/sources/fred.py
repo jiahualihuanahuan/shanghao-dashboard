@@ -29,6 +29,9 @@ FRED = {
     "fred_iorb": ("IORB", "Interest rate on reserve balances (IORB)", "%", 6, 2),
     # NY Fed ACM 10Y term premium (daily, lags a few days). Added for the transcript-review card "term_premium".
     "fred_term_premium": ("THREEFYTP10", "NY Fed ACM 10Y term premium", "%", 8, 2),
+    # 10Y TIPS (inflation-indexed) constant-maturity yield = the market "real yield" (Fed H.15). Added for the Gold tab:
+    # the second creator (Shepherd Capital Markets, not Shanghao) treats it as gold's opportunity cost.
+    "fred_real10y": ("DFII10", "10Y TIPS real yield (Fed H.15)", "%", 6, 2),
 }
 # Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
 # everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.

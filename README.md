@@ -17,6 +17,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 6 | Positioning and gamma: crowded shorts = violent rebounds / 仓位与Gamma：空头拥挤=剧烈反弹 | [core-positioning-gamma](docs/core-positioning-gamma.md) |
 | 7 | Credit (CCC, HY) as the early warning; AI financing / 信用（CCC、高收益）预警；AI融资 | [core-credit-ai-debt](docs/core-credit-ai-debt.md) |
 | 8 | Methodology: liquidity first / 方法论：先看流动性 | [core-method](docs/core-method.md) |
+| 9 | Gold: real yields vs central banks; gold/silver ratio (second creator, not Shanghao) / 黄金：实际利率与央行购金；金银比（第二位创作者，非Shanghao） | [core-gold-real-rates](docs/core-gold-real-rates.md) |
 
 ## His thresholds at a glance / 阈值速览
 
@@ -27,6 +28,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | Unemployment / 失业率 | 4.6% | Fed leans to growth, valuations too high; not reached / 美联储转向保增长（尚未出现） |
 | Forward P/E / 前瞻市盈率 | 18x | 2026 low he cited; already crossed (16.6x) / 他提到的2026低点（已跌破） |
 | VIX | 18, 45-50 | Observations only, no alert rule / 仅为观察，不设规则 |
+| Not Shanghao / 非Shanghao | Gold/silver ratio 100 | Second creator's long-silver/short-gold pair-trade zone; low-severity alert on / 第二位创作者的配对交易区间（低级别预警已启用） |
 | Not his / 非他所说 | MOVE 100, Sahm 0.50, 5.0% 10Y marker | Added by Jenny (labelled on the cards) / 由Jenny加入（卡片上已标注） |
 
 Everything else is "threshold TBD". Details and quotes: see the docs above. / 其余均为“待定”。详情与引文见上方文档。

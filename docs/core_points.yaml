@@ -58,6 +58,15 @@ points:
     logic_zh: "他把高收益债和CCC利差视为流动性压力传导到股市的通道：最弱的信用最先反应，然后向更好的信用扩散。新云公司评级为CCC，所以2026年10月它们的债券一起被抛售；他说问题是缺乏确定性而不是缺钱。看板用FRED历史数据的分位带展示（只有约3年数据，卡片中已注明），不编造阈值。"
     dashboard_en: "No numeric level from him; percentile bands are computed live."
     dashboard_zh: "他没有给出数字；分位带为实时计算。"
+  - id: gold-real-rates
+    cards: [gold, real10y, gold_real_corr, gs_ratio]
+    include_other_creator: true      # these cards are the second creator's (Not Shanghao); list his quotes in their own block
+    title_en: "Gold: real yields vs central banks, and the gold/silver ratio (second creator, not Shanghao)"
+    title_zh: "黄金：实际利率 vs 央行购金，以及金银比（第二位创作者，非Shanghao）"
+    logic_en: "Daily concept pick 2026-12-15. Shanghao mentions gold only in passing (2026-02-03: central banks keep buying; the January crash was margin-driven de-leveraging). The concepts here are from the second creator, Shepherd Capital Markets (NOT Shanghao). (1) Gold pays no interest, so the 10Y real yield (TIPS) is its opportunity cost: the creator says it rose from about 1.9% to about 2.6% in 2026 and explains the fall of about 30% from the high, but did not drive 2025's rise, when central banks took over. The Banque de France and the World Gold Council agree the link broke after 2022 and shifted in late 2008, so the dashboard also shows the rolling correlation as a regime check. (2) Gold/silver ratio: the creator's chart has a top near 100 and a mean near 70; at 100 he sees a long-silver/short-gold pair trade. CME shows a 1974-onward range of 17 to 123, so 100 is stretched but not a record."
+    logic_zh: "每日概念精选（2026-12-15）。Shanghao 对黄金只是顺带提及（2026-02-03：央行持续买入；1月暴跌是保证金上调引发的去杠杆）。本页概念来自第二位创作者 Shepherd Capital Markets（不是 Shanghao）。（1）黄金不付息，所以10年期实际利率（TIPS）是持有黄金的机会成本：该创作者称2026年实际利率从约1.9%升到约2.6%，解释了黄金自高点下跌约30%，但没有主导2025年的上涨，那时是央行接棒。法兰西银行和世界黄金协会都认为这一关系在2022年后失效、2008年底发生过结构性转变，因此看板同时给出滚动相关系数作为“状态检查”。（2）金银比：他的图表顶部约100、均值约70，到100时他认为适合“做多白银、做空黄金”的配对交易。CME 数据显示1974年以来区间为17到123，因此100偏高但不是历史极值。"
+    dashboard_en: "New Gold tab. Gold-silver ratio >= 100 alert (low severity, his level, enabled); every other level is TBD and listed in the Open questions tab (Q23, Q24). Quarterly central-bank buying (WGC) is a proposal only: no free API."
+    dashboard_zh: "新增“黄金”标签页。金银比>=100预警（低级别，他的点位，已启用）；其他阈值均为待定，见“待决问题”页（Q23、Q24）。央行季度购金（WGC）只作为提案：没有免费API。"
   - id: method
     cards: [sofr, dxy]
     title_en: "Methodology: liquidity first, then positioning, valuation and the AI cycle"

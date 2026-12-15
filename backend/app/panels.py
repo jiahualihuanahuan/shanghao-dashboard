@@ -93,6 +93,17 @@ PANELS = [
           indicator="ai_demand"),
         C("aicapex", "Total AI capex estimate (manual input)", ["manual_ai_capex_total_est"], "$trn", indicator="ai_demand"),
     ]),
+    dict(id="gold", title="Gold & real rates / 黄金与实际利率", topic="T11", charts=[
+        C("gold", "Gold futures (front) / 黄金期货", ["yh_gold"], "USD/oz", indicator="gold_metals",
+          note="Context for the cards below. Shanghao only mentions gold in passing; the concepts are the second creator's."),
+        C("real10y", "10Y real yield, TIPS (needs FRED key) / 10年期实际利率", ["fred_real10y"], "%", indicator="gold_metals",
+          days=1000, note="Added 2026-12-15 (daily concept pick): gold's opportunity cost, per the second creator (Not Shanghao)."),
+        C("gold_real_corr", "Gold vs 10Y real yield: rolling 60-day correlation / 黄金与实际利率滚动相关", ["gold_real10y_corr60"],
+          "corr", indicator="gold_metals", days=365,
+          note="Tests whether the textbook inverse link still holds (it weakened after 2022). No alert."),
+        C("gs_ratio", "Gold / silver ratio / 金银比", ["gold_silver_ratio"], "x", indicator="gold_metals", days=365,
+          note="Second creator's pair-trade gauge (Not Shanghao): his chart top ~100, mean ~70."),
+    ]),
     dict(id="macro", title="Tariffs, energy, Japan & crypto", topic="T7", charts=[
         C("brent", "Brent", ["brent"], "USD/bbl", indicator="energy"),
         C("crack", "ULSD-Brent crack", ["diesel_crack"], "USD/bbl", indicator="energy",

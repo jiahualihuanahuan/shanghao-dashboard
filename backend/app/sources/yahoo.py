@@ -27,6 +27,8 @@ SYMBOLS = {
     "yh_ho": ("HO=F", "ULSD / heating oil (front)", "USD/gal", 3),
     "yh_ng": ("NG=F", "Natural gas (front)", "USD/MMBtu", 3),
     "yh_btc": ("BTC-USD", "Bitcoin (Yahoo)", "USD", 0),
+    "yh_gold": ("GC=F", "Gold futures (front)", "USD/oz", 1),      # Gold tab (FRED no longer carries the LBMA price)
+    "yh_silver": ("SI=F", "Silver futures (front)", "USD/oz", 2),
     "yh_nvda": ("NVDA", "NVIDIA", "USD", 2),
     "yh_tsm": ("TSM", "TSMC (ADR)", "USD", 2),
     "yh_amd": ("AMD", "AMD", "USD", 2),

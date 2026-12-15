@@ -109,11 +109,15 @@ def net_liquidity(walcl_m: Series, tga_bn: Series, rrp_bn: Series) -> Series:
 CORR_WINDOW = 60  # observations (trading days) in the rolling Brent / 10Y correlation
 
 
-def rolling_corr(a: Series, b: Series, window: int = CORR_WINDOW) -> Series:
+def rolling_corr(a: Series, b: Series, window: int = CORR_WINDOW, pct_a: bool = False) -> Series:
     """Rolling Pearson correlation of DAILY CHANGES of a and b (dates aligned by forward fill). No alert is attached:
-    the link is real but unstable (see config/cards.yaml, oil_rates_corr)."""
+    the link is real but unstable (see config/cards.yaml, oil_rates_corr).
+    pct_a=True uses the daily % change of a (a price such as gold) instead of its absolute change; b (a yield)
+    always uses the absolute change in percentage points. Default False keeps the Brent/10Y card unchanged."""
     pts = ffill_align(a, b)
-    da = [(pts[i][0], pts[i][1] - pts[i - 1][1], pts[i][2] - pts[i - 1][2]) for i in range(1, len(pts))]
+    da = [(pts[i][0],
+           (pts[i][1] / pts[i - 1][1] - 1.0) if pct_a and pts[i - 1][1] else pts[i][1] - pts[i - 1][1],
+           pts[i][2] - pts[i - 1][2]) for i in range(1, len(pts))]
     out = []
     for i in range(window - 1, len(da)):
         w = da[i - window + 1:i + 1]
@@ -190,6 +194,14 @@ DERIVED = {
                   ["nyfed_sofr", "fred_iorb"],
                   lambda s: _spread(s.get("nyfed_sofr") or [], s.get("fred_iorb") or [], lambda x, y: x - y)),
     "unrate": ("Unemployment rate", "%", 1, 50, "FRED", ["fred_unrate"], lambda s: s.get("fred_unrate") or []),
+    # Gold tab (second creator's concepts; see config/cards.yaml: gold, real10y, gold_real_corr, gs_ratio)
+    "gold_silver_ratio": ("Gold / silver price ratio (ounces of silver per ounce of gold)", "x", 1, 4,
+                          "Yahoo (unofficial) futures (calculated)", ["yh_gold", "yh_silver"],
+                          lambda s: _spread(s.get("yh_gold") or [], s.get("yh_silver") or [],
+                                            lambda g, v: g / v if v else float("nan"))),
+    "gold_real10y_corr60": ("Rolling 60-day correlation: gold daily % change vs 10Y real-yield daily change", "corr", 2, 6,
+                            "Yahoo (unofficial) / FRED (calculated)", ["yh_gold", "fred_real10y"],
+                            lambda s: rolling_corr(s.get("yh_gold") or [], s.get("fred_real10y") or [], pct_a=True)),
 }
 
 

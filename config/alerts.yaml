@@ -202,3 +202,11 @@ alerts:
     severity: low
     basis: heuristic - 100 is a round number chosen by Jenny, NOT sourced (Q2); 120+ is called crisis-like by a MOVE explainer blog
     message: "MOVE {value} >= {threshold}: rate volatility elevated"
+  - id: gs_ratio_ge_100
+    metric: gold_silver_ratio
+    kind: level
+    op: ">="
+    threshold: 100
+    severity: low
+    basis: his stated level - the second creator (Shepherd Capital Markets, Not Shanghao), pair-trade video; his own chart top, not an industry standard (CME shows a record near 123-124) (Q24)
+    message: "Gold/silver ratio {value} >= {threshold}: the second creator's long-silver / short-gold pair-trade zone (not Shanghao)"

@@ -109,6 +109,14 @@ open_questions:
     question: The 200-day Z-score/slope cards use our own definitions (Z = (close - 200d mean)/stdev of last 200 closes; slope = % change of the 200d mean over 20 days) because the tutorial's code is not in the transcript. Accept, and what alert level (tutorial default for deeply oversold is Z <= -1.5)?
     status: open
     answer: 'Open: levels left TBD (null).'
+  Q23:
+    question: "Gold tab (new, from the second creator, Not Shanghao): what alert level, if any, for the 10Y real yield (FRED DFII10) and for the gold/real-yield correlation? No source gives a cut-off: he only describes 1.9% to 2.6% in 2026, and the Banque de France and the World Gold Council say the link broke after 2022 and shifted in late 2008. Cards are TBD until you choose."
+    status: open
+    answer: "Open: levels left TBD (null)."
+  Q24:
+    question: "Gold/silver ratio: his chart says top about 100 and mean about 70, but CME shows a record of about 123-124 (2020) and bullion-dealer sites quote a 1968-onward average near 59 (weak source: Bullion Trading LLC) and a 10-year average near 81 (meltvalue). Keep his 100 as a low-severity alert (gs_ratio_ge_100, his level), or change it / switch it off? Is the 70 mean worth keeping?"
+    status: open
+    answer: "Open: 100 alert is enabled as his stated level; 70 is reference only."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -137,6 +145,8 @@ proposals:
 - name: Forward P/E live feed
   why: Already a manual-input card; he cites it often but forward P/E needs paid consensus data.
   evidence: 2026-11-03 '23x to 18x'
+- name: World Gold Council quarterly central-bank gold purchases (Gold Demand Trends)
+  why: "The second creator (Not Shanghao) says buying by central banks drove gold in 2025 and that the quarterly pace was fading (video 'central banks keep buying as gold falls', about Nov 2026). WGC data is quarterly, published as a report/table on Goldhub with no free API, so it is not wired in. Q3 2026: 321t, year-to-date 675t (+6% y/y), which is a jump, not a fade. Type it in via manual_inputs.yaml if wanted."
 cards:
   us10y:
     coverage: covered
@@ -1683,6 +1693,135 @@ cards:
       en: If the slope is already deep red and falling, check whether it is approaching 0 or accelerating more negative; buyers prefer a slope turning from negative to 0.
     open_questions:
     - Q22
+  gold:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-15
+    attribution: "Context card for the Gold tab. Shanghao mentions gold only in passing (central-bank buying, the early-2026 crash); the gold concepts on this tab (real yield, gold/silver ratio) come from the second creator, Shepherd Capital Markets (Not Shanghao)."
+    measures: "Front-month COMEX gold futures (Yahoo GC=F, unofficial, delayed), USD per troy ounce. FRED no longer carries the LBMA gold price, so futures are used."
+    how_to_read: "Read it next to the real-yield card: the textbook link is gold down when the real yield rises (gold pays no interest), but since 2022 central-bank buying has dominated (see the correlation card)."
+    his_view: "Shanghao (2026-02-03): gold and silver rose together, China's central bank kept buying, and the late-January crash was de-leveraging after CME raised margins and Warsh was discussed as Fed chair. He gives no gold level. The second creator (Not Shanghao) has a full gold framework, shown on the cards below."
+    direction: "Not stated by Shanghao."
+    thresholds:
+    - name: Level TBD (neither creator gives a gold price rule)
+      value: null
+      unit: USD/oz
+    citations:
+    - date: '2026-02-03'
+      file: 市场概述2026年2月3日
+      at: 00:24:56
+      zh: 然后黄金中间还有很多央行在买就中国央行在一路得得得的在买那暴跌呢因为CME把杠杆给加上去
+      en: "Many central banks are buying gold, China's central bank steadily; the crash came because CME raised margin (leverage) requirements."
+    - external: true
+      file: World Gold Council, Gold Demand Trends Q3 2026
+      url: https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026
+      en: "Central-bank buying jumped to 321t in Q3 2026 (year-to-date 675t, +6% y/y). Total Q3 demand 1,369t; LBMA PM price averaged US$4,262/oz in Q3."
+    open_questions:
+    - Q23
+  real10y:
+    coverage: not_covered
+    new_card: true
+    added_in: daily-concept-pick-2026-12-15
+    attribution: "Not Shanghao's view: a concept from the second, unnamed creator (Drive folder 2, labelled Shepherd Capital Markets / Not Shanghao). Shanghao never discusses real yields as a gold driver."
+    measures: "10-year Treasury Inflation-Indexed (TIPS) constant-maturity market yield, percent (FRED DFII10, from the Federal Reserve H.15 release): the market's real yield on a 10-year Treasury. 2.79% on 2026-12-11."
+    how_to_read: "Gold pays no interest, so a higher real yield raises the cost of holding it (the creator: if TIPS pay 2.6% above inflation, that is the cost of holding gold). A rising real yield is a headwind for gold; a falling one is a tailwind. Caveat: the link weakened after 2022 and central-bank buying now dominates (see the correlation card)."
+    his_view: "Not discussed by Shanghao. The second creator (Not Shanghao) says the 10Y real yield rose from about 1.9% at the start of 2026 to about 2.6% and was the main reason gold fell about 30% from its high in 2026, whereas in 2025 (gold's big rise) real yields did not drive it: central banks did."
+    direction: "Rising real yield = bearish for gold; falling = bullish (the textbook direction; the second creator uses it for 2026 only)."
+    thresholds:
+    - name: Alert level TBD (the creator gives levels only as a description of the 1.9% to 2.6% move)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: 黄金大跌30%，央行却越跌越买：黄金还有救吗？
+      at: 00:02:50
+      zh: 那就是实际利率从年初到现在1.9左右涨到了现在的2.6左右……这个2.6%就变成了持有黄金的一个成本
+      en: "That is the real yield: from about 1.9% at the start of the year to about 2.6% now; that 2.6% becomes the cost of holding gold."
+    - external: true
+      file: FRED DFII10 (Board of Governors of the Federal Reserve System)
+      url: https://fred.stlouisfed.org/series/DFII10
+      en: "Definition and data source: market yield on U.S. Treasury securities at 10-year constant maturity, quoted on an investment basis, inflation-indexed; daily, percent. Latest at research time: 2.79 on 2026-12-11."
+    - external: true
+      file: Banque de France, Post No. 365 (13 Sep 2024)
+      url: https://www.banque-france.fr/en/publications-and-statistics/publications/how-can-we-account-increase-price-gold
+      en: "Higher real interest rates raise the opportunity cost of gold, so gold tends to fall in Fed tightening cycles, although this has not been apparent recently."
+    open_questions:
+    - Q23
+  gold_real_corr:
+    coverage: not_covered
+    new_card: true
+    added_in: daily-concept-pick-2026-12-15
+    attribution: "Not Shanghao's method; our own implementation of the second creator's point (Shepherd Capital Markets, Not Shanghao) that the real-yield link to gold is not stable and central banks took over."
+    measures: "Rolling 60-trading-day Pearson correlation between the daily % change of gold futures and the daily change (in pp) of the 10Y real yield. Calculated from the two cards above; no alert."
+    how_to_read: "Textbook = clearly negative (gold falls when real yields rise). Near zero or positive = the real-yield link is not driving gold, so a real-yield move says little about gold. The Banque de France and the World Gold Council both document that this link broke or shifted (2022 and late 2008)."
+    his_view: "Not discussed by Shanghao. The second creator (Not Shanghao) says real yields explain 2026's fall but did not explain 2025's rise: the driver moved from interest rates to central banks."
+    direction: "No direction: it is a regime check, not a signal."
+    thresholds:
+    - name: Level TBD (no sourced cut-off for a 'broken' link; the sources describe it qualitatively)
+      value: null
+      unit: corr
+    citations:
+    - external: true
+      other_creator: true
+      file: 黄金大跌30%，央行却越跌越买：黄金还有救吗？
+      at: 00:07:27
+      zh: 从以前的利率主导变成了各国央行的主导
+      en: The main driver changed from interest rates to the central banks of various countries.
+    - external: true
+      file: Banque de France, Post No. 365 (13 Sep 2024)
+      url: https://www.banque-france.fr/en/publications-and-statistics/publications/how-can-we-account-increase-price-gold
+      en: "The traditional correlation between gold in USD and US real interest rates is true historically but has broken down since the start of the war in Ukraine; emerging-market central-bank buying explains the price rise."
+    - external: true
+      file: World Gold Council, Evaluating Qaurum (22 Sep 2021)
+      url: https://www.gold.org/goldhub/research/qaurum-vs-us-real-rates-and-dollar-model
+      en: "There is a clear structural shift in the relationship between gold and US real rates in late 2008, which may or may not reverse in future; a real-rates-plus-dollar model alone is too narrow."
+    open_questions:
+    - Q23
+  gs_ratio:
+    coverage: not_covered
+    new_card: true
+    added_in: daily-concept-pick-2026-12-15
+    attribution: "Not Shanghao's gauge: from the second creator (Shepherd Capital Markets, Not Shanghao), video on the gold/silver pair trade. Shanghao discusses gold and silver prices but never the ratio."
+    measures: "Gold futures price divided by silver futures price (Yahoo GC=F / SI=F, unofficial): ounces of silver one ounce of gold buys."
+    how_to_read: "A high ratio means silver is cheap versus gold. Silver is the higher-beta metal (CME: daily moves correlate about +0.8 with gold since 2004, but silver is more volatile), so the ratio tends to fall in metal rallies and rise in bear markets. The creator's idea: when it reaches about 100 a long-silver/short-gold pair trade fits; he expected a move from about 80 back to the mean of about 70."
+    his_view: "Not discussed by Shanghao. The second creator (Not Shanghao) reads his own chart as: top about 100, mean about 70, level about 80 at the time of the video; 100 = pair-trade zone, target 70. His numbers are from his chart. CME's history since 1974 shows the ratio ranged 17 to 123, so 100 is stretched but not a record."
+    direction: "High = silver cheap vs gold (his pair trade); falling toward the mean = the trade works. Not a standalone buy/sell signal."
+    thresholds:
+    - name: "Pair-trade zone, long silver / short gold (his chart top; the second creator's level)"
+      value: 100
+      op: '>='
+      unit: x
+      note: "Alert gs_ratio_ge_100 (low severity). His own chart level, not an industry standard."
+    - name: His mean-reversion target (the second creator's chart average)
+      value: 70
+      unit: x
+      note: "Reference only, no alert. Independent averages differ by dataset and period; see Q24."
+    - name: Record high since 1974, about 123-124 (reference, not his)
+      value: 123
+      op: '>='
+      unit: x
+      not_his: true
+      note: "CME Group: range 17 to 123 since 1974 and 'as high as 124' after the 2011 peak; reached in 2020. Reference only, no alert."
+    citations:
+    - external: true
+      other_creator: true
+      file: 黄金⧸白银配对交易的思路与架构
+      at: 00:00:19
+      zh: 这个顶就在100，现在的平均在70左右……如果说它到了100的时候就变成了一个做多白银做空黄金的一个配对交易的时候了
+      en: The top is at 100 and the average about 70; when the ratio reaches 100 it becomes the time for a long-silver, short-gold pair trade.
+    - external: true
+      other_creator: true
+      file: 黄金⧸白银配对交易的思路与架构
+      at: 00:00:45
+      zh: 现在这个比例的数值差不多在80左右我觉得它应该会回到平均也就是70左右
+      en: The ratio is about 80 now; I think it should return to the average of about 70.
+    - external: true
+      file: CME Group, Four Factors Driving Gold Prices Relative to Silver (2024)
+      url: https://www.cmegroup.com/insights/economic-research/2024/four-factors-driving-gold-prices-relative-to-silver.html
+      en: "Since the mid-1970s one ounce of gold bought from 17 to 123 ounces of silver; the ratio rose to as high as 124 after 2011 and snapped back to 64 in 2020; gold-silver daily moves correlate about +0.8 since 2004 and silver is the higher-beta metal."
+    open_questions:
+    - Q24
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv
