@@ -67,6 +67,14 @@ points:
     logic_zh: "每日概念精选（2026-12-15）。Shanghao 对黄金只是顺带提及（2026-02-03：央行持续买入；1月暴跌是保证金上调引发的去杠杆）。本页概念来自第二位创作者 Shepherd Capital Markets（不是 Shanghao）。（1）黄金不付息，所以10年期实际利率（TIPS）是持有黄金的机会成本：该创作者称2026年实际利率从约1.9%升到约2.6%，解释了黄金自高点下跌约30%，但没有主导2025年的上涨，那时是央行接棒。法兰西银行和世界黄金协会都认为这一关系在2022年后失效、2008年底发生过结构性转变，因此看板同时给出滚动相关系数作为“状态检查”。（2）金银比：他的图表顶部约100、均值约70，到100时他认为适合“做多白银、做空黄金”的配对交易。CME 数据显示1974年以来区间为17到123，因此100偏高但不是历史极值。"
     dashboard_en: "New Gold tab. Gold-silver ratio >= 100 alert (low severity, his level, enabled); every other level is TBD and listed in the Open questions tab (Q23, Q24). Quarterly central-bank buying (WGC) is a proposal only: no free API."
     dashboard_zh: "新增“黄金”标签页。金银比>=100预警（低级别，他的点位，已启用）；其他阈值均为待定，见“待决问题”页（Q23、Q24）。央行季度购金（WGC）只作为提案：没有免费API。"
+  - id: europe-france-spread
+    cards: [fr10y, de10y, fr_de_spread]
+    title_en: "Europe: the France-Germany 10Y spread (OAT-Bund) as a sovereign-stress gauge"
+    title_zh: "欧洲：法德10年期利差（OAT-Bund）作为主权压力指标"
+    logic_en: "Daily concept pick 2026-12-16, from Shanghao's own episodes (Europe and the euro were a gap in the dashboard). He watches the spread of French government bonds over German Bunds: on 2026-10-06 it went from about 80 bp to 139 bp, 'very, very bad', raising French banks' funding costs and spilling into European and US financials; on 2026-10-27 the French 10Y was above 5% for the first time since 2002 and the spread reached 168 bp; on 2026-10-13 he called the European government spread one of the bigger 'small mines' set off by rate volatility; on 2026-11-10 he said French bonds were at a dangerous level and the ECB could use the TPI but would not. These are levels he observed, not rules. Data: OECD monthly-average 10Y yields (FRED), so the chart hides daily peaks (about 174 bp on 2026-10-22, Reuters)."
+    logic_zh: "每日概念精选（2026-12-16），来自 Shanghao 本人的节目（欧洲与欧元此前是看板的空白）。他关注法国国债相对德国国债的利差：2026-10-06 利差从约80个基点升到139个基点，他称为“很恶劣”，推高法国银行融资成本并蔓延到欧洲和美国金融股；2026-10-27 法国10年期收益率自2002年以来首次超过5%，利差到168；2026-10-13 他把欧洲国债利差称为利率波动引爆的较大“小雷”之一；2026-11-10 他说法国国债已到危险地步，欧洲央行可以用TPI但不会用。这些是他观察到的点位，不是规则。数据为OECD月均10年期收益率（FRED），因此图表看不到日内高点（2026-10-22约174个基点，路透）。"
+    dashboard_en: "New Europe & France spread tab (T12): France 10Y, Germany 10Y, spread in bp with percentile bands. No alert: TBD, open question Q25. Needs FRED_API_KEY."
+    dashboard_zh: "新增“欧洲与法德利差”标签页（T12）：法国10年期、德国10年期、利差（基点，含分位带）。不设预警：待定，见待决问题Q25。需要FRED_API_KEY。"
   - id: method
     cards: [sofr, dxy]
     title_en: "Methodology: liquidity first, then positioning, valuation and the AI cycle"

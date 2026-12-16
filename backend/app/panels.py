@@ -104,6 +104,16 @@ PANELS = [
         C("gs_ratio", "Gold / silver ratio / 金银比", ["gold_silver_ratio"], "x", indicator="gold_metals", days=365,
           note="Second creator's pair-trade gauge (Not Shanghao): his chart top ~100, mean ~70."),
     ]),
+    dict(id="europe", title="Europe & France spread / 欧洲与法德利差", topic="T12", charts=[
+        C("fr10y", "France 10Y yield, monthly average (needs FRED key) / 法国10年期国债收益率（月均）", ["fred_fr10y"], "%",
+          indicator="europe_france", days=1500,
+          note="OECD monthly average via FRED: hides daily peaks (Oct 2026 daily high about 5.14%, Reuters)."),
+        C("de10y", "Germany 10Y Bund yield, monthly average (needs FRED key) / 德国10年期国债收益率（月均）", ["fred_de10y"],
+          "%", indicator="europe_france", days=1500, note="Euro-area benchmark; the reference leg of the spread below."),
+        C("fr_de_spread", "France-Germany 10Y spread (OAT-Bund), monthly average, bp / 法德10年期利差（月均，基点）",
+          ["fr_de_spread_bp"], "bp", indicator="europe_france", days=1500,
+          note="Shanghao's euro sovereign-stress gauge. Monthly average, so below the daily peak (about 174 bp on 2026-10-22). Alert TBD (Q25)."),
+    ]),
     dict(id="macro", title="Tariffs, energy, Japan & crypto", topic="T7", charts=[
         C("brent", "Brent", ["brent"], "USD/bbl", indicator="energy"),
         C("crack", "ULSD-Brent crack", ["diesel_crack"], "USD/bbl", indicator="energy",

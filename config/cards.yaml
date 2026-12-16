@@ -18,7 +18,7 @@
 #
 # Built from the 91 Whisper transcripts in Jenny's Drive folder 1kUKzfhgm06mk0o_RO0uS9U9zjHJMOT5c (episodes
 # 2024-05-28 .. 2026-12-08). Transcripts themselves are NOT in this repo. ASR can garble finance terms.
-as_of: '2026-12-15'
+as_of: '2026-12-16'
 transcripts: 91 episodes, Drive folder 1kUKzfhgm06mk0o_RO0uS9U9zjHJMOT5c; latest episode 2026-12-08
 open_questions:
   Q1:
@@ -117,6 +117,10 @@ open_questions:
     question: "Gold/silver ratio: his chart says top about 100 and mean about 70, but CME shows a record of about 123-124 (2020) and bullion-dealer sites quote a 1968-onward average near 59 (weak source: Bullion Trading LLC) and a 10-year average near 81 (meltvalue). Keep his 100 as a low-severity alert (gs_ratio_ge_100, his level), or change it / switch it off? Is the 70 mean worth keeping?"
     status: open
     answer: "Open: 100 alert is enabled as his stated level; 70 is reference only."
+  Q25:
+    question: "Europe & France spread tab (new, Shanghao, daily pick 2026-12-16): what alert level, if any, for the France-Germany 10Y spread (OAT-Bund)? Shanghao quotes levels he saw (about 80 bp before the widening, 139 bp, 168 bp) but gives no rule. There is no official line; a research newsletter says sustained moves above roughly 80-100 bp tend to draw ECB attention, which is a weak source. Also: the data are OECD MONTHLY averages (FRED), which hide the daily peak (about 174 bp on 2026-10-22, Reuters). Keep monthly, or add a daily source later? Card is TBD until you choose."
+    status: open
+    answer: "Open: alert left TBD (null)."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -1822,6 +1826,144 @@ cards:
       en: "Since the mid-1970s one ounce of gold bought from 17 to 123 ounces of silver; the ratio rose to as high as 124 after 2011 and snapped back to 64 in 2020; gold-silver daily moves correlate about +0.8 since 2004 and silver is the higher-beta metal."
     open_questions:
     - Q24
+  fr10y:
+    coverage: covered
+    new_card: true
+    added_in: daily-concept-pick-2026-12-16
+    attribution: "Shanghao's view: he follows the French 10Y yield and its spread to Germany as a euro-area sovereign-stress gauge (2026-10-06, 2026-10-27, 2026-11-10)."
+    measures: "France 10-year government bond (OAT) yield, percent, OECD long-term interest rate via FRED (IRLTLT01FRM156N). Needs FRED_API_KEY like the Japan 10Y card. MONTHLY AVERAGE: the latest point is Nov 2026, 4.82%."
+    how_to_read: "Monthly averages smooth out daily spikes, so the chart hides the daily peak: on 2026-10-22 the French 10Y touched about 5.14% (Reuters), while the October monthly average was 4.90%. Read it together with the spread card: the yield level alone mixes the shared euro rate level with France-specific risk."
+    his_view: "He said (2026-10-27) the French 10Y had never been above 5% for many years and that this was the first time above 5% since 2002. On 2026-11-10 he said French government bonds had reached 'a fairly dangerous level', that a recent 20 bp fall did not solve it, and that France cannot pass any fiscal improvement before next year's presidential election, while the ECB 'has not acted at all'."
+    direction: "Rising French yields and a widening spread = stress (bearish for euro-area liquidity and European financials)."
+    thresholds:
+    - name: "Level he observed: first time above 5% since 2002 (observation, not a rule)"
+      value: 5.0
+      op: '>'
+      unit: '%'
+      as_of: '2026-10-27'
+      note: Observed level, not an alert rule. No alert is configured.
+    citations:
+    - date: '2026-10-27'
+      file: 市场概述2026年10月27日
+      at: 00:07:26
+      zh: 然后法国国债这么多年以来都没有都没有超过5% 也是2002年来第一次超过5%
+      en: The French government bond had not been above 5% for many years; it is the first time above 5% since 2002.
+    - date: '2026-11-10'
+      file: 市场概述2026年11月10日
+      at: 00:31:06
+      zh: 欧洲央行它完全也没有出手 法国其实要让法国的国债其实已经到了一个比较危险的地步了
+      en: The ECB has not acted at all; French government bonds have already reached a fairly dangerous level.
+    - external: true
+      file: Reuters via BNN Bloomberg, "French debt risk premium reaches euro zone sovereign crisis levels" (2026-10-22)
+      url: https://www.bnnbloomberg.ca/business/international/2026/10/22/french-debt-risk-premium-reaches-euro-zone-sovereign-crisis-levels/
+      en: "On 2026-10-22 the French 10Y rose to 5.11%, after reaching 5.1415%, its highest since July 2002; the premium over Bunds reached 173.58 bp, its widest since November 2011."
+    open_questions:
+    - Q25
+  de10y:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-16
+    attribution: "Context card for the Europe tab: the German Bund is the benchmark Shanghao measures French bonds against ('欧洲国债和德债的利差', 2026-10-06)."
+    measures: "Germany 10-year government bond (Bund) yield, percent, OECD long-term interest rate via FRED (IRLTLT01DEM156N). Needs FRED_API_KEY. MONTHLY AVERAGE: the latest point is Nov 2026, 3.30%."
+    how_to_read: "The Bund is the euro area's safe-haven benchmark. When it falls on safe-haven demand while French yields rise, the spread widens from both sides. Monthly average, so daily moves are smoothed."
+    his_view: "He uses German bonds as the reference for the spread of European government bonds (2026-10-06) and groups France, Germany and Spain sovereign spreads together (2026-10-13). He gives no level for the Bund itself."
+    direction: "Not stated by Shanghao for the Bund alone."
+    thresholds:
+    - name: Level TBD (he gives no Bund level)
+      value: null
+      unit: '%'
+    citations:
+    - date: '2026-10-06'
+      file: 市场概述2026年10月6日
+      at: 00:20:24
+      zh: 这个是 欧洲国债和德债的利差 你可以看 它上升有多快
+      en: This is the spread between European government bonds and German Bunds; you can see how fast it rose.
+    - date: '2026-10-13'
+      file: 市场概述2026年10月13日
+      at: 00:14:29
+      zh: 但法国 德国 西班牙 这三个兄弟 对吧 他的那个credit spread 就他们三个 就是solvent credit spread都没有回来
+      en: But France, Germany and Spain, these three, their sovereign credit spreads have not come back.
+  fr_de_spread:
+    coverage: covered
+    new_card: true
+    added_in: daily-concept-pick-2026-12-16
+    attribution: "Shanghao's gauge: the spread between French (and other European) government bonds and German Bunds, which he reads as a sovereign-stress and liquidity-contagion signal."
+    measures: "France 10Y minus Germany 10Y yield, in basis points (1 bp = 0.01 percentage point), from the two OECD monthly-average series above. MONTHLY AVERAGE: Nov 2026 about 152 bp (France 4.82%, Germany 3.30%). The monthly average hides the daily peak of about 174 bp on 2026-10-22 (Reuters)."
+    how_to_read: "Both bonds share the euro and the ECB, so the gap is the extra yield investors demand to hold France over Germany: it widens on French fiscal or political stress. Widening raises French banks' funding costs and can spill into European and US financials (his contagion point). Because the series is a monthly average, compare it with monthly history, not with daily quotes: monthly averages peaked at 154 bp (Nov 2011) and 141 bp (May 2012) since the euro began, and Oct/Nov 2026 are about 149/152 bp. There is no official fragmentation line."
+    his_view: "On 2026-10-06 he showed the spread of European bonds over Bunds and said the French spread went from about 80 bp a few weeks earlier to 139 bp, 'a very, very bad' move; he traced it to French banks' funding costs, then European financials, then US financials. On 2026-10-13 he called the European government spread one of the bigger 'small mines' that US rate volatility can set off, possibly a liquidity problem on its own, though he judged that unlikely. On 2026-10-27 he said the French spread reached 168 bp and had not fully stabilised. On 2026-11-10 he said the ECB could activate the TPI but would not. He gives observed levels, not a rule."
+    direction: "Widening = stress, bearish for euro-area liquidity and financials; narrowing = easing."
+    thresholds:
+    - name: "Level he observed before the widening (about 80 bp; observation, not a rule)"
+      value: 80
+      op: '>='
+      unit: bp
+      as_of: '2026-10-06'
+      note: Observed level, not an alert rule.
+    - name: "Level he observed after the jump (139 bp, 'very, very bad'; observation, not a rule)"
+      value: 139
+      op: '>='
+      unit: bp
+      as_of: '2026-10-06'
+      note: Observed level, not an alert rule.
+    - name: "Level he observed (168 bp, 'not fully stopped bleeding'; observation, not a rule)"
+      value: 168
+      op: '>='
+      unit: bp
+      as_of: '2026-10-27'
+      note: Observed level, not an alert rule. Daily quote; the monthly-average series stays lower.
+    - name: Alert level TBD (no rule from him, no official line)
+      value: null
+      unit: bp
+    citations:
+    - date: '2026-10-06'
+      file: 市场概述2026年10月6日
+      at: 00:20:39
+      zh: 法债从80个点 跑到139 这个影响很恶劣很恶劣 国债的spread上升影响是最最恶劣的
+      en: The French spread ran from 80 bp to 139; this impact is very, very bad; a rising government-bond spread has the worst impact of all.
+    - date: '2026-10-13'
+      file: 市场概述2026年10月13日
+      at: 00:17:42
+      zh: 欧洲government spread 是一个相对比较大的东西 比还有的要更加严重一些 所以它会不会独立的 再形成一波流动性的问题 有可能 但是我判断概率不是那么大
+      en: The European government spread is a relatively big one among the smaller risks; could it independently form another wave of liquidity problems? Possibly, but I judge the probability not that large.
+    - date: '2026-10-27'
+      file: 市场概述2026年10月27日
+      at: 00:07:44
+      zh: 法国国债spread到168 其实到现在都没有完全止血
+      en: The French government bond spread reached 168, and it has still not fully stopped bleeding.
+    - date: '2026-11-10'
+      file: 市场概述2026年11月10日
+      at: 00:31:36
+      zh: 他现在对于 要去activate比方说 TPI其实可以activate 可以去用 就是法国就是你只要做出这个努力就行 但是他肯定是不会去用
+      en: The ECB could activate the TPI, and France only needs to make the effort, but it certainly will not use it.
+    - date: '2024-06-25'
+      file: 2024年6月25日
+      at: 00:17:38
+      zh: 那么法国大选导致法国奥茨奥茨就是法国的国债 法国的国债利率上了20个点
+      en: The French election pushed French government bond (OAT) yields up 20 bp.
+    - external: true
+      file: Reuters via BNN Bloomberg, "French debt risk premium reaches euro zone sovereign crisis levels" (2026-10-22)
+      url: https://www.bnnbloomberg.ca/business/international/2026/10/22/french-debt-risk-premium-reaches-euro-zone-sovereign-crisis-levels/
+      en: "On 2026-10-22 the French 10Y rose to 5.11%, after reaching 5.1415%, its highest since July 2002; the premium over Bunds reached 173.58 bp, its widest since November 2011."
+    - external: true
+      file: CrossVol Research, "The OAT-Bund Spread Explained" (updated 2026-12-10)
+      url: https://newsletter.crossvolresearch.com/p/the-oat-bund-spread-explained-france
+      en: "The OAT-Bund spread is the euro area's cleanest market gauge of French sovereign and political risk. There is no official line, but sustained moves above roughly 80 to 100 bp tend to attract ECB attention (newsletter view, not an official threshold). On 2026-12-09 the spread was about 125 bp; the 2026 range ran from about 56 bp (25 Feb) to about 170 bp (22 Oct)."
+    - external: true
+      file: ECB press release, The Transmission Protection Instrument (2022-07-21)
+      url: https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220721~973e6e7273.en.html
+      en: "The TPI can be activated to counter unwarranted, disorderly market dynamics that threaten monetary-policy transmission; the release sets no numeric spread threshold."
+    - external: true
+      file: Global Macro Expert, France-Germany 10-year spread (ECB monthly convergence yields)
+      url: https://globalmacro.expert/bonds/spreads/france-germany/
+      en: "Monthly-average spread 152 bp in Nov 2026 (France 4.81%, Germany 3.29%), up from 78 bp a year earlier; widest monthly value since 1990 was 191 bp (Jan 1990, before the euro)."
+    bands:
+      series: fr_de_spread_bp
+      percentiles:
+      - 50
+      - 75
+      - 90
+    open_questions:
+    - Q25
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

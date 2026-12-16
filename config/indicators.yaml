@@ -14,6 +14,7 @@ topics:
   T9: Politics & policy
   T10: Japan, FX & crypto
   T11: Gold & real rates
+  T12: Europe & euro
 
 indicators:
   rates_10y:
@@ -121,3 +122,8 @@ indicators:
     topic: T11
     min_hits: 1
     keywords: ["黄金", "白银", "金银比", "实际利率", "央行购金", "\\bgold\\b", "\\bsilver\\b", "real yield", "TIPS"]
+  europe_france:
+    title: Europe, France, euro-area sovereign spreads
+    topic: T12
+    min_hits: 1
+    keywords: ["法国国债", "法债", "德债", "欧洲国债", "government spread", "Solven", "sovereign spread", "法国大选", "TPI", "欧元区"]

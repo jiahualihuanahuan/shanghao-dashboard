@@ -202,6 +202,11 @@ DERIVED = {
     "gold_real10y_corr60": ("Rolling 60-day correlation: gold daily % change vs 10Y real-yield daily change", "corr", 2, 6,
                             "Yahoo (unofficial) / FRED (calculated)", ["yh_gold", "fred_real10y"],
                             lambda s: rolling_corr(s.get("yh_gold") or [], s.get("fred_real10y") or [], pct_a=True)),
+    # Europe & France spread tab (T12, Shanghao): OAT minus Bund, monthly averages, in basis points (1 pp = 100 bp).
+    "fr_de_spread_bp": ("France minus Germany 10Y yield spread (OAT-Bund, monthly avg)", "bp", 0, 75,
+                        "FRED / OECD (calculated)", ["fred_fr10y", "fred_de10y"],
+                        lambda s: _spread(s.get("fred_fr10y") or [], s.get("fred_de10y") or [],
+                                          lambda fr, de: (fr - de) * 100.0)),
 }
 
 

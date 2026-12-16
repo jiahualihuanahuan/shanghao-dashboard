@@ -32,10 +32,14 @@ FRED = {
     # 10Y TIPS (inflation-indexed) constant-maturity yield = the market "real yield" (Fed H.15). Added for the Gold tab:
     # the second creator (Shepherd Capital Markets, not Shanghao) treats it as gold's opportunity cost.
     "fred_real10y": ("DFII10", "10Y TIPS real yield (Fed H.15)", "%", 6, 2),
+    # OECD long-term (10Y) government bond yields, MONTHLY averages. Added for the Europe & France spread tab (T12,
+    # daily concept pick 2026-12-16, Shanghao's France-Germany spread). Monthly averages hide daily peaks.
+    "fred_fr10y": ("IRLTLT01FRM156N", "France 10Y govt yield (OECD, monthly avg)", "%", 75, 2),
+    "fred_de10y": ("IRLTLT01DEM156N", "Germany 10Y govt yield (OECD, monthly avg)", "%", 75, 2),
 }
 # Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
 # everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.
-FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "fred_term_premium", "fred_unrate", "fred_payems"}
+FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "fred_term_premium", "fred_unrate", "fred_payems", "fred_fr10y", "fred_de10y"}
 FULL_START = "1990-01-01"
 SERIES = [(sid, lab, unit, st, dec, "FRED") for sid, (_f, lab, unit, st, dec) in FRED.items()]
 
