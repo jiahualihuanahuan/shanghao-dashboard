@@ -6,7 +6,28 @@ import json
 import re
 from datetime import datetime, timedelta, timezone
 
+# Cboe hosts (checked 2026-12-15):
+#   * https://cdn.cboe.com/api/global/... now answers "307 Temporary Redirect" to the same path on
+#     https://cdn-api.cboe.com. urllib follows the redirect, so the old host still works for the CSVs.
+#   * The delayed option-chain JSON on cdn-api.cboe.com sits behind a Cloudflare rule that returns
+#     403 "Attention Required" unless the request carries "Referer: https://www.cboe.com/".
+#     (A browser User-Agent alone is NOT enough; Referer alone is enough today.) We send the
+#     browser-like header set below, which was verified to return 200.
+#   * The VIX / VIX3M / SKEW CSVs are not behind that rule (200 with the default User-Agent), so
+#     fetch_vol is left unchanged.
+# Keep the chain URL and its headers together here so a future Cboe/Cloudflare change is a one-place edit.
 BASE = "https://cdn.cboe.com/api/global"
+CHAIN_BASE = "https://cdn-api.cboe.com/api/global"
+SPX_CHAIN_URL = f"{CHAIN_BASE}/delayed_quotes/options/_SPX.json"
+SPX_CHAIN_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+    "Referer": "https://www.cboe.com/",
+    "Origin": "https://www.cboe.com",
+    "Accept": "application/json",
+}
+# ~14 MB download. Measured 0.1-0.3 s from the dev box (Cloudflare edge cache), i.e. far below 90 s;
+# even a slow ~0.2 MB/s link finishes well inside it, so the timeout is kept at 90 s.
+SPX_CHAIN_TIMEOUT = 90
 SERIES_VOL = [
     ("cboe_vix", "VIX (Cboe official close)", "pts", 4, 2, "Cboe"),
     ("cboe_vix3m", "VIX3M (Cboe official close)", "pts", 4, 2, "Cboe"),
@@ -80,7 +101,8 @@ def compute_gex(payload: dict, horizon_days: int = 45, today: datetime | None = 
 
 
 def fetch_gex(get, env=None):
-    raw = get(f"{BASE}/delayed_quotes/options/_SPX.json", timeout=90)
+    # Direct cdn-api URL + browser-like headers (see the module constants above for why).
+    raw = get(SPX_CHAIN_URL, headers=SPX_CHAIN_HEADERS, timeout=SPX_CHAIN_TIMEOUT)
     payload = json.loads(raw)  # ~13 MB; only aggregates are kept
     gex, pc, d = compute_gex(payload)
     out = {"gex_spx_est": [(d, round(gex, 4))]}
