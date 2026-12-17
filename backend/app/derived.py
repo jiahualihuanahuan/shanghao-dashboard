@@ -130,18 +130,21 @@ CORR_WINDOW = 60  # observations (trading days) in the rolling Brent / 10Y corre
 
 
 def rolling_corr(a: Series, b: Series, window: int = CORR_WINDOW, pct_a: bool = False,
-                 sign_b: float = 1.0) -> Series:
+                 sign_b: float = 1.0, pct_b: bool = False) -> Series:
     """Rolling Pearson correlation of DAILY CHANGES of a and b (dates aligned by forward fill). No alert is attached:
     the link is real but unstable (see config/cards.yaml, oil_rates_corr).
     pct_a=True uses the daily % change of a (a price such as gold) instead of its absolute change; b (a yield)
     always uses the absolute change in percentage points. Default False keeps the Brent/10Y card unchanged.
     sign_b=-1.0 flips the sign of b's change: for b = a bond YIELD, -change is a (duration-free) proxy for the bond
     PRICE return, so the result is a stock-vs-bond-PRICE return correlation (negative = bonds hedge stocks).
-    Correlation is scale-free, so the unknown duration only matters through the sign. Default 1.0 = unchanged."""
+    Correlation is scale-free, so the unknown duration only matters through the sign. Default 1.0 = unchanged.
+    pct_b=True uses the daily % change of b as well (b is a price such as the S&P 500), so two prices are compared
+    return-to-return (silver/oil vs S&P 500 cards, T18). Default False keeps every earlier card unchanged."""
     pts = ffill_align(a, b)
     da = [(pts[i][0],
            (pts[i][1] / pts[i - 1][1] - 1.0) if pct_a and pts[i - 1][1] else pts[i][1] - pts[i - 1][1],
-           sign_b * (pts[i][2] - pts[i - 1][2])) for i in range(1, len(pts))]
+           sign_b * ((pts[i][2] / pts[i - 1][2] - 1.0) if pct_b and pts[i - 1][2]
+                     else pts[i][2] - pts[i - 1][2])) for i in range(1, len(pts))]
     out = []
     for i in range(window - 1, len(da)):
         w = da[i - window + 1:i + 1]
@@ -322,6 +325,28 @@ DERIVED = {
     "spx_ytd_drawdown_pct": ("S&P 500 drawdown % from calendar-year (YTD) running peak", "%", 2, 4,
                              "Yahoo (unofficial, calculated)", ["yh_spx"],
                              lambda s: ytd_drawdown_pct(s.get("yh_spx") or [])),
+    # Silver & oil hedges tab (T18, ClearValue Round 5 C6, ClearValue, NOT Shanghao).
+    # Gold / oil: barrels of Brent one ounce of gold buys (same forward-fill alignment as the gold/silver ratio).
+    # Brent is used because it is the dashboard's existing oil benchmark (oil-rates chain, energy card).
+    "gold_oil_ratio": ("Gold / oil price ratio (barrels of Brent per ounce of gold)", "bbl/oz", 1, 4,
+                      "Yahoo (unofficial) futures (calculated)", ["yh_gold", "yh_brent"],
+                      lambda s: _spread(s.get("yh_gold") or [], s.get("yh_brent") or [],
+                                        lambda g, o: g / o if o else float("nan"))),
+    # Rolling 60-day correlation of DAILY % RETURNS of a commodity future vs the S&P 500 (both legs in % returns).
+    # Positive = moves with stocks (does not hedge equity falls); negative = tends to rise when stocks fall (hedge).
+    # Gold is included as the benchmark hedge for comparison with silver.
+    "silver_spx_corr60": ("Rolling 60-day correlation: silver daily % return vs S&P 500 daily % return",
+                          "corr", 2, 5, "Yahoo (unofficial) futures/index (calculated)", ["yh_silver", "yh_spx"],
+                          lambda s: rolling_corr(s.get("yh_silver") or [], s.get("yh_spx") or [], pct_a=True,
+                                                 pct_b=True)),
+    "gold_spx_corr60": ("Rolling 60-day correlation: gold daily % return vs S&P 500 daily % return",
+                        "corr", 2, 5, "Yahoo (unofficial) futures/index (calculated)", ["yh_gold", "yh_spx"],
+                        lambda s: rolling_corr(s.get("yh_gold") or [], s.get("yh_spx") or [], pct_a=True,
+                                               pct_b=True)),
+    "oil_spx_corr60": ("Rolling 60-day correlation: Brent daily % return vs S&P 500 daily % return",
+                       "corr", 2, 5, "Yahoo (unofficial) futures/index (calculated)", ["yh_brent", "yh_spx"],
+                       lambda s: rolling_corr(s.get("yh_brent") or [], s.get("yh_spx") or [], pct_a=True,
+                                              pct_b=True)),
 }
 
 

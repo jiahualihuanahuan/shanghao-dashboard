@@ -177,6 +177,18 @@ open_questions:
     question: "Midterm-year S&P 500 pattern tab (T17): add a post-midterm 12-month return tracker measured from Election Day (2026-11-03) to compare with ClearValue's 19/19 and +15.4% and Capital Group's 15.1%? And add a note or card on Canadian elections, which do not follow the US 4-year calendar?"
     status: open
     answer: "Open: not added."
+  Q40:
+    question: "Silver & oil hedges tab (T18, ClearValue · Not Shanghao): should the silver price or the silver-vs-S&P 500 correlation have an alert? ClearValue's $50 exit floor and his gold/silver-ratio 50/40 selling zones are his personal plan, and no source gives a correlation cut-off, so no alert is set."
+    status: open
+    answer: "Open: no alert; 0 shown only as a sign boundary."
+  Q41:
+    question: "Silver & oil hedges tab (T18): should the gold/oil ratio (about 42 barrels of Brent per oz of gold on 2026-12-16) or the Brent-vs-S&P 500 correlation (about -0.31) have an alert or reference band? No sourced cut-off was found. Use Brent (dashboard oil benchmark) or WTI (ClearValue's chart) for the gold/oil ratio?"
+    status: open
+    answer: "Open: Brent used; no alert."
+  Q42:
+    question: "Silver & oil hedges tab (T18): keep the 60-day correlation window (same as the stock-bond and oil-rates cards) or add a longer 120-day / 1-year window? Yahoo returns about 1 year, so a 250-day window gives only a few points. Also add CAD/USD-adjusted silver and oil series for a Canadian investor?"
+    status: open
+    answer: "Open: 60-day window; USD series only."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -2856,6 +2868,236 @@ cards:
     open_questions:
     - Q37
     - Q39
+  silver_price:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-5-c6
+    attribution: "ClearValue · Not Shanghao: Silver & oil as crash / inflation hedges (ClearValue Round 5, C6) comes from the ClearValue channel (English personal-finance and investing videos, Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4). Commodity prices are global and USD-denominated. Shanghao's remarks on silver are cited below as context only."
+    measures: "Front-month COMEX silver futures (Yahoo SI=F, unofficial, delayed), USD per troy ounce, about 1 year of daily closes. T11 (Gold & real rates) shows gold and the gold/silver ratio but no standalone silver price. Latest close: 41.38 on 2026-12-16 (43.49 intraday on 2026-12-17)."
+    how_to_read: "ClearValue (Not Shanghao) buys silver because demand exceeds supply (Silver Institute data, deficits in 2021-2025), because 'silver protects you from inflation', and because he sees it as undervalued on the gold/silver ratio (about 100 at the time of his video, vs a usual 40-80 range). He warns that silver generally follows gold and that in a stock-market crash silver will most likely fall at first, as investors sell what they can to meet margin calls. So the silver price alone does not say whether silver is hedging: read it with the silver-vs-S&P 500 correlation card. Industry view: the World Gold Council (Mar 2026) calls silver a 'hybrid - part precious metal and part industrial metal', with higher volatility and greater equity sensitivity during drawdowns than gold; the Silver Institute says the market is on track for a sixth straight annual deficit in 2026. Canadian investor: SI=F is priced in USD, so the CAD value also moves with CAD/USD; futures are a delayed, unofficial feed and roll between contracts."
+    his_view: "Context only, not about hedging: on 2026-02-03 Shanghao explained the gold and silver surge and crash by a physical squeeze after US tariff threats, ETF buying and later CME margin hikes, and said silver has real industrial demand (solar), while gold's real demand is more from central banks."
+    thresholds:
+    - name: "ClearValue's personal plan: will not sell below $50/oz; gold/silver ratio around 50 = start selling, around 40 = sell most - his own exit plan, NOT alerts"
+      value: 50
+      unit: USD/oz
+      not_his: true
+      as_of: '2026-12-17'
+      note: "Shown as context only. Alert level TBD (Q40)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: USD/oz
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I’m Investing in Silver Now — Before the Price Surges.srt (ClearValue)"
+      at: 00:00:47
+      en: "silver protects you from inflation. Silver has a proven history."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I’m Investing in Silver Now — Before the Price Surges.srt (ClearValue)"
+      at: 00:07:23
+      en: "there is more demand for silver than there is supply. And when you have more demand than supply, it drives prices higher."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I’m Investing in Silver Now — Before the Price Surges.srt (ClearValue)"
+      at: 00:11:08
+      en: "most of the time, the gold to silver ratio is in the 40 to 80 range. So it's common for the GSR to be around 60."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I’m Investing in Silver Now — Before the Price Surges.srt (ClearValue)"
+      at: 00:13:53
+      en: "I am not willing to let go of any of my silver for less than $50 an ounce."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I’m Investing in Silver Now — Before the Price Surges.srt (ClearValue)"
+      at: 00:16:56
+      en: "In the event of a stock market crash, most likely silver will initially fall, too."
+    - date: '2026-02-03'
+      file: 市场概述2026年2月3日
+      at: 00:23:04
+      zh: 白银为例白银当然用到很多地方 它实际有大量的使用 从那个光能发电那些都有使用
+      en: "Take silver: silver is of course used in many places, it has a lot of real use, including solar power generation."
+    - date: '2026-02-03'
+      file: 市场概述2026年2月3日
+      at: 00:25:44
+      zh: 然后我是觉得白银确实是有实际需求的 黄金是 央行的实际需求更大了
+      en: "And I think silver really does have real demand; for gold, the real demand from central banks is larger."
+    - external: true
+      file: World Gold Council, Gold the safe haven versus silver the wildcard (2026-03-18)
+      url: https://www.gold.org/goldhub/research/gold-safe-haven-versus-silver-wildcard
+      en: "silver tends to behave as a hybrid - part precious metal and part industrial metal - with higher volatility and greater equity sensitivity during drawdowns."
+    - external: true
+      file: The Silver Institute, homepage news (2026-11-17)
+      url: https://silverinstitute.org/
+      en: "The silver market is on track for its sixth consecutive annual deficit in 2026, with demand expected to exceed supply by 35 million ounces."
+    - external: true
+      file: Yahoo Finance chart endpoint, SI=F daily closes (unofficial)
+      url: https://finance.yahoo.com/quote/SI%3DF/history/
+      en: "COMEX silver front-month futures, daily closes, about 1 year of history, no API key. Close 2026-12-16: 41.38 USD/oz."
+    open_questions:
+    - Q40
+    - Q42
+  gold_oil_ratio:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-5-c6
+    attribution: "ClearValue · Not Shanghao: Silver & oil as crash / inflation hedges (ClearValue Round 5, C6). The gold/oil ratio itself is not discussed by ClearValue or Shanghao; it is added as an industry relative-value gauge linking the two hedges ClearValue talks about (silver/gold as inflation protection, oil as a crash hedge)."
+    measures: "Gold futures price divided by Brent futures price (Yahoo GC=F / BZ=F, unofficial): barrels of Brent crude one ounce of gold buys. Brent is used because it is the dashboard's existing oil benchmark (oil-rates chain, energy card); WTI (CL=F) would give a different level. Latest: about 42.2 on 2026-12-16 (gold 3,638.8 / Brent 86.18); about 33 to 78 over the past year."
+    how_to_read: "Relative price of two classic hedges. The ratio tends to rise when gold outperforms oil, which often happens in risk-off or demand-slump phases, and to fall when oil outperforms gold, which often happens in supply-driven oil shocks such as the 2026 Strait of Hormuz disruption. It is a regime gauge, not a timing signal. Because both legs are USD prices, the ratio is free of CAD/USD; a Canadian investor holding either commodity still carries CAD/USD on the position itself. Complements, without repeating, T11 gold and the oil-rates chain (Brent vs 10Y)."
+    his_view: "Not discussed by Shanghao. Context only: on 2026-03-24 he described oil as a market with very inelastic supply and demand, where a supply shock takes time to be absorbed through inventories and demand reduction."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off for the gold/oil ratio)
+      value: null
+      unit: bbl/oz
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Gold Prices： Why I Believe They're Going Much Higher.srt (ClearValue)"
+      at: 00:01:44
+      en: "The war involving Iran caused a major disruption to global energy markets, right? So oil prices surged, raising concerns about inflation."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I'm Investing in Oil — To Protect Against a Stock Market Crash.srt (ClearValue)"
+      at: 00:13:15
+      en: "this is not a normal environment. This is a structural supply shock."
+    - date: '2026-03-24'
+      file: 市场概述2026年3月24日
+      at: 00:06:06
+      zh: 因为油本身是一个供需极其inelastic
+      en: "Because oil itself is a market where supply and demand are extremely inelastic."
+    - external: true
+      file: Yahoo Finance chart endpoint, GC=F and BZ=F daily closes (unofficial)
+      url: https://finance.yahoo.com/quote/BZ%3DF/history/
+      en: "Gold and Brent front-month futures, daily closes, about 1 year, no API key. 2026-12-16: gold 3,638.8 USD/oz, Brent 86.18 USD/bbl, ratio about 42.2."
+    open_questions:
+    - Q41
+    - Q42
+  silver_spx_corr:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-5-c6
+    attribution: "ClearValue · Not Shanghao: Silver & oil as crash / inflation hedges (ClearValue Round 5, C6). Shanghao's remarks on silver are context only."
+    measures: "Rolling 60-trading-day Pearson correlation between daily % returns of silver futures (Yahoo SI=F) and of the S&P 500 (Yahoo ^GSPC); gold vs S&P 500 (GC=F) is drawn alongside as the benchmark hedge. Dates are aligned by forward fill. Latest on 2026-12-16: silver about +0.55, gold about +0.49 (60-day); over the available window silver ranged about +0.20 to +0.64. The 2026-12-17 point uses an intraday futures price carried against the 2026-12-16 S&P 500 close, so prefer the last completed day."
+    how_to_read: "Directly tests whether silver hedges equity falls. Above 0 = silver tends to move with stocks (not a hedge); below 0 = silver tends to rise when stocks fall (a hedge). ClearValue himself warns that if the stock market crashes, gold generally falls initially because investors meet margin calls by selling anything, and silver will most likely fall at first too. World Gold Council: gold's negative correlation to stocks during drawdowns underpins its hedge role, while silver does not consistently provide the same protection and often behaves more like a cyclical asset in risk-off periods; silver is also more exposed to commodity-index selling. Currently both silver and gold are positively correlated with the S&P 500. Zero is a sign boundary, not an alert."
+    his_view: "Context only: on 2026-02-03 Shanghao noted that gold, silver and bitcoin fell a lot together and linked the metals' moves to leveraged positioning and margin changes, not to a hedge role."
+    thresholds:
+    - name: "Sign boundary 0: above = moves with stocks, below = hedges stocks (definition, NOT an alert)"
+      value: 0
+      unit: corr
+      not_his: true
+      as_of: '2026-12-17'
+      note: "Definition only. Alert level TBD (Q40)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: corr
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I’m Investing in Silver Now — Before the Price Surges.srt (ClearValue)"
+      at: 00:16:04
+      en: "the price of silver generally follows the price of gold. So gold goes up, silver goes up."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I’m Investing in Silver Now — Before the Price Surges.srt (ClearValue)"
+      at: 00:16:32
+      en: "If the stock market crashes, generally gold initially goes down."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I’m Investing in Silver Now — Before the Price Surges.srt (ClearValue)"
+      at: 00:16:56
+      en: "In the event of a stock market crash, most likely silver will initially fall, too. So silver is not going to go straight up, especially if we have a correction or a crash."
+    - date: '2026-02-03'
+      file: 市场概述2026年2月3日
+      at: 00:01:31
+      zh: 黄金白银比特币跌了很多
+      en: "Gold, silver and bitcoin fell a lot."
+    - external: true
+      file: World Gold Council, Gold the safe haven versus silver the wildcard (2026-03-18)
+      url: https://www.gold.org/goldhub/research/gold-safe-haven-versus-silver-wildcard
+      en: "gold's negative correlation to the stock market during drawdowns underpins its role as a hedge. Silver does not consistently provide the same protection: in risk-off environments it often behaves more like a cyclical asset, limiting its stabilising role."
+    open_questions:
+    - Q40
+    - Q42
+  oil_spx_corr:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-5-c6
+    attribution: "ClearValue · Not Shanghao: Silver & oil as crash / inflation hedges (ClearValue Round 5, C6). Shanghao's oil-shock remarks are cited as context only."
+    measures: "Rolling 60-trading-day Pearson correlation between daily % returns of Brent futures (Yahoo BZ=F) and of the S&P 500 (Yahoo ^GSPC), dates aligned by forward fill. Latest on 2026-12-16: about -0.31 (60-day); about -0.34 over 120 days and -0.34 over the ~190 available days. WTI (CL=F) gives a similar -0.28 on 2026-12-16. Different from the oil-rates card, which correlates Brent with the 10Y yield."
+    how_to_read: "Tests ClearValue's idea of buying oil to hedge a potential stock-market crash: he bought oil during the Strait of Hormuz supply shock so that if oil spikes and stocks crash his portfolio falls less, and he could use oil gains to buy the dip; he says it is not a risk-free trade (de-escalation could reopen supply). Below 0 = oil tends to rise when stocks fall (supply-shock regime, oil can hedge); above 0 = oil and stocks move together (demand-driven regime, oil is no hedge and tends to fall in recessions). San Francisco Fed (Aug 2026): oil supply shocks can bring falling stocks with rising oil, a negative stock-oil correlation, while strong demand lifts both; it finds the stock-oil correlation switched to negative as supply-side risks became dominant. Kilian and Park (2009) show the effect of oil shocks on US stocks depends on whether the shock is supply- or demand-driven. Currently negative, consistent with a supply-shock regime. Zero is a sign boundary, not an alert. USD futures; Canadian energy producers add a CAD revenue hedge angle not modelled here."
+    his_view: "Context only: on 2026-03-24 Shanghao said a 10% oil-price rise leads to about 0.04 rise in PCE and 0.1 fall in GDP, and that this oil crisis is more serious than 1973 and 1990 if it lasts long; he frames oil as an inflation and growth shock, not as a portfolio hedge."
+    thresholds:
+    - name: "Sign boundary 0: below = oil tends to rise when stocks fall (supply-shock hedge), above = oil moves with stocks (definition, NOT an alert)"
+      value: 0
+      unit: corr
+      not_his: true
+      as_of: '2026-12-17'
+      note: "Definition only. Alert level TBD (Q41)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: corr
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I'm Investing in Oil — To Protect Against a Stock Market Crash.srt (ClearValue)"
+      at: 00:00:12
+      en: "the world is experiencing the largest oil supply shock"
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I'm Investing in Oil — To Protect Against a Stock Market Crash.srt (ClearValue)"
+      at: 00:09:21
+      en: "at the time of making this video, WTI crude oil is around $105 a barrel."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I'm Investing in Oil — To Protect Against a Stock Market Crash.srt (ClearValue)"
+      at: 00:10:32
+      en: "what I'm doing is I'm buying oil to hedge against a potential stock market crash."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I'm Investing in Oil — To Protect Against a Stock Market Crash.srt (ClearValue)"
+      at: 00:11:36
+      en: "But this is a real possibility that an oil shock"
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Why I'm Investing in Oil — To Protect Against a Stock Market Crash.srt (ClearValue)"
+      at: 00:11:45
+      en: "This is not a risk-free trade."
+    - date: '2026-03-24'
+      file: 市场概述2026年3月24日
+      at: 00:04:57
+      zh: 百分之十的 油价上升导致0.04的PCE的上升导致0.1的GDP的下降
+      en: "A 10% rise in oil prices leads (per Goldman Sachs, as cited by him) to a 0.04 rise in PCE and a 0.1 fall in GDP."
+    - date: '2026-03-24'
+      file: 市场概述2026年3月24日
+      at: 00:05:15
+      zh: 就是这一次的石油危机比73年比90年都要严重 就如果它能够延续很长时间
+      en: "This oil crisis is more serious than 1973 and 1990, if it can last a long time."
+    - external: true
+      file: FRBSF Economic Letter 2026-21, Financial Markets, Oil Prices, and Supply-Side Risks (2026-08-10)
+      url: https://www.frbsf.org/research-and-insights/publications/economic-letter/2026/08/financial-markets-oil-prices-and-supply-side-risks/
+      en: "oil supply shocks can lead to a negative stock-oil correlation ... When high demand leads to a booming economy with high equity valuations, demand for oil rises along with its price. In this case, the stock-oil correlation would tend to be positive."
+    - external: true
+      file: Kilian & Park (2009), The Impact of Oil Price Shocks on the U.S. Stock Market, International Economic Review 50(4)
+      url: https://onlinelibrary.wiley.com/doi/10.1111/j.1468-2354.2009.00568.x
+      en: "It is shown that the reaction of U.S. real stock returns to an oil price shock differs greatly depending on whether the change in the price of oil is driven by demand or supply shocks in the oil market."
+    open_questions:
+    - Q41
+    - Q42
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

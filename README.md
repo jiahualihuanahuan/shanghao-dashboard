@@ -24,6 +24,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 13 | US fiscal & debt service: national debt, deficit & interest outlays (ClearValue, not Shanghao; US data) / 美国财政与债务付息：国债、赤字与利息支出（ClearValue，非Shanghao；美国数据） | [core-us-fiscal](docs/core-us-fiscal.md) |
 | 14 | US housing & mortgage: home prices, 30Y rate & supply (ClearValue, not Shanghao; US data) / 美国房地产与房贷：房价、30年期利率与库存（ClearValue，非Shanghao；美国数据） | [core-us-housing](docs/core-us-housing.md) |
 | 15 | Midterm-year S&P 500 pattern: YTD path & intra-year drawdown (ClearValue, not Shanghao; US equity seasonality) / 中期选举年标普走势：年内涨跌与回撤（ClearValue，非Shanghao；美国股市季节性） | [core-midterm-pattern](docs/core-midterm-pattern.md) |
+| 16 | Silver & oil: crash & inflation hedges? (ClearValue, not Shanghao) / 白银与原油：避险还是抗通胀？（ClearValue，非Shanghao） | [core-silver-oil-hedges](docs/core-silver-oil-hedges.md) |
 
 ## His thresholds at a glance / 阈值速览
 

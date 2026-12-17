@@ -20,6 +20,7 @@ topics:
   T15: US fiscal & debt service (debt, deficit, interest)
   T16: US housing & mortgage (home prices, 30Y rate, supply)
   T17: Midterm-year S&P 500 pattern (US election-cycle seasonality)
+  T18: Silver & oil as crash / inflation hedges (commodities vs equities)
 
 indicators:
   rates_10y:
@@ -157,3 +158,8 @@ indicators:
     topic: T17
     min_hits: 1
     keywords: ["中期选举", "大选", "midterm", "midterms", "presidential cycle"]
+  silver_oil_hedges:
+    title: Silver & oil as crash / inflation hedges (commodities vs equities)
+    topic: T18
+    min_hits: 1
+    keywords: ["白银", "银价", "原油", "油价", "避险", "silver", "crude", "oil price"]
