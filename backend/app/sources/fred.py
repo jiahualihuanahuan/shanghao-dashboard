@@ -59,12 +59,26 @@ FRED = {
     "fred_deficit_gdp": ("FYFSGDA188S", "US federal surplus (+) or deficit (-) as % of GDP (OMB, fiscal year)", "%", 900, 1),
     "fred_fed_interest": ("A091RC1Q027SBEA", "US federal interest payments (BEA NIPA, quarterly, SAAR)", "$bn", 230, 1),
     "fred_fed_receipts": ("FGRECPT", "US federal government current receipts (BEA NIPA, quarterly, SAAR)", "$bn", 230, 1),
+    # US housing & mortgage tab (T16, ClearValue Round 3 C3, ClearValue, NOT Shanghao). All need FRED_API_KEY.
+    #  - MORTGAGE30US: WEEKLY, Freddie Mac PMMS, dated the Thursday of release (average of applications from the
+    #    prior Thursday through Wednesday); 14 days tolerates one missed week.
+    #  - CSUSHPINSA: MONTHLY, S&P Cotality Case-Shiller national index, dated the 1st of the month; released on the
+    #    last Tuesday about two months later (Sep 2026 released 2026-11-24), so a fresh print is ~85 days old by
+    #    its date; 130 days tolerates one missed release.
+    #  - MSACSR: MONTHLY, Census/HUD months' supply of NEW houses, dated the 1st; released ~3-4 weeks after month
+    #    end (Oct 2026 released 2026-11-25), so ~55 days old; 100 days tolerates one missed release.
+    #  - DGS10 (above) is reused for the mortgage-to-10Y spread; it keeps its ~800-day window, which is enough
+    #    for the spread chart.
+    "fred_mortgage30": ("MORTGAGE30US", "US 30-year fixed mortgage rate average (Freddie Mac PMMS, weekly)", "%", 14, 2),
+    "fred_case_shiller": ("CSUSHPINSA", "S&P Cotality Case-Shiller US national home price index (monthly, NSA)", "idx", 130, 1),
+    "fred_new_home_supply": ("MSACSR", "US monthly supply of new houses for sale (Census/HUD, months)", "months", 100, 1),
 }
 # Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
 # everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.
 FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "fred_term_premium", "fred_unrate", "fred_payems", "fred_fr10y", "fred_de10y",
                 "fred_psavert", "fred_pce_nom", "fred_pce_real", "fred_cc_delinq",
-                "fred_debt_gdp", "fred_deficit_gdp", "fred_fed_interest", "fred_fed_receipts"}
+                "fred_debt_gdp", "fred_deficit_gdp", "fred_fed_interest", "fred_fed_receipts",
+                "fred_mortgage30", "fred_case_shiller", "fred_new_home_supply"}
 FULL_START = "1990-01-01"
 SERIES = [(sid, lab, unit, st, dec, "FRED") for sid, (_f, lab, unit, st, dec) in FRED.items()]
 

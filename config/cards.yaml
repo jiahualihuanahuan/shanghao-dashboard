@@ -153,6 +153,18 @@ open_questions:
     question: "US fiscal & debt service tab (T15, ClearValue · Not Shanghao): what alert level, if any, for federal interest payments (FRED A091RC1Q027SBEA, Q3 2026 about $1,329bn SAAR) and the interest-to-receipts ratio (about 21.8% in Q3 2026)? ClearValue cites about $1.0-1.1T a year, $0.22 of every tax dollar, and a 6% Treasury yield as the point where the budget 'is going to be screwed', but none is a sourced cut-off. The ratio uses BEA current receipts (all receipts, including social insurance contributions), not tax collections alone. Also: these are US fiscal metrics; for Canada, Finance Canada reports federal debt (accumulated deficit) 40.2% of GDP and an interest ratio of 10.2% of revenues for 2025-26. Add Canadian comparison cards? Alert TBD."
     status: open
     answer: "Open: alert left TBD (null); ClearValue's figures shown as observations only."
+  Q34:
+    question: "US housing & mortgage tab (new, T16, ClearValue · Not Shanghao, ClearValue Round 3 C3): what alert level, if any, for the US 30-year fixed mortgage rate (FRED MORTGAGE30US, weekly; 7.23% on 2026-12-10) and the mortgage-to-10Y spread (MORTGAGE30US - DGS10, about 2.30 pp on 2026-12-10)? ClearValue cites 6.6%, 7.28% and 'above 7%', and a rule of thumb of the 10-year plus about 1-2%, but none is a sourced cut-off. The Atlanta Fed's affordability monitor uses the HUD 30%-of-income standard, which applies to a cost-to-income ratio, not to the rate itself. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null); ClearValue's 6.6%, 7.28%, 7% and 1-2% figures shown as observations only."
+  Q35:
+    question: "US housing & mortgage tab (T16, ClearValue · Not Shanghao): what alert, if any, for Case-Shiller national home price YoY (about +2.1% in Sep 2026) and new-house months' supply (FRED MSACSR, 8.0 in Oct 2026)? ClearValue cites NAR existing-home months of supply of 4.6, a different series. FRED's NAR existing-home supply (HOSSUPUSM673N, 5.2 in Nov 2026) and NAR affordability index (FIXHAI, 104.3 in Nov 2026) keep only about 13 months of history. Add them anyway, or keep the long-history Census/Case-Shiller series? Alert TBD."
+    status: open
+    answer: "Open: no alert; Case-Shiller YoY and MSACSR shown."
+  Q36:
+    question: "US housing & mortgage tab (T16, ClearValue · Not Shanghao): these are US housing metrics. For Canada, the Bank of Canada posted 5-year conventional mortgage rate was 6.19% on 2026-12-16, and CREA reported 5.3 months of inventory and MLS HPI -2.9% YoY for November 2026. Add optional Canadian comparison cards (separate series, never mixed with US data)? Alert TBD."
+    status: open
+    answer: "Open: Canadian figures shown only as context in notes."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -2499,6 +2511,196 @@ cards:
       en: "The interest ratio (public debt charges as a percentage of revenues) ... has since increased to 10.2 per cent in 2025-26 (Canadian comparison)."
     open_questions:
     - Q33
+  us_mortgage_30y:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-3-c3
+    attribution: "ClearValue · Not Shanghao: US housing & mortgage (ClearValue Round 3, C3) comes from the ClearValue channel (English personal-finance and investing videos, Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4). US housing data, not Canadian. Shanghao's mortgage remarks are cited below as context only."
+    measures: "30-Year Fixed Rate Mortgage Average in the United States (FRED MORTGAGE30US, Freddie Mac Primary Mortgage Market Survey), weekly, not seasonally adjusted, released Thursdays. Latest: 7.23% for the week of 2026-12-10 (a year earlier 6.22%, per Freddie Mac). Needs FRED_API_KEY like the other FRED cards."
+    how_to_read: "ClearValue (Not Shanghao): mortgage rates drive affordability and the 'lock-in effect' - owners with ~3% mortgages do not want to sell and take a ~7% loan, so few homes are listed and few sell. He cites the 30-year fixed at 6.6% and 7.28%, says rates have been stuck in a 6-8% range for about four years, and calls above 7% 'very high'. He expects 6-7% to persist unless the war or Fed policy changes, and says that if rates stay above 7% he expects home prices to fall 2-4% in 2027. These are his cited figures and opinions, not alert rules. US only: Canada's posted 5-year conventional mortgage rate (Bank of Canada, typical rate of the six major banks) was 6.19% on 2026-12-16 - a posted 5-year rate, not comparable one-for-one with the US 30-year average."
+    his_view: "Shanghao does not discuss US mortgage rates as a dashboard rule. Context only: he notes many mortgages are now fixed-rate rather than floating, which delays the effect of rate changes on the economy (2024-07-16); and he explains that when rates rise, borrowers prepay less, so mortgage (MBS) duration lengthens and convexity hedging can add to bond selling (2026-10-13)."
+    thresholds:
+    - name: "ClearValue's cited figures: 6.6%, 7.28% and 'above 7%' 30-year rate - observations, NOT alerts"
+      value: 7
+      unit: '%'
+      not_his: true
+      as_of: '2026-12-17'
+      note: "Shown as context only. Alert level TBD (Q34)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Housing Market Update： Truth About Home Prices & Mortgage Rates.srt (ClearValue)"
+      at: 00:04:14
+      en: "So the average mortgage interest rate on a 30-year fixed is currently at 6.6%."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Housing Market： Did Baby Boomers Have It Easier？.srt (ClearValue)"
+      at: 00:00:52
+      en: "as of today the average mortgage interest rate on a thirty year fixed is 7.28%."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The Housing Market Is Now In Serious Trouble.srt (ClearValue)"
+      at: 00:07:09
+      en: "Now, in my opinion, I believe that if mortgage interest rates stay above 7%,"
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The Housing Market Is Now In Serious Trouble.srt (ClearValue)"
+      at: 00:02:28
+      en: "Well, if we look at the selling side, the primary reason would be the lock-in effect."
+    - date: '2024-07-16'
+      file: 2024年7月16日
+      at: 00:27:47
+      zh: 现在有很多fix rate
+      en: "Now there are a lot of fixed-rate [mortgages]."
+    - date: '2026-10-13'
+      file: 市场概述2026年10月13日
+      at: 00:03:14
+      zh: 所以30年的房贷
+      en: "So a 30-year mortgage [really becomes 30 years when rates rise and nobody prepays]."
+    - external: true
+      file: FRED MORTGAGE30US, 30-Year Fixed Rate Mortgage Average in the United States (Freddie Mac)
+      url: https://fred.stlouisfed.org/series/MORTGAGE30US
+      en: "Percent, not seasonally adjusted, weekly, ending Thursday. 2026-12-10: 7.23."
+    - external: true
+      file: Freddie Mac, Primary Mortgage Market Survey
+      url: https://www.freddiemac.com/pmms
+      en: "The 30-year fixed-rate mortgage averaged 7.23% as of December 10, 2026 ... A year ago at this time, the 30-year FRM averaged 6.22%."
+    - external: true
+      file: Bank of Canada, Interest rates posted for selected products by the major chartered banks
+      url: https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/
+      en: "Conventional mortgage, 5-year: 6.19 (2026-12-16) (Canadian comparison; posted rate)."
+    open_questions:
+    - Q34
+  us_mortgage_spread:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-3-c3
+    attribution: "ClearValue · Not Shanghao: US housing & mortgage (ClearValue Round 3, C3). US housing data, not Canadian."
+    measures: "Weekly 30-year fixed mortgage average (FRED MORTGAGE30US) minus the 10-year Treasury constant-maturity yield (FRED DGS10), in percentage points. For each PMMS Thursday the same-day DGS10 is used, or the latest prior trading day if that Thursday is a bond-market holiday. Latest: about 2.30 pp on 2026-12-10 (7.23% - 4.93%). Median about 1.68 pp since 1990 and about 2.43 pp since 2022 (computed from FRED). Needs FRED_API_KEY."
+    how_to_read: "ClearValue (Not Shanghao): lenders can buy a risk-free 10-year Treasury, so a mortgage, which carries default and prepayment risk, must pay a premium; he says take the 10-year and add about 1% to 2%. So mortgage rates mostly follow the 10-year, and a wider spread means mortgages are expensive relative to Treasuries (e.g. when rate volatility is high). His 1-2% is a rule of thumb, not an alert."
+    his_view: "Shanghao does not discuss the mortgage-to-Treasury spread. Context only: he links mortgage prepayment behaviour to MBS duration and bond selling when rates rise (2026-10-13)."
+    thresholds:
+    - name: "ClearValue's rule of thumb: 10Y Treasury + about 1-2% - observation, NOT an alert"
+      value: 2
+      unit: pp
+      not_his: true
+      as_of: '2026-12-17'
+      note: "Upper end of his 1-2% range, shown as context only. Alert level TBD (Q34)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: pp
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Mortgage Rates Are Going Higher Because of the Government.srt (ClearValue)"
+      at: 00:05:37
+      en: "So basically what I'm saying is that you just take a look at the interest rate on the 10-year treasury notes and then add about 1% to 2% on top of that for the added risk."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Housing Market Update： Truth About Home Prices & Mortgage Rates.srt (ClearValue)"
+      at: 00:04:22
+      en: "Now this is very important to understand that mortgage interest rates are correlated with interest rates. On government debt, specifically the 10-year treasury notes."
+    - date: '2026-10-13'
+      file: 市场概述2026年10月13日
+      at: 00:03:14
+      zh: 所以30年的房贷
+      en: "So a 30-year mortgage [really becomes 30 years when rates rise and nobody prepays]."
+    - external: true
+      file: FRED DGS10, Market Yield on U.S. Treasury Securities at 10-Year Constant Maturity
+      url: https://fred.stlouisfed.org/series/DGS10
+      en: "Percent, not seasonally adjusted, daily. 2026-12-10: 4.93."
+    open_questions:
+    - Q34
+  us_home_prices_yoy:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-3-c3
+    attribution: "ClearValue · Not Shanghao: US housing & mortgage (ClearValue Round 3, C3). US housing data, not Canadian."
+    measures: "Year-over-year % change of the S&P Cotality Case-Shiller U.S. National Home Price Index (FRED CSUSHPINSA, monthly, not seasonally adjusted, Jan 2000 = 100), matched by calendar month. A repeat-sales index of existing single-family homes. Published about two months after the month (Sep 2026 released 2026-11-24). Latest: Sep 2026 index 335.754, about +2.1% YoY. Needs FRED_API_KEY."
+    how_to_read: "ClearValue (Not Shanghao): he argues there is no housing crash - he cites Redfin single-family prices +3% YoY and the NAR median existing-home price of $440,600, +1.8% YoY (June 2026), and median prices of $388,634 (-0.35% YoY) and $398,596 (+2.2% YoY) in other videos. Different price measures disagree, so the card uses one consistent repeat-sales index. Flat or falling prices with high rates point to weak affordability rather than a crash, in his view. US only: Canada's MLS Home Price Index was down 2.9% YoY in November 2026 (CREA)."
+    his_view: "Shanghao does not discuss US home price indexes. Context only."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Housing Market Update： Truth About Home Prices & Mortgage Rates.srt (ClearValue)"
+      at: 00:00:34
+      en: "The median existing home price in the US is now at $440,600. And that's up 1.8% compared to 12 months ago."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Mortgage Rates Are Going Higher Because of the Government.srt (ClearValue)"
+      at: 00:00:34
+      en: "data end of August, is $398,596. And I want to point out to you that that's actually up by 2.2% compared to 12 months ago."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The Housing Market Is Now In Serious Trouble.srt (ClearValue)"
+      at: 00:07:32
+      en: "then I think the home prices are going to fall by 2, 3, 4%."
+    - external: true
+      file: FRED CSUSHPINSA, S&P Cotality Case-Shiller U.S. National Home Price Index
+      url: https://fred.stlouisfed.org/series/CSUSHPINSA
+      en: "Index Jan 2000=100, not seasonally adjusted, monthly. Sep 2026: 335.754; Sep 2025: 328.877."
+    - external: true
+      file: CREA, Canadian Home Sales and Prices Soften in November (2026-12-15)
+      url: https://www.crea.ca/media-hub/news/canadian-home-sales-and-prices-soften-in-november/
+      en: "The MLS Home Price Index (HPI) declined by 0.5% on a month-over-month basis and was down 2.9% year-over-year (Canadian comparison)."
+    open_questions:
+    - Q35
+  us_housing_supply:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-3-c3
+    attribution: "ClearValue · Not Shanghao: US housing & mortgage (ClearValue Round 3, C3). US housing data, not Canadian."
+    measures: "Monthly Supply of New Houses in the United States (FRED MSACSR, Census Bureau / HUD), monthly, seasonally adjusted: new houses for sale (including not yet started or under construction) divided by the monthly sales pace. Latest: 8.0 months for Oct 2026 (Sep 9.3). Needs FRED_API_KEY."
+    how_to_read: "ClearValue (Not Shanghao): prices fall only if supply floods the market; he says inventory is stagnant, with 1.6 million homes for sale and 4.6 months of supply, unchanged from a year earlier. That 4.6 months is NAR EXISTING-home supply, whereas this card shows NEW-house supply, which runs higher because it counts unsold new homes at every stage of construction. Rising months' supply means buyers have more choice. US only: CREA reports 5.3 months of inventory in Canada at end November 2026, and defines a seller's market as below 3.6 months and a buyer's market as above 6.4 months for Canada - not applied to this US series."
+    his_view: "Shanghao does not discuss US housing supply. Context only."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off for US new-house supply)
+      value: null
+      unit: months
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Housing Market Update： Truth About Home Prices & Mortgage Rates.srt (ClearValue)"
+      at: 00:01:36
+      en: "So there's 4.6 months of supply of unsold homes on the market right now."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Mortgage Rates Are Going Higher Because of the Government.srt (ClearValue)"
+      at: 00:08:02
+      en: "it's basically depressed from historical norms. Like I would describe it as frozen in terms of the activity."
+    - external: true
+      file: FRED MSACSR, Monthly Supply of New Houses in the United States (Census/HUD)
+      url: https://fred.stlouisfed.org/series/MSACSR
+      en: "Months' supply, seasonally adjusted, monthly. Oct 2026: 8.0."
+    - external: true
+      file: FRED HOSSUPUSM673N, Existing Home Sales - Months Supply (NAR)
+      url: https://fred.stlouisfed.org/series/HOSSUPUSM673N
+      en: "Months' supply, monthly. Nov 2026: 5.2. FRED carries only about 13 months of this NAR series."
+    - external: true
+      file: CREA, Canadian Home Sales and Prices Soften in November (2026-12-15)
+      url: https://www.crea.ca/media-hub/news/canadian-home-sales-and-prices-soften-in-november/
+      en: "There were 5.3 months of inventory on a national basis at the end of November 2026 ... a seller's market would be below 3.6 months, and a buyer's market would be above 6.4 months (Canadian comparison)."
+    open_questions:
+    - Q35
+    - Q36
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

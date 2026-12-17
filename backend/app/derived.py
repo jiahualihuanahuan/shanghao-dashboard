@@ -254,6 +254,18 @@ DERIVED = {
                                 "%", 1, 230, "FRED / BEA (calculated)", ["fred_fed_interest", "fred_fed_receipts"],
                                 lambda s: ratio_same_date(s.get("fred_fed_interest") or [],
                                                           s.get("fred_fed_receipts") or [])),
+    # US housing & mortgage tab (T16, ClearValue Round 3 C3, ClearValue, NOT Shanghao).
+    # Case-Shiller national home price index, year-over-year % (calendar-month match, like PCE YoY).
+    "case_shiller_yoy": ("S&P Cotality Case-Shiller US national home price index, YoY %", "%", 2, 130,
+                         "FRED / S&P (calculated)", ["fred_case_shiller"],
+                         lambda s: yoy_pct_monthly(s.get("fred_case_shiller") or [])),
+    # Mortgage premium over Treasuries: weekly MORTGAGE30US minus DGS10. For each PMMS Thursday, use the DGS10
+    # value on that same date, or the latest prior trading day if the Thursday is a bond-market holiday
+    # (ffill_align). Weeks before DGS10 history starts are skipped. Output is dated on the PMMS Thursday.
+    "mortgage_10y_spread": ("US 30Y mortgage rate minus 10Y Treasury yield (weekly, pp)", "pp", 2, 14,
+                            "FRED / Freddie Mac & Fed H.15 (calculated)", ["fred_mortgage30", "fred_dgs10"],
+                            lambda s: _spread(s.get("fred_mortgage30") or [], s.get("fred_dgs10") or [],
+                                              lambda m, y: m - y)),
 }
 
 

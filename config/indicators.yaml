@@ -18,6 +18,7 @@ topics:
   T13: Stocks vs bonds (diversification)
   T14: US consumer health (spending, savings, credit cards)
   T15: US fiscal & debt service (debt, deficit, interest)
+  T16: US housing & mortgage (home prices, 30Y rate, supply)
 
 indicators:
   rates_10y:
@@ -145,3 +146,8 @@ indicators:
     topic: T15
     min_hits: 1
     keywords: ["美国债务", "财政赤字", "发债", "期限溢价", "国债供给", "national debt", "deficit", "interest expense"]
+  us_housing:
+    title: US housing affordability, home prices, 30-year mortgage rate, housing supply
+    topic: T16
+    min_hits: 1
+    keywords: ["房贷", "房地产", "楼市", "房价", "mortgage", "housing", "home prices"]
