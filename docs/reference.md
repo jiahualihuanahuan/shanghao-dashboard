@@ -40,6 +40,7 @@ docker compose up -d
 | Gold & real rates | T11 | Gold futures, **10Y TIPS real yield (FRED DFII10)**, gold vs real-yield rolling correlation, gold/silver ratio (concepts from the second creator, Not Shanghao) |
 | Europe & France spread | T12 | France 10Y, Germany 10Y (OECD monthly averages, FRED), France-Germany spread in bp (Shanghao's euro sovereign-stress gauge; daily concept pick 2026-12-16) |
 | Stocks vs bonds | T13 | Rolling 60-day correlation of S&P 500 daily returns with a 10Y bond-price proxy (−Δ10Y yield), S&P 500, US 10Y (ClearValue's 60/40 question, Not Shanghao; zero = reference marker, alert TBD Q26; daily concept pick 2026-12-17) |
+| US consumer health | T14 | US personal saving rate (FRED PSAVERT), nominal vs real PCE YoY and inflation wedge (FRED PCE, PCEC96), credit-card delinquency rate (FRED DRCCLACBS, quarterly) (ClearValue Round 1 C4, Not Shanghao; US data, not Canadian; alerts TBD Q28-Q30; all need FRED_API_KEY) |
 | Tariffs, energy, Japan & crypto | T7-T10 | Brent, ULSD-Brent crack, nat gas, USD/JPY, Nikkei, Japan 10Y, yen COT, Bitcoin, USD/CNY |
 | Shanghao stance | all | Curated summary (`config/stance.yaml`): latest stance, what would change his mind, levels he has cited, timeline of calls 2024-05 → 2026-11, his framework - every item linked to its episode |
 | Shanghao view | all | Per indicator: his latest dated statements with `youtu.be/<id>?t=<sec>` links (links to the video start for untimed transcripts) |

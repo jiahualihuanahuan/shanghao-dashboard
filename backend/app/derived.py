@@ -106,6 +106,19 @@ def net_liquidity(walcl_m: Series, tga_bn: Series, rrp_bn: Series) -> Series:
     return out
 
 
+def yoy_pct_monthly(level: Series) -> Series:
+    """Year-over-year % change of a MONTHLY series, matched by calendar month (YYYY-MM), not by row index, so a
+    missing month cannot shift the comparison by one row. Months without a value 12 months earlier are skipped.
+    Used for nominal vs real PCE (US consumer health tab, T14)."""
+    by_month = {d[:7]: v for d, v in level}
+    out = []
+    for d, v in level:
+        prev = by_month.get(f"{int(d[:4]) - 1:04d}-{d[5:7]}")
+        if prev:
+            out.append((d, (v / prev - 1.0) * 100.0))
+    return out
+
+
 CORR_WINDOW = 60  # observations (trading days) in the rolling Brent / 10Y correlation
 
 
@@ -217,6 +230,16 @@ DERIVED = {
                         "FRED / OECD (calculated)", ["fred_fr10y", "fred_de10y"],
                         lambda s: _spread(s.get("fred_fr10y") or [], s.get("fred_de10y") or [],
                                           lambda fr, de: (fr - de) * 100.0)),
+    # US consumer health tab (T14, ClearValue Round 1 C4, ClearValue, NOT Shanghao): nominal vs real PCE growth.
+    # Nominal YoY minus real YoY is the "inflation wedge": how much of spending growth is just higher prices.
+    "pce_nom_yoy": ("US nominal PCE, YoY % change", "%", 2, 90, "FRED / BEA (calculated)", ["fred_pce_nom"],
+                    lambda s: yoy_pct_monthly(s.get("fred_pce_nom") or [])),
+    "pce_real_yoy": ("US real PCE, YoY % change", "%", 2, 90, "FRED / BEA (calculated)", ["fred_pce_real"],
+                     lambda s: yoy_pct_monthly(s.get("fred_pce_real") or [])),
+    "pce_inflation_wedge": ("US PCE inflation wedge: nominal YoY minus real YoY (pp)", "pp", 2, 90,
+                            "FRED / BEA (calculated)", ["fred_pce_nom", "fred_pce_real"],
+                            lambda s: _spread(yoy_pct_monthly(s.get("fred_pce_nom") or []),
+                                              yoy_pct_monthly(s.get("fred_pce_real") or []), lambda n, r: n - r)),
 }
 
 

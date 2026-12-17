@@ -129,6 +129,18 @@ open_questions:
     question: "ClearValue attribution and Canadian relevance: ClearValue citations carry the badge 'ClearValue · not Shanghao'. ClearValue says US long Treasuries should be 0% of a portfolio and prefers gold (its opinion, not used as a rule). For a Canadian investor the stock-bond diversification idea applies, but the bond leg here is US Treasuries, not Government of Canada bonds, and ClearValue's US-only tax/retirement content (401k, IRA, IRS) is not used. OK to keep it this way?"
     status: open
     answer: "Open."
+  Q28:
+    question: "US consumer health tab (new, T14, ClearValue · Not Shanghao, ClearValue Round 1 C4): what alert level, if any, for the US personal saving rate (FRED PSAVERT)? ClearValue cites 2.7% for June 2026 and says a low rate does not automatically mean recession, but gives no rule. The current FRED vintage shows June 2026 at 4.2% and October 2026 at 4.1% (BEA revises this series), and the series low is 1.4% (July 2005). No official cut-off found. Also: should the tab add Canada's StatCan household saving rate (3.0% in Q3 2026) as a comparison card? Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null); ClearValue's 2.7% shown as its cited figure only."
+  Q29:
+    question: "US consumer health tab (T14, ClearValue · Not Shanghao): what alert, if any, for nominal vs real PCE YoY growth and the inflation wedge (nominal YoY minus real YoY)? ClearValue's point is qualitative: rising nominal spending can just be higher prices. No sourced cut-off found. Keep YoY (12-month) growth, or also show month-over-month? Alert TBD."
+    status: open
+    answer: "Open: no alert; YoY growth shown."
+  Q30:
+    question: "US consumer health tab (T14, ClearValue · Not Shanghao): what alert level, if any, for the US credit-card delinquency rate (FRED DRCCLACBS, Fed Board, quarterly)? ClearValue says 'one out of every five households' is behind on loan payments, the highest since 2008, 'according to the Federal Reserve', but that is about all loans and households, not this credit-card series, and it gives no rule. Q3 2026 is 2.83%; the series peak is 6.77% (Q2 2009). For Canada the comparable source is Equifax Canada (90+ day card balance delinquency 4.09% in Q3 2026), a different definition (90+ vs 30+ days). Add a Canadian card, and set an alert? Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null)."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -2062,6 +2074,184 @@ cards:
       file: "The 60⧸40 Investing Rule is Dead — Here's What's Replacing It.srt (ClearValue)"
       at: 00:03:08
       en: "If bonds go down in price, then the interest rate goes up. There's an inverse relationship. And when interest rates go up, then the stock market goes down. So when bonds go down, stocks go down too."
+  us_saving_rate:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-1-c4
+    attribution: "ClearValue · Not Shanghao: US consumer health (ClearValue Round 1, C4) comes from the ClearValue channel (English personal-finance and investing videos, Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4). US data, not Canadian. Shanghao's 2024 remark on US savings is cited below as context only."
+    measures: "US personal saving rate (FRED PSAVERT, BEA): personal saving as a percentage of disposable personal income, monthly, seasonally adjusted annual rate. Latest: 4.1% for October 2026 (released 2026-11-25). Needs FRED_API_KEY like the other FRED cards. Release lag: about 4 weeks after month end."
+    how_to_read: "ClearValue (Not Shanghao): when spending grows faster than income, the gap comes out of savings, so headline spending can look healthy while households run down their cushion. He cites the rate falling to 2.7% and says a low savings rate does not automatically mean recession, but savings are not unlimited. Caveat: BEA revises this series; the current vintage shows June 2026 at 4.2%, not 2.7%, so treat 2.7% as the figure he cited at the time. US only: Canada's household saving rate (StatCan) was 3.0% in Q3 2026, a different statistical system, not directly comparable."
+    his_view: "Shanghao does not discuss the saving rate as a dashboard rule. On 2024-09-17 he said US savings were about half the pre-pandemic level, yet US consumption was not much affected. Context only."
+    thresholds:
+    - name: "ClearValue's cited figure: 2.7% (June 2026, as he reported it) - observation, NOT an alert; current vintage shows 4.2% for June 2026"
+      value: 2.7
+      unit: '%'
+      not_his: true
+      as_of: '2026-12-17'
+      note: "Shown as context only. Alert level TBD (Q28)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "GDP Report： Americans Are Burning Through Their Savings.srt (ClearValue)"
+      at: 00:06:19
+      en: "Personal spending, however, increased 0.3%. ... If you're spending more money faster than your income is growing, then where's that money coming from? For most people, for most households, it's coming from their savings."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "GDP Report： Americans Are Burning Through Their Savings.srt (ClearValue)"
+      at: 00:06:40
+      en: "The personal savings rate declined to just 2.7%, and I want you to take a look at the chart. This spans almost 70 years."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "GDP Report： Americans Are Burning Through Their Savings.srt (ClearValue)"
+      at: 00:07:04
+      en: "A low savings rate, like that's not going to automatically mean that the economy is headed for a recession. But ... money saved ... it's not unlimited."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Americans Are Spending More Money — But There's a BIG Problem.srt (ClearValue)"
+      at: 00:04:47
+      en: "because people can draw down on their savings. They can borrow money. They can reduce discretionary purchases to cover, you know, essential expenses."
+    - date: '2024-09-17'
+      file: 2024年9月17日
+      at: 00:06:40
+      zh: 我们现在美国的saving就是它的存款 跟疫情前大概是一半的水平50% 那么但是美国消费没有受到很大影响
+      en: "US savings are now about half the pre-pandemic level, but US consumption has not been much affected."
+    - external: true
+      file: BEA, Personal Income and Outlays, October 2026
+      url: https://www.bea.gov/news/2026/personal-income-and-outlays-october-2026
+      en: "Personal saving was $1.00 trillion, and the personal saving rate - personal saving as a percentage of DPI - was 4.1 percent."
+    - external: true
+      file: FRED PSAVERT, Personal Saving Rate (BEA)
+      url: https://fred.stlouisfed.org/series/PSAVERT
+      en: "Percent, seasonally adjusted annual rate, monthly. October 2026: 4.1; June 2026: 4.2."
+    - external: true
+      file: Statistics Canada, The Daily, GDP income and expenditure, third quarter 2026 (2026-11-30)
+      url: https://www150.statcan.gc.ca/n1/daily-quotidien/261130/dq261130a-eng.htm
+      en: "The household saving rate eased to 3.0% in the third quarter of 2026, down from 3.5% in the previous quarter (Canadian comparison; not shown on this card)."
+    open_questions:
+    - Q28
+  us_pce_yoy:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-1-c4
+    attribution: "ClearValue · Not Shanghao: US consumer health (ClearValue Round 1, C4). US data, not Canadian. Shanghao's remark on real consumption is cited as context only."
+    measures: "Year-over-year % change of US nominal PCE (FRED PCE) and real PCE (FRED PCEC96, chained 2017 dollars), monthly, BEA Personal Income and Outlays, released about 4 weeks after month end. Latest, October 2026: nominal about +6.4%, real about +2.5%. Needs FRED_API_KEY."
+    how_to_read: "ClearValue (Not Shanghao): headline retail sales and spending are in nominal dollars, so Americans can spend more money without buying more things. If the nominal line rises while the real line is flat, spending growth is mostly higher prices. Real PCE is the inflation-adjusted volume of goods and services bought. PCE covers all consumer spending (goods and services), broader than the retail sales report he discusses."
+    his_view: "Shanghao makes the same real-vs-nominal point in passing: from the consumption angle, if you strip out inflation (PCE), real consumption kept rising (2024-07-23). Context only."
+    thresholds:
+    - name: No level - compare the two lines (alert TBD)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Americans Are Spending More Money — But There's a BIG Problem.srt (ClearValue)"
+      at: 00:00:12
+      en: "But what if Americans are spending more money simply because things just cost more money?"
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Americans Are Spending More Money — But There's a BIG Problem.srt (ClearValue)"
+      at: 00:01:41
+      en: "Retail sales are reported in nominal dollars. So in other words, the headline figures, they are not adjusted for inflation."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Americans Are Spending More Money — But There's a BIG Problem.srt (ClearValue)"
+      at: 00:02:29
+      en: "higher spending doesn't automatically mean stronger consumer demand. Sometimes it simply means higher prices."
+    - date: '2024-07-23'
+      file: 2024年7月23日
+      at: 00:08:57
+      zh: 所以从消费角度来说你把通胀扣掉 你用算 你用实际的消费 把pc扣掉的话 它其实一直在涨
+      en: "From the consumption angle, if you strip out inflation, look at real consumption, strip out PCE, it has actually kept rising."
+    - external: true
+      file: FRED PCEC96, Real Personal Consumption Expenditures (BEA)
+      url: https://fred.stlouisfed.org/series/PCEC96
+      en: "Billions of chained 2017 dollars, seasonally adjusted annual rate, monthly."
+    - external: true
+      file: FRED PCE, Personal Consumption Expenditures (BEA)
+      url: https://fred.stlouisfed.org/series/PCE
+      en: "Billions of dollars, seasonally adjusted annual rate, monthly."
+    open_questions:
+    - Q29
+  us_pce_wedge:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-1-c4
+    attribution: "ClearValue · Not Shanghao: US consumer health (ClearValue Round 1, C4). US data, not Canadian."
+    measures: "Nominal PCE YoY % minus real PCE YoY %, in percentage points: the part of spending growth that is higher prices rather than more goods and services. Latest, October 2026: about 3.9 pp (6.4 - 2.5). Needs FRED_API_KEY."
+    how_to_read: "A wider wedge means more of the rise in dollar spending is inflation. It is close to, but not identical with, PCE price inflation, because YoY growth rates do not subtract exactly. ClearValue's grocery example: a $200 bill becoming $220 is +10% spending with no extra groceries."
+    his_view: "Not discussed by Shanghao as a wedge; see the real-consumption remark on the nominal vs real PCE card."
+    thresholds:
+    - name: No level - context chart (alert TBD)
+      value: null
+      unit: pp
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Americans Are Spending More Money — But There's a BIG Problem.srt (ClearValue)"
+      at: 00:02:04
+      en: "but this time your bill comes out to $220. ... you spent 10% more money, right? But did you buy 10% more groceries? And the answer is no."
+    open_questions:
+    - Q29
+  us_cc_delinquency:
+    coverage: not_covered
+    new_card: true
+    added_in: clearvalue-round-1-c4
+    attribution: "ClearValue · Not Shanghao: US consumer health (ClearValue Round 1, C4). Not discussed by Shanghao. US data, not Canadian."
+    measures: "Delinquency rate on credit card loans, all commercial banks (FRED DRCCLACBS, Federal Reserve Board), quarterly, seasonally adjusted, % of loans. Delinquent = 30+ days past due and still accruing interest, plus nonaccrual. Latest: 2.83% for Q3 2026 (updated 2026-12-01). Released about 2 months after quarter end. Needs FRED_API_KEY."
+    how_to_read: "ClearValue (Not Shanghao): consumers can keep spending while their finances deteriorate by drawing down savings or borrowing, for example on credit cards, and headline spending can look healthy until households run out of room. Rising card delinquency is one sign that room is running out. Note: his 'one out of every five households behind on loan payments, highest since 2008, according to the Federal Reserve' refers to households and all loans, not to this bank credit-card series, so it is not plotted here. Canada: Equifax Canada reports a 90+ day card balance delinquency rate (4.09% in Q3 2026), a different definition (90+ vs 30+ days)."
+    his_view: "Not discussed in Shanghao's transcripts (he mentions auto-loan delinquencies rising fast on 2025-10-28, a different loan type)."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Americans Are Spending More Money — But There's a BIG Problem.srt (ClearValue)"
+      at: 00:04:05
+      en: "The American consumer is under pressure. One out of every five households in the U.S. are behind on a loan payments. And this is the highest it's been since 2008."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Americans Are Spending More Money — But There's a BIG Problem.srt (ClearValue)"
+      at: 00:04:34
+      en: "Maybe they're going to cancel a vacation or maybe they're going to start relying more heavily on credit cards."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Americans Are Spending More Money — But There's a BIG Problem.srt (ClearValue)"
+      at: 00:05:07
+      en: "But those adjustments ... they're not going to be unlimited. Eventually, households will ... run out of room to maneuver."
+    - external: true
+      file: Federal Reserve Board, Charge-Off and Delinquency Rates on Loans and Leases at Commercial Banks
+      url: https://www.federalreserve.gov/releases/chargeoff/delallsa.htm
+      en: "Delinquent loans are those past due thirty days or more and still accruing interest as well as those in nonaccrual status. They are measured as a percentage of end-of-period loans."
+    - external: true
+      file: FRED DRCCLACBS, Delinquency Rate on Credit Card Loans, All Commercial Banks
+      url: https://fred.stlouisfed.org/series/DRCCLACBS
+      en: "Percent, seasonally adjusted, quarterly, end of period. Q3 2026: 2.83."
+    - external: true
+      file: New York Fed, Quarterly Report on Household Debt and Credit, Q2 2026 (2026-08-11)
+      url: https://www.newyorkfed.org/newsevents/news/research/2026/20260811
+      en: "New delinquencies for auto loans and credit cards remain at elevated levels; credit card balances stood at $1.26 trillion."
+    - external: true
+      file: Equifax Canada, Consumer Credit Trends Report, Q3 2026
+      url: https://assets.equifax.com/marketing/canada/assets/reports_white_papers/equifax-consumer-credit-trends-report-q3-2026-en.pdf
+      en: "The 90+ day card balance delinquency rate was 4.09 per cent, up slightly from a year ago (Canadian comparison; different definition)."
+    open_questions:
+    - Q30
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

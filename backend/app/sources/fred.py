@@ -36,10 +36,21 @@ FRED = {
     # daily concept pick 2026-12-16, Shanghao's France-Germany spread). Monthly averages hide daily peaks.
     "fred_fr10y": ("IRLTLT01FRM156N", "France 10Y govt yield (OECD, monthly avg)", "%", 75, 2),
     "fred_de10y": ("IRLTLT01DEM156N", "Germany 10Y govt yield (OECD, monthly avg)", "%", 75, 2),
+    # US consumer health tab (T14, ClearValue Round 1 C4, ClearValue, NOT Shanghao). All need FRED_API_KEY like the
+    # other FRED series. Dates are period STARTS, so "latest age" includes the publication lag:
+    #  - PSAVERT / PCE / PCEC96: monthly, BEA "Personal Income and Outlays", released ~4 weeks after month end, so a
+    #    fresh print is already ~55 days old by its date; 90 days tolerates one missed release.
+    #  - DRCCLACBS: QUARTERLY (Fed Board charge-off & delinquency release), ~2 months after quarter end, so the latest
+    #    point can be ~170 days old by its date; 230 days tolerates one missed release.
+    "fred_psavert": ("PSAVERT", "US personal saving rate (BEA, monthly)", "%", 90, 1),
+    "fred_pce_nom": ("PCE", "US nominal PCE (BEA, monthly, SAAR)", "$bn", 90, 1),
+    "fred_pce_real": ("PCEC96", "US real PCE (BEA, monthly, chained 2017 $, SAAR)", "$bn", 90, 1),
+    "fred_cc_delinq": ("DRCCLACBS", "US credit-card delinquency rate, all commercial banks (Fed, quarterly)", "%", 230, 2),
 }
 # Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
 # everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.
-FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "fred_term_premium", "fred_unrate", "fred_payems", "fred_fr10y", "fred_de10y"}
+FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "fred_term_premium", "fred_unrate", "fred_payems", "fred_fr10y", "fred_de10y",
+                "fred_psavert", "fred_pce_nom", "fred_pce_real", "fred_cc_delinq"}
 FULL_START = "1990-01-01"
 SERIES = [(sid, lab, unit, st, dec, "FRED") for sid, (_f, lab, unit, st, dec) in FRED.items()]
 

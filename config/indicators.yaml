@@ -16,6 +16,7 @@ topics:
   T11: Gold & real rates
   T12: Europe & euro
   T13: Stocks vs bonds (diversification)
+  T14: US consumer health (spending, savings, credit cards)
 
 indicators:
   rates_10y:
@@ -133,3 +134,8 @@ indicators:
     topic: T13
     min_hits: 1
     keywords: ["股债双跌", "股债不同步", "risk parity", "60/40", "股债"]
+  us_consumer:
+    title: US consumer spending, personal saving rate, credit-card delinquency
+    topic: T14
+    min_hits: 1
+    keywords: ["美国的saving", "实际的消费", "美国消费", "储蓄率", "信用卡", "personal saving", "savings rate"]
