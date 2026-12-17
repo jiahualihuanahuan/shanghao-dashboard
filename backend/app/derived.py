@@ -154,6 +154,52 @@ def rolling_corr(a: Series, b: Series, window: int = CORR_WINDOW, pct_a: bool = 
     return out
 
 
+def ytd_pct(s: Series) -> Series:
+    """Calendar-year YTD % return of a daily price series.
+
+    Base = last close of the previous calendar year. A year is emitted only when the series starts before that
+    year (so the base exists); years whose base is outside the fetched history are skipped rather than guessed.
+    Price returns, no dividends."""
+    if not s:
+        return []
+    first = s[0][0]
+    base = {}
+    out = []
+    prev_year, prev_val = None, None
+    for d, v in s:
+        y = d[:4]
+        if prev_year is not None and y != prev_year:
+            base[y] = prev_val          # last close of the previous year
+        prev_year, prev_val = y, v
+        b = base.get(y)
+        if b and first < y + "-01-01":
+            out.append((d, (v / b - 1.0) * 100.0))
+    return out
+
+
+def ytd_drawdown_pct(s: Series) -> Series:
+    """Drawdown % from the running peak within the calendar year: (price / peak_ytd - 1) * 100.
+
+    The peak starts at the previous year-end close (the YTD base), so a fall straight from the start of the year
+    counts. Same coverage rule as ytd_pct: years whose previous year-end close is not in the history are skipped.
+    Always <= 0."""
+    if not s:
+        return []
+    first = s[0][0]
+    out = []
+    peak = {}
+    prev_year, prev_val = None, None
+    for d, v in s:
+        y = d[:4]
+        if prev_year is not None and y != prev_year and first < y + "-01-01":
+            peak[y] = prev_val
+        prev_year, prev_val = y, v
+        if y in peak:
+            peak[y] = max(peak[y], v)
+            out.append((d, (v / peak[y] - 1.0) * 100.0))
+    return out
+
+
 # id -> (label, unit, decimals, stale_days, source, deps(list of base ids), func(series_map)->Series)
 DERIVED = {
     "us10y": ("US 10Y yield (best of live/Treasury)", "%", 3, 4, "Yahoo (unofficial) / US Treasury",
@@ -266,6 +312,16 @@ DERIVED = {
                             "FRED / Freddie Mac & Fed H.15 (calculated)", ["fred_mortgage30", "fred_dgs10"],
                             lambda s: _spread(s.get("fred_mortgage30") or [], s.get("fred_dgs10") or [],
                                               lambda m, y: m - y)),
+    # Midterm-year S&P 500 pattern tab (T17, ClearValue Round 4 C5, ClearValue, NOT Shanghao).
+    # Built on the existing Yahoo ^GSPC series (~1y of daily closes, no API key). FRED SP500 needs a key and its
+    # licence keeps only ~10 years, so Yahoo is used. Limitation: with ~1y of history the previous year-end close
+    # is in the window until late December; in the last days of December it can drop out, and then these series
+    # are empty until the new year (never guessed).
+    "spx_ytd_pct": ("S&P 500 calendar-year YTD return % (vs previous year-end close)", "%", 2, 4,
+                    "Yahoo (unofficial, calculated)", ["yh_spx"], lambda s: ytd_pct(s.get("yh_spx") or [])),
+    "spx_ytd_drawdown_pct": ("S&P 500 drawdown % from calendar-year (YTD) running peak", "%", 2, 4,
+                             "Yahoo (unofficial, calculated)", ["yh_spx"],
+                             lambda s: ytd_drawdown_pct(s.get("yh_spx") or [])),
 }
 
 

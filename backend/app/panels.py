@@ -169,6 +169,18 @@ PANELS = [
           ["fred_new_home_supply"], "months", indicator="us_housing", days=7300,
           note="Census/HUD, NEW houses (includes homes not yet built). Latest 8.0 months (Oct 2026). ClearValue's 4.6 months is NAR EXISTING-home supply, a different series. Canada: CREA 5.3 months of inventory (Nov 2026). No alert (Q35)."),
     ]),
+    dict(id="midterm", title="Midterm-year S&P 500 pattern: YTD path & intra-year drawdown / 中期选举年标普走势：年内涨跌与回撤（美国股市季节性）",
+         topic="T17", charts=[
+        C("spx_midterm_level", "S&P 500 index level (Yahoo ^GSPC, daily) / 标普500指数点位（日度）",
+          ["spx"], "idx", indicator="midterm_pattern", days=365,
+          note="ClearValue Round 4 C5 (ClearValue, Not Shanghao). Context for the YTD and drawdown cards. Latest close 6,974 (2026-12-16). US midterm elections were on 2026-11-03, so the post-midterm 12-month window runs to about 2027-11-03."),
+        C("spx_midterm_ytd", "S&P 500 calendar-year YTD return % (vs previous year-end close) / 标普500年内（YTD）涨跌幅",
+          ["spx_ytd_pct"], "%", indicator="midterm_pattern", days=365,
+          note="ClearValue: midterm years are historically the weakest of the 4-year cycle (average 7.1%, median 5%, positive 58.3% of the time, past 98 years). Capital Group: average 4.7% in midterm years since 1931 vs 9.5% in other years. Latest YTD about +1.9% (2026-12-16). Price return, no dividends. No alert (Q37)."),
+        C("spx_midterm_drawdown", "S&P 500 drawdown % from its calendar-year (YTD) running peak / 标普500距年内高点回撤",
+          ["spx_ytd_drawdown_pct"], "%", indicator="midterm_pattern", days=365,
+          note="(price / running peak since the previous year-end close - 1) x 100. Oppenheimer: midterm years have the largest average intra-year S&P 500 decline of the cycle, roughly 16% since World War II (a historical average, not an alert). Latest about -10.8%, deepest this year about -11.8% (2026-12-15). No alert (Q37)."),
+    ]),
     dict(id="macro", title="Tariffs, energy, Japan & crypto", topic="T7", charts=[
         C("brent", "Brent", ["brent"], "USD/bbl", indicator="energy"),
         C("crack", "ULSD-Brent crack", ["diesel_crack"], "USD/bbl", indicator="energy",

@@ -165,6 +165,18 @@ open_questions:
     question: "US housing & mortgage tab (T16, ClearValue · Not Shanghao): these are US housing metrics. For Canada, the Bank of Canada posted 5-year conventional mortgage rate was 6.19% on 2026-12-16, and CREA reported 5.3 months of inventory and MLS HPI -2.9% YoY for November 2026. Add optional Canadian comparison cards (separate series, never mixed with US data)? Alert TBD."
     status: open
     answer: "Open: Canadian figures shown only as context in notes."
+  Q37:
+    question: "Midterm-year S&P 500 pattern tab (T17, ClearValue · Not Shanghao): should the YTD return or the YTD drawdown have an alert? ClearValue gives historical averages (7.1% average / 5% median midterm-year return) and Oppenheimer gives a ~16% average intra-year midterm-year decline; these are averages, not alert rules, so no cut-off is set."
+    status: open
+    answer: "Open: averages shown only as cited observations."
+  Q38:
+    question: "Midterm-year S&P 500 pattern tab (T17): Yahoo ^GSPC returns about 1 year of daily closes, so the YTD series cannot show earlier midterm years and can lose the previous year-end close in the last days of December. Add a longer free daily history (e.g. a stored history or another source) so past midterm years can be compared on the chart?"
+    status: open
+    answer: "Open: current-year path only."
+  Q39:
+    question: "Midterm-year S&P 500 pattern tab (T17): add a post-midterm 12-month return tracker measured from Election Day (2026-11-03) to compare with ClearValue's 19/19 and +15.4% and Capital Group's 15.1%? And add a note or card on Canadian elections, which do not follow the US 4-year calendar?"
+    status: open
+    answer: "Open: not added."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -2701,6 +2713,149 @@ cards:
     open_questions:
     - Q35
     - Q36
+  spx_midterm_level:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-4-c5
+    attribution: "ClearValue · Not Shanghao: Midterm-year S&P 500 pattern (ClearValue Round 4, C5) comes from the ClearValue channel (English personal-finance and investing videos, Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4). US equity seasonality / US midterm-cycle data. Shanghao's remarks on 2026 as a midterm year are cited below as context only."
+    measures: "S&P 500 index level (Yahoo Finance ^GSPC, unofficial), daily closes, about 1 year of history. Context for the YTD and drawdown cards. Latest close: 6,974.08 on 2026-12-16."
+    how_to_read: "ClearValue (Not Shanghao) places 2026 as the midterm-election year (election 2026-11-03), 2027 as the pre-election year and 2028 as the presidential-election year. The index level itself says nothing about the cycle; read it together with the YTD return and the drawdown from the year's peak. US equity seasonality: Canadian investors who hold US equities (for example through S&P 500 ETFs) are still exposed to US market cycles, while Canadian federal elections do not follow the US fixed 4-year presidential calendar. The pattern is a historical average over a small number of 4-year cycles, not a timing signal."
+    his_view: "Shanghao does not discuss the US midterm-year pattern as a rule. Context only (2026-01-20): he expects 2026, a midterm-election year, to be a year of rising with volatility, a 'volatile bull market', and says that apart from some midterm-election volatility he expects the US to outperform again."
+    thresholds:
+    - name: Alert level TBD (index level is context only)
+      value: null
+      unit: idx
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The Stock Market's Midterm Election Pattern： 98 Years of Data.srt (ClearValue)"
+      at: 00:00:26
+      en: "Therefore 2025 is the post-election year. We're currently in 2026, and this year is the midterm elections, which will be on November 3rd, 2026."
+    - date: '2026-01-20'
+      file: 市场概述2026年1月20日
+      at: 00:01:41
+      zh: 但是同时也是一个 因为大选不大选 他中期选举 同时他也是一个波动的上涨的年 波动的牛市
+      en: "But at the same time, because it is... not a [presidential] election, it is the midterm election, it is also a year of rising with volatility, a volatile bull market."
+    - date: '2026-01-20'
+      file: 市场概述2026年1月20日
+      at: 00:31:57
+      zh: 除了那个中期选举的一些波动以外
+      en: "Apart from some volatility around the midterm elections..."
+    - external: true
+      file: Yahoo Finance chart endpoint, ^GSPC daily closes (unofficial)
+      url: https://finance.yahoo.com/quote/%5EGSPC/history/
+      en: "S&P 500 daily closes, about 1 year of history, no API key. Latest close 2026-12-16: 6,974.08; previous year-end close 2025-12-31: 6,845.50."
+    open_questions:
+    - Q38
+  spx_midterm_ytd:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-4-c5
+    attribution: "ClearValue · Not Shanghao: Midterm-year S&P 500 pattern (ClearValue Round 4, C5). US equity seasonality / US midterm-cycle data."
+    measures: "S&P 500 calendar-year YTD return %, derived from Yahoo ^GSPC daily closes: (latest close / last close of the previous calendar year - 1) x 100. Price return, no dividends. Latest: about +1.9% on 2026-12-16 (6,974.08 vs 6,845.50 on 2025-12-31). History limit: Yahoo returns about 1 year, so in the last days of December the previous year-end close can drop out of the window; the series is then empty rather than guessed."
+    how_to_read: "ClearValue (Not Shanghao): over the past 98 years the midterm year was historically the worst-performing year of the presidential cycle - average return 7.1%, median 5%, and positive only 58.3% of the time vs 73.5% for any year; the pre-election year (2027) was the best (average 17.8%, median 22.5%, positive 91.7%). In a second video he says that since 1950 the S&P 500 was higher 12 months after the midterms 19 out of 19 times, averaging +15.4% vs a 9.7% average annual return (no dividends), but 84% of the time over all of US market history. He himself warns: past performance does not guarantee future results, the sample is about 24 four-year cycles, and black-swan events override the cycle. Industry sources agree on direction: Capital Group finds an average 4.7% S&P 500 price return in midterm years since 1931 vs 9.5% in other years, and an average 15.1% one-year return after midterms since 1950; LPL says midterm years averaged roughly five percentage points less than the other three years. US equity seasonality: Canadian investors holding US equities via S&P 500 ETFs are still exposed to US market cycles, while Canadian federal elections do not follow the US 4-year calendar. Compare the live YTD path with these averages; do not use them as a forecast."
+    his_view: "Shanghao does not discuss midterm-year return statistics. Context only: see the S&P 500 level card for his 2026-01-20 remarks on a volatile midterm year."
+    thresholds:
+    - name: "ClearValue's cited midterm-year averages: 7.1% average, 5% median calendar-year return - observations, NOT alerts"
+      value: 7.1
+      unit: '%'
+      not_his: true
+      as_of: '2026-12-17'
+      note: "Shown as context only. Alert level TBD (Q37)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The Stock Market's Midterm Election Pattern： 98 Years of Data.srt (ClearValue)"
+      at: 00:04:51
+      en: "in the midterm year, which is 2026, and this year is historically the worst performing year within a presidential cycle. The average return of the stock market in a midterm year is 7.1%"
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The Stock Market's Midterm Election Pattern： 98 Years of Data.srt (ClearValue)"
+      at: 00:05:04
+      en: "The median return is only 5%, and there's a 58.3% chance that the market's going to end up positive for the year"
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The Stock Market's Midterm Election Pattern： 98 Years of Data.srt (ClearValue)"
+      at: 00:07:45
+      en: "The second thing is that we're working with a limited sample size"
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Stocks Have Done THIS After Every Midterm Election Since 1950.srt (ClearValue)"
+      at: 00:06:15
+      en: "12 months after the midterm elections, the stock market was higher on average by 15.4%."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Stocks Have Done THIS After Every Midterm Election Since 1950.srt (ClearValue)"
+      at: 00:06:35
+      en: "the stock market ended up 19 out of 19 times."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Stocks Have Done THIS After Every Midterm Election Since 1950.srt (ClearValue)"
+      at: 00:07:23
+      en: "then the stock market has gone up 84% of the time, 12 months after the midterms."
+    - external: true
+      file: Capital Group, How U.S. midterm elections may affect markets (2026-05-13)
+      url: https://www.capitalgroup.com/institutional/insights/articles/midterm-elections-markets-5-charts.html
+      en: "Since 1931, the S&P 500 Index has seen an average return of 4.7% in midterm election years, about half the 9.5% average for all other years ... Since 1950, the average one-year return following a midterm election was 15.1%."
+    - external: true
+      file: LPL Research, Do Midterm Elections Matter for Markets? A Historical Perspective (2026-03-18)
+      url: https://www.lpl.com/research/article-research-blog.do-midterm-elections-matter-for-markets-a-historical-perspective.html
+      en: "Midterm election years have average returns that are roughly five percentage points less than the other three years of a presidential term."
+    open_questions:
+    - Q37
+    - Q38
+  spx_midterm_drawdown:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-4-c5
+    attribution: "ClearValue · Not Shanghao: Midterm-year S&P 500 pattern (ClearValue Round 4, C5). US equity seasonality / US midterm-cycle data."
+    measures: "S&P 500 drawdown % from its running peak within the calendar year, derived from Yahoo ^GSPC daily closes: (close / highest close since the previous year-end close - 1) x 100; always 0 or negative. This is the current pullback from the year's peak, not the 52-week drawdown shown elsewhere. Latest: about -10.8% on 2026-12-16 (peak 7,818.93 on 2026-10-06); deepest this year about -11.8% on 2026-12-15. Same 1-year history limit as the YTD card."
+    how_to_read: "ClearValue (Not Shanghao) frames the midterm year as the weakest year of the cycle and the 12 months after the midterms as strong, but his videos do not give an intra-year drawdown figure. Industry sources do: Oppenheimer says that of the four years in a presidential cycle, midterm years have historically produced the largest average intra-year decline for the S&P 500, roughly 16% peak-to-trough since World War II, and that a double-digit decline at some point during a midterm year has historically been the norm; it adds that these lows are identified only in hindsight and that the figures are averages from roughly two dozen cycles (it notes 2026 has not followed the pattern particularly well so far). Capital Group finds higher volatility in midterm years (median ~16% vs 13% in other years since 1970). The ~16% figure is a historical average, not an alert. US equity seasonality: Canadian investors holding US equities via S&P 500 ETFs are still exposed to US market cycles."
+    his_view: "Shanghao does not discuss midterm-year drawdowns. Context only (2026-01-20): in a volatile bull market he talks about hedging against a 15-20% index decline, a general risk remark, not a midterm statistic."
+    thresholds:
+    - name: "Oppenheimer's historical average: roughly 16% average intra-year decline in midterm years since WWII - observation, NOT an alert"
+      value: -16
+      unit: '%'
+      not_his: true
+      as_of: '2026-12-17'
+      note: "Historical average from Oppenheimer Asset Management (2026-10-13). Alert level TBD (Q37)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The Stock Market's Midterm Election Pattern： 98 Years of Data.srt (ClearValue)"
+      at: 00:04:51
+      en: "in the midterm year, which is 2026, and this year is historically the worst performing year within a presidential cycle."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Stocks Have Done THIS After Every Midterm Election Since 1950.srt (ClearValue)"
+      at: 00:06:35
+      en: "In the past 19 midterm elections, 12 months after the election, the stock market ended up 19 out of 19 times."
+    - external: true
+      file: Oppenheimer Asset Management, Pullbacks Are Normal - And the Calendar Often Turns (2026-10-13)
+      url: https://www.oppenheimer.com/news-media/2026/insights/oam/pullbacks-are-normal-and-the-calendar-often-turns
+      en: "Of the four years in a presidential cycle, midterm years have historically produced the largest average intra-year decline for the S&P 500. Looking across every midterm year since World War II, the market's average peak-to-trough drawdown has been roughly 16% ... a double-digit decline at some point during a midterm year has historically been the norm, not the exception."
+    - external: true
+      file: Capital Group, How U.S. midterm elections may affect markets (2026-05-13)
+      url: https://www.capitalgroup.com/institutional/insights/articles/midterm-elections-markets-5-charts.html
+      en: "Since 1970, midterm years have a median standard deviation of returns of nearly 16%, compared with 13% in all other years."
+    open_questions:
+    - Q37
+    - Q39
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

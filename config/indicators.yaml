@@ -19,6 +19,7 @@ topics:
   T14: US consumer health (spending, savings, credit cards)
   T15: US fiscal & debt service (debt, deficit, interest)
   T16: US housing & mortgage (home prices, 30Y rate, supply)
+  T17: Midterm-year S&P 500 pattern (US election-cycle seasonality)
 
 indicators:
   rates_10y:
@@ -151,3 +152,8 @@ indicators:
     topic: T16
     min_hits: 1
     keywords: ["房贷", "房地产", "楼市", "房价", "mortgage", "housing", "home prices"]
+  midterm_pattern:
+    title: US midterm-election-year S&P 500 pattern (presidential cycle seasonality)
+    topic: T17
+    min_hits: 1
+    keywords: ["中期选举", "大选", "midterm", "midterms", "presidential cycle"]
