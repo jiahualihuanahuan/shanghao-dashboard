@@ -15,6 +15,7 @@ topics:
   T10: Japan, FX & crypto
   T11: Gold & real rates
   T12: Europe & euro
+  T13: Stocks vs bonds (diversification)
 
 indicators:
   rates_10y:
@@ -127,3 +128,8 @@ indicators:
     topic: T12
     min_hits: 1
     keywords: ["法国国债", "法债", "德债", "欧洲国债", "government spread", "Solven", "sovereign spread", "法国大选", "TPI", "欧元区"]
+  stock_bond:
+    title: Stocks vs bonds, 60/40 diversification, stock-bond correlation
+    topic: T13
+    min_hits: 1
+    keywords: ["股债双跌", "股债不同步", "risk parity", "60/40", "股债"]

@@ -109,15 +109,19 @@ def net_liquidity(walcl_m: Series, tga_bn: Series, rrp_bn: Series) -> Series:
 CORR_WINDOW = 60  # observations (trading days) in the rolling Brent / 10Y correlation
 
 
-def rolling_corr(a: Series, b: Series, window: int = CORR_WINDOW, pct_a: bool = False) -> Series:
+def rolling_corr(a: Series, b: Series, window: int = CORR_WINDOW, pct_a: bool = False,
+                 sign_b: float = 1.0) -> Series:
     """Rolling Pearson correlation of DAILY CHANGES of a and b (dates aligned by forward fill). No alert is attached:
     the link is real but unstable (see config/cards.yaml, oil_rates_corr).
     pct_a=True uses the daily % change of a (a price such as gold) instead of its absolute change; b (a yield)
-    always uses the absolute change in percentage points. Default False keeps the Brent/10Y card unchanged."""
+    always uses the absolute change in percentage points. Default False keeps the Brent/10Y card unchanged.
+    sign_b=-1.0 flips the sign of b's change: for b = a bond YIELD, -change is a (duration-free) proxy for the bond
+    PRICE return, so the result is a stock-vs-bond-PRICE return correlation (negative = bonds hedge stocks).
+    Correlation is scale-free, so the unknown duration only matters through the sign. Default 1.0 = unchanged."""
     pts = ffill_align(a, b)
     da = [(pts[i][0],
            (pts[i][1] / pts[i - 1][1] - 1.0) if pct_a and pts[i - 1][1] else pts[i][1] - pts[i - 1][1],
-           pts[i][2] - pts[i - 1][2]) for i in range(1, len(pts))]
+           sign_b * (pts[i][2] - pts[i - 1][2])) for i in range(1, len(pts))]
     out = []
     for i in range(window - 1, len(da)):
         w = da[i - window + 1:i + 1]
@@ -202,6 +206,12 @@ DERIVED = {
     "gold_real10y_corr60": ("Rolling 60-day correlation: gold daily % change vs 10Y real-yield daily change", "corr", 2, 6,
                             "Yahoo (unofficial) / FRED (calculated)", ["yh_gold", "fred_real10y"],
                             lambda s: rolling_corr(s.get("yh_gold") or [], s.get("fred_real10y") or [], pct_a=True)),
+    # Stocks vs bonds tab (T13, ClearValue, NOT Shanghao): S&P 500 daily % return vs the negative daily change of the
+    # US 10Y yield (bond-price proxy). Positive = stocks and bond prices move together (bonds not hedging).
+    "stock_bond_corr60": ("Rolling 60-day correlation: S&P 500 daily return vs 10Y bond-price proxy (-change in 10Y yield)",
+                          "corr", 2, 5, "Yahoo (unofficial) / Treasury (calculated)", ["yh_spx", "yh_tnx", "ust_10y"],
+                          lambda s: rolling_corr(s.get("yh_spx") or [], pick(s, "yh_tnx", "ust_10y"), pct_a=True,
+                                                 sign_b=-1.0)),
     # Europe & France spread tab (T12, Shanghao): OAT minus Bund, monthly averages, in basis points (1 pp = 100 bp).
     "fr_de_spread_bp": ("France minus Germany 10Y yield spread (OAT-Bund, monthly avg)", "bp", 0, 75,
                         "FRED / OECD (calculated)", ["fred_fr10y", "fred_de10y"],

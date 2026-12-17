@@ -18,7 +18,7 @@
 #
 # Built from the 91 Whisper transcripts in Jenny's Drive folder 1kUKzfhgm06mk0o_RO0uS9U9zjHJMOT5c (episodes
 # 2024-05-28 .. 2026-12-08). Transcripts themselves are NOT in this repo. ASR can garble finance terms.
-as_of: '2026-12-16'
+as_of: '2026-12-17'
 transcripts: 91 episodes, Drive folder 1kUKzfhgm06mk0o_RO0uS9U9zjHJMOT5c; latest episode 2026-12-08
 open_questions:
   Q1:
@@ -121,6 +121,14 @@ open_questions:
     question: "Europe & France spread tab (new, Shanghao, daily pick 2026-12-16): what alert level, if any, for the France-Germany 10Y spread (OAT-Bund)? Shanghao quotes levels he saw (about 80 bp before the widening, 139 bp, 168 bp) but gives no rule. There is no official line; a research newsletter says sustained moves above roughly 80-100 bp tend to draw ECB attention, which is a weak source. Also: the data are OECD MONTHLY averages (FRED), which hide the daily peak (about 174 bp on 2026-10-22, Reuters). Keep monthly, or add a daily source later? Card is TBD until you choose."
     status: open
     answer: "Open: alert left TBD (null)."
+  Q26:
+    question: "Stocks vs bonds tab (new, T13, ClearValue · Not Shanghao, daily pick 2026-12-17): should the rolling stock-bond correlation have an alert, and at what level? Zero is only the sign boundary between 'bonds hedge stocks' and 'stocks and bonds move together' (BIS, Fed); no source gives an alert cut-off. Also: keep the 60-day window used by the other correlation cards, or move to the Fed's 1-year (252-day) window? The 1-year window needs about 2 years of daily data, but the Yahoo adapter fetches only 1 year. Card alert is TBD."
+    status: open
+    answer: "Open: no alert; zero shown as a reference marker only; 60-day window kept for consistency."
+  Q27:
+    question: "ClearValue attribution and Canadian relevance: ClearValue citations carry the badge 'ClearValue · not Shanghao'. ClearValue says US long Treasuries should be 0% of a portfolio and prefers gold (its opinion, not used as a rule). For a Canadian investor the stock-bond diversification idea applies, but the bond leg here is US Treasuries, not Government of Canada bonds, and ClearValue's US-only tax/retirement content (401k, IRA, IRS) is not used. OK to keep it this way?"
+    status: open
+    answer: "Open."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -1964,8 +1972,102 @@ cards:
       - 90
     open_questions:
     - Q25
+  stock_bond_corr:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-17
+    attribution: "ClearValue · Not Shanghao: the 60/40 question comes from the ClearValue channel (English personal-finance and investing videos, Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4). Shanghao has related remarks on stocks and bonds falling together (股债双跌), cited below as context only; the card is not his framework."
+    measures: "Rolling 60-trading-day Pearson correlation between the S&P 500 daily % return and a 10Y Treasury bond-PRICE proxy (minus the daily change of the US 10Y yield). Latest on 2026-12-16: about -0.33 (60-day), computed from Yahoo ^GSPC and ^TNX. Below 0 = bond prices rise when stocks fall (bonds hedge); above 0 = stocks and bond prices move together (bonds stop hedging)."
+    how_to_read: "Classic 60/40 relies on a NEGATIVE correlation: in a growth scare stocks fall and investors buy bonds, so bond prices rise. When inflation is the dominant worry, bad inflation news pushes yields up (bond prices down) and stocks down, so the correlation turns POSITIVE and the bond leg adds to losses instead of offsetting them (BIS, Fed). Sign convention matters: the Fed note correlates stock returns with yield CHANGES, where the signs are reversed (positive there = hedge). This card uses bond-price direction, like the BIS. Caveat: a 60-day window is noisy; the Fed uses a 1-year (252-day) window, which the dashboard's 1-year Yahoo history cannot support as a rolling series. Zero is the sign boundary between the two regimes, not an alert."
+    his_view: "Shanghao does not discuss 60/40 as a portfolio rule, but he describes the same regime. 2025-01-14: before the pandemic, risk parity relied on stocks and bonds not moving together (股债不同步), and that logic was 'completely broken' after the pandemic. 2026-03-24: an oil-driven inflation scare pushed rates and risk assets down together, 'stocks and bonds both falling' (股债双跌), which he said could turn into a recession trade. 2025-05-20: he recalled March 2020, when stocks and bonds fell together. ClearValue (Not Shanghao) frames it through 60/40: on Liberation Day stocks and bonds fell together, and he asks whether that is an anomaly or a new trend; his own conclusion is to hold 0% long Treasuries and favours gold, which is his opinion, not a sourced rule."
+    direction: "Negative = bonds diversify stocks (60/40 works as designed). Positive = bonds no longer hedge stocks. No bullish/bearish call on stocks."
+    thresholds:
+    - name: "Sign boundary 0: below = bonds hedge stocks; above = stocks and bond prices move together (definition of the regime change, BIS/Fed; NOT an alert level)"
+      value: 0
+      unit: corr
+      not_his: true
+      as_of: '2026-12-17'
+      note: "Reference marker only. No source gives an alert cut-off beyond the sign; alert level TBD (Q26)."
+    - name: Alert level TBD (no sourced cut-off; window length also open)
+      value: null
+      unit: corr
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The 60⧸40 Investing Rule is Dead — Here's What's Replacing It.srt (ClearValue)"
+      at: 00:02:24
+      en: "When stocks go down, investors should run towards bonds, and bonds should go up. But recently, it hasn't been working out like that. For example, when Liberation Day occurred, stocks went down, and bonds went down also."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The 60⧸40 Investing Rule is Dead — Here's What's Replacing It.srt (ClearValue)"
+      at: 00:03:24
+      en: "So have these past few instances, been anomalies when they both go down together? Or is this a new trend?"
+    - date: '2025-01-14'
+      file: 2025年1月14日
+      at: 00:20:14
+      zh: 大家都比较熟悉的risk parity就是说比方说股债不同步然后我配股配债这个逻辑在疫情之后完全打破
+      en: "The familiar pre-pandemic risk parity idea - stocks and bonds not moving together, so you hold both - that logic was completely broken after the pandemic."
+    - date: '2026-03-24'
+      file: 市场概述2026年3月24日
+      at: 00:19:02
+      zh: 怕inflation上升 然后把利率和资本市场 把利率和风险市场全部打下去……现在就是股债双跌 上周又是股债双跌
+      en: "Fear of rising inflation pushes down rates markets and risk markets alike ... right now stocks and bonds are falling together, and last week again."
+    - external: true
+      file: BIS Quarterly Review, "The correlation of equity and bond returns" (4 Dec 2023)
+      url: https://www.bis.org/publications/correlation-equity-and-bond-returns
+      en: "Amid the inflation surge, the correlation between equity and bond returns turned from negative to increasingly positive, which weakens diversification and undermines the role of bonds as a hedge for equities; the US correlation switched sign in mid-2021, and positive correlations had last been prolonged in the 1980s and early 1990s."
+    - external: true
+      file: Federal Reserve FEDS Notes, Li & Yoldas, "Government Bonds' Safe-Haven Property and Inflationary Pressures" (16 Oct 2026)
+      url: https://www.federalreserve.gov/econres/notes/feds-notes/government-bonds-safe-haven-property-and-inflationary-pressures-20261016.html
+      en: "Uses a 1-year (252-day) rolling window. US stock-return vs 10Y yield-change correlation averaged -0.26 (1990-1999), +0.40 (2000-2021) and -0.09 (2022 onward) - note the Fed's sign convention is stock returns vs yield CHANGES, the opposite of this card. In March 2026 stocks and long government bonds in major advanced economies fell together."
+    open_questions:
+    - Q26
+    - Q27
+  sb_spx:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-17
+    attribution: "Context card (stock leg) for the Stocks vs bonds tab, daily concept pick 2026-12-17 from ClearValue (Not Shanghao)."
+    measures: "S&P 500 index level (Yahoo ^GSPC, unofficial, delayed). Same series as the S&P 500 card on the Positioning tab."
+    how_to_read: "Compare its direction with the 10Y yield beside it: stocks down while yields rise (bond prices fall) is the 'stocks and bonds fall together' pattern; stocks down while yields fall (bond prices rise) is the classic flight to quality."
+    his_view: "Shanghao follows the S&P 500 closely (see the Positioning tab). On the stock-bond link he notes that stocks and bonds fell together in the March 2026 oil/inflation scare (2026-03-24)."
+    thresholds:
+    - name: No level - context chart
+      value: null
+      unit: idx
+    citations:
+    - date: '2026-03-24'
+      file: 市场概述2026年3月24日
+      at: 00:19:04
+      zh: 现在就是股债双跌 上周又是股债双跌
+      en: "Right now stocks and bonds are falling together, and last week again."
+  sb_us10y:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-17
+    attribution: "Context card (bond leg) for the Stocks vs bonds tab, daily concept pick 2026-12-17 from ClearValue (Not Shanghao)."
+    measures: "US 10Y Treasury yield, % (best of live Yahoo ^TNX and the US Treasury par yield). Bond prices move opposite to yields."
+    how_to_read: "ClearValue (Not Shanghao): bond prices and interest rates move inversely, so when yields rise bond prices fall; if that happens while stocks also fall, the bond hedge fails. His levels for the 10Y itself are on the US 10Y card (Liquidity & rates tab)."
+    his_view: "Shanghao treats the 10Y as a core input (see US 10Y card) and links oil-driven inflation scares to stocks and bonds falling together (2026-03-24)."
+    thresholds:
+    - name: No level on this context chart (see US 10Y card)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The 60⧸40 Investing Rule is Dead — Here's What's Replacing It.srt (ClearValue)"
+      at: 00:03:08
+      en: "If bonds go down in price, then the interest rate goes up. There's an inverse relationship. And when interest rates go up, then the stock market goes down. So when bonds go down, stocks go down too."
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv
   files: 586
   note: 'Retail US-stock daily-review channel (style: welcome back to my show, let''s review; member programme; small-account trading challenge). No channel name in the files. Views from it are always labelled other creator and are never presented as Shanghao''s.'
+- name: ClearValue (NOT Shanghao)
+  drive_folder: 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4
+  files: 159
+  note: 'English personal-finance and investing channel. Views from it are labelled "ClearValue · Not Shanghao" and are never presented as Shanghao''s. Much of it is US-only tax and retirement content (401k, IRA, IRS), which does not apply to a Canadian investor.'

@@ -74,7 +74,13 @@ def render(p: dict, cards: dict, vids: dict) -> str:
         oc = [c for c in cards[cid].get("citations") or [] if c.get("other_creator")]
         if not oc:
             continue
-        out.append(f"### {cid} - second creator, NOT Shanghao / 第二位创作者，非Shanghao")
+        # A citation may name its channel in 'creator' (e.g. ClearValue); without it the label stays "second creator".
+        names = sorted({c["creator"] for c in oc if c.get("creator")})
+        if names:
+            who = ", ".join(names)
+            out.append(f"### {cid} - {who}, NOT Shanghao / {who}，非Shanghao")
+        else:
+            out.append(f"### {cid} - second creator, NOT Shanghao / 第二位创作者，非Shanghao")
         out.append("")
         for c in oc[:MAX_CITES]:
             out.append(f"- {c['file']} · {c['at']} (no public link / 无公开链接)")

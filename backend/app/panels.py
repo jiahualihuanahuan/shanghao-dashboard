@@ -114,6 +114,16 @@ PANELS = [
           ["fr_de_spread_bp"], "bp", indicator="europe_france", days=1500,
           note="Shanghao's euro sovereign-stress gauge. Monthly average, so below the daily peak (about 174 bp on 2026-10-22). Alert TBD (Q25)."),
     ]),
+    dict(id="stock_bond", title="Stocks vs bonds: is 60/40 still diversified? / 股债关系：60/40还分散吗？", topic="T13",
+         charts=[
+        C("stock_bond_corr", "S&P 500 vs 10Y bond-price proxy: rolling 60-day correlation of daily returns / 标普500与10年期国债价格：60日滚动收益相关",
+          ["stock_bond_corr60"], "corr", indicator="stock_bond", days=365,
+          note="Daily concept pick 2026-12-17, ClearValue (Not Shanghao). Below 0 = bonds hedge stocks (classic 60/40); above 0 = stocks and bonds fall together. Zero is a sign boundary, not an alert (Q26)."),
+        C("sb_spx", "S&P 500 / 标普500", ["spx"], "idx", indicator="stock_bond", days=365,
+          note="Stock leg of the correlation above."),
+        C("sb_us10y", "US 10Y yield (bond leg: yield up = bond price down) / 美国10年期收益率（收益率升=债价跌）", ["us10y"], "%",
+          indicator="stock_bond", days=365, note="Bond leg: the correlation uses the negative of this yield's daily change as a bond-price proxy."),
+    ]),
     dict(id="macro", title="Tariffs, energy, Japan & crypto", topic="T7", charts=[
         C("brent", "Brent", ["brent"], "USD/bbl", indicator="energy"),
         C("crack", "ULSD-Brent crack", ["diesel_crack"], "USD/bbl", indicator="energy",
