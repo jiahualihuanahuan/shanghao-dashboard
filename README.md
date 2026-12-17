@@ -21,6 +21,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 10 | Europe: France-Germany 10Y spread (OAT-Bund), Shanghao / 欧洲：法德10年期利差（Shanghao） | [core-europe-france-spread](docs/core-europe-france-spread.md) |
 | 11 | Stocks vs bonds: does 60/40 still diversify? (ClearValue, not Shanghao) / 股债关系：60/40还能分散风险吗？（ClearValue，非Shanghao） | [core-stock-bond](docs/core-stock-bond.md) |
 | 12 | US consumer health: spending, savings & credit-card delinquency (ClearValue, not Shanghao; US data) / 美国消费健康：支出、储蓄与信用卡逾期（ClearValue，非Shanghao；美国数据） | [core-us-consumer](docs/core-us-consumer.md) |
+| 13 | US fiscal & debt service: national debt, deficit & interest outlays (ClearValue, not Shanghao; US data) / 美国财政与债务付息：国债、赤字与利息支出（ClearValue，非Shanghao；美国数据） | [core-us-fiscal](docs/core-us-fiscal.md) |
 
 ## His thresholds at a glance / 阈值速览
 

@@ -99,7 +99,7 @@ def test_open_questions_resolved_with_answers_and_q18_open():
     cfg = cards_mod.load_cards_file(CONFIG / "cards.yaml")
     oq = cfg["open_questions"]
     assert {f"Q{i}" for i in range(1, 21)} <= set(oq)
-    assert all(v["status"] == "resolved" and v["answer"] for k, v in oq.items() if k not in ("Q18", "Q21", "Q22", "Q23", "Q24", "Q25", "Q26", "Q27", "Q28", "Q29", "Q30"))
+    assert all(v["status"] == "resolved" and v["answer"] for k, v in oq.items() if k not in ("Q18", "Q21", "Q22", "Q23", "Q24", "Q25", "Q26", "Q27", "Q28", "Q29", "Q30", "Q31", "Q32", "Q33"))
     assert oq["Q18"]["status"] == "open"
 
 

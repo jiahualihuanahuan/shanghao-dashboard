@@ -46,11 +46,25 @@ FRED = {
     "fred_pce_nom": ("PCE", "US nominal PCE (BEA, monthly, SAAR)", "$bn", 90, 1),
     "fred_pce_real": ("PCEC96", "US real PCE (BEA, monthly, chained 2017 $, SAAR)", "$bn", 90, 1),
     "fred_cc_delinq": ("DRCCLACBS", "US credit-card delinquency rate, all commercial banks (Fed, quarterly)", "%", 230, 2),
+    # US fiscal & debt service tab (T15, ClearValue Round 2 C2, ClearValue, NOT Shanghao). All need FRED_API_KEY.
+    # Dates are period STARTS, so "latest age" includes the publication lag:
+    #  - GFDEGDQ188S: QUARTERLY (OMB "Debt to Gross Domestic Product Ratios"), gross federal debt / GDP. On
+    #    2026-12-17 the latest point was Q2 2026 (dated 2026-04-01, ~260 days old), so 400 days tolerates a
+    #    slow release without flagging a normal print as stale.
+    #  - FYFSGDA188S: ANNUAL fiscal-year (OMB), dated Jan 1 of the fiscal year; latest FY2025 (dated 2025-01-01),
+    #    ~715 days old on 2026-12-17; 900 days allows the next fiscal-year update to arrive late.
+    #  - A091RC1Q027SBEA / FGRECPT: QUARTERLY SAAR (BEA NIPA, GDP release), ~1 month after quarter end, so the
+    #    latest point is ~170 days old by its date; 230 days tolerates one missed release (as DRCCLACBS).
+    "fred_debt_gdp": ("GFDEGDQ188S", "US federal debt: total public debt as % of GDP (OMB, quarterly)", "%", 400, 1),
+    "fred_deficit_gdp": ("FYFSGDA188S", "US federal surplus (+) or deficit (-) as % of GDP (OMB, fiscal year)", "%", 900, 1),
+    "fred_fed_interest": ("A091RC1Q027SBEA", "US federal interest payments (BEA NIPA, quarterly, SAAR)", "$bn", 230, 1),
+    "fred_fed_receipts": ("FGRECPT", "US federal government current receipts (BEA NIPA, quarterly, SAAR)", "$bn", 230, 1),
 }
 # Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
 # everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.
 FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "fred_term_premium", "fred_unrate", "fred_payems", "fred_fr10y", "fred_de10y",
-                "fred_psavert", "fred_pce_nom", "fred_pce_real", "fred_cc_delinq"}
+                "fred_psavert", "fred_pce_nom", "fred_pce_real", "fred_cc_delinq",
+                "fred_debt_gdp", "fred_deficit_gdp", "fred_fed_interest", "fred_fed_receipts"}
 FULL_START = "1990-01-01"
 SERIES = [(sid, lab, unit, st, dec, "FRED") for sid, (_f, lab, unit, st, dec) in FRED.items()]
 

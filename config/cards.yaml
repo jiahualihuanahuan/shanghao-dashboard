@@ -141,6 +141,18 @@ open_questions:
     question: "US consumer health tab (T14, ClearValue · Not Shanghao): what alert level, if any, for the US credit-card delinquency rate (FRED DRCCLACBS, Fed Board, quarterly)? ClearValue says 'one out of every five households' is behind on loan payments, the highest since 2008, 'according to the Federal Reserve', but that is about all loans and households, not this credit-card series, and it gives no rule. Q3 2026 is 2.83%; the series peak is 6.77% (Q2 2009). For Canada the comparable source is Equifax Canada (90+ day card balance delinquency 4.09% in Q3 2026), a different definition (90+ vs 30+ days). Add a Canadian card, and set an alert? Alert TBD."
     status: open
     answer: "Open: alert left TBD (null)."
+  Q31:
+    question: "US fiscal & debt service tab (new, T15, ClearValue · Not Shanghao, ClearValue Round 2 C2): what alert level, if any, for US federal debt as % of GDP (FRED GFDEGDQ188S, gross debt, quarterly)? ClearValue says debt-to-GDP above 100% is 'unsustainable' for a major economy and cites 122% and 127%, but gives no sourced rule, and his figures differ from FRED's latest (Q2 2026: 121.2% gross; debt held by the public was about 100% of GDP at end FY2026 per CBO via AAF). Penn Wharton (2023) estimates debt held by the public cannot exceed about 200% of GDP, a model result for a different measure, not used as an alert. Also: show gross debt (current card) or add debt held by the public? Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null); ClearValue's >100%, 122% and 127% shown as his cited figures only."
+  Q32:
+    question: "US fiscal & debt service tab (T15, ClearValue · Not Shanghao): what alert, if any, for the US federal deficit as % of GDP (FRED FYFSGDA188S, annual fiscal year; FY2025 -5.8%)? ClearValue cites dollar deficits ($1.78T in FY2025, about $2T a year) but no % of GDP rule. The series is annual and lags about a year (FY2026 not yet on FRED). Add a monthly deficit tracker (FRED MTSDS133FMS) or keep the annual ratio? Alert TBD."
+    status: open
+    answer: "Open: no alert; annual ratio shown."
+  Q33:
+    question: "US fiscal & debt service tab (T15, ClearValue · Not Shanghao): what alert level, if any, for federal interest payments (FRED A091RC1Q027SBEA, Q3 2026 about $1,329bn SAAR) and the interest-to-receipts ratio (about 21.8% in Q3 2026)? ClearValue cites about $1.0-1.1T a year, $0.22 of every tax dollar, and a 6% Treasury yield as the point where the budget 'is going to be screwed', but none is a sourced cut-off. The ratio uses BEA current receipts (all receipts, including social insurance contributions), not tax collections alone. Also: these are US fiscal metrics; for Canada, Finance Canada reports federal debt (accumulated deficit) 40.2% of GDP and an interest ratio of 10.2% of revenues for 2025-26. Add Canadian comparison cards? Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null); ClearValue's figures shown as observations only."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -2252,6 +2264,241 @@ cards:
       en: "The 90+ day card balance delinquency rate was 4.09 per cent, up slightly from a year ago (Canadian comparison; different definition)."
     open_questions:
     - Q30
+  us_debt_gdp:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-2-c2
+    attribution: "ClearValue · Not Shanghao: US fiscal & debt service (ClearValue Round 2, C2) comes from the ClearValue channel (English personal-finance and investing videos, Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4). US fiscal data, not Canadian. Shanghao's remarks on US debt and Treasury issuance are cited below as context only."
+    measures: "Federal Debt: Total Public Debt as Percent of Gross Domestic Product (FRED GFDEGDQ188S, OMB), quarterly, seasonally adjusted. Gross debt, including debt the government owes to its own trust funds. Latest: 121.2% for Q2 2026 (dated 2026-04-01; FRED updated 2026-10-28). Needs FRED_API_KEY like the other FRED cards."
+    how_to_read: "ClearValue (Not Shanghao): deficits add to the debt every year, and a rising debt-to-GDP ratio moves the US closer to a 'breaking point' where investors demand higher yields. He cites debt-to-GDP of 122% and 127%, says 1982 was 32%, and says above 100% is 'unsustainable' for a major economy. That >100% line is his view, not an official rule. Definition matters: gross debt is higher than debt held by the public (about 100% of GDP at end FY2026, CBO via AAF), which economists usually use. US only: Canada's federal debt (accumulated deficit, net of assets) was 40.2% of GDP in 2025-26 (Finance Canada), a different measure."
+    his_view: "Shanghao does not use debt-to-GDP as a dashboard rule. On 2025-05-20 he said he does not think the US debt situation is very serious and there is no great need to worry about US debt; on 2026-09-01 he said one should not think the US has a debt problem. Context only, and a different view from ClearValue's."
+    thresholds:
+    - name: "ClearValue's cited figures: 122% and 127% debt-to-GDP - observations, NOT alerts; FRED gross debt Q2 2026 is 121.2%"
+      value: 127
+      unit: '%'
+      not_his: true
+      as_of: '2026-12-17'
+      note: "Shown as context only. Alert level TBD (Q31)."
+    - name: "ClearValue's '>100% is unsustainable' - his view, NOT a sourced alert"
+      value: 100
+      unit: '%'
+      not_his: true
+      as_of: '2026-12-17'
+      note: "Not used as an alert. Alert level TBD (Q31)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The U.S. Can’t Afford a Recession — So They’ll Print Trillions.srt (ClearValue)"
+      at: 00:06:57
+      en: "at 122%. So this shows you the debts compared to the size of the economy. The higher it is, of course, the worse our situation is."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The U.S. Can’t Afford a Recession — So They’ll Print Trillions.srt (ClearValue)"
+      at: 00:05:41
+      en: "as the national debt grows larger and becomes a higher percentage of the GDP, we get closer to that breaking point."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The United States is Headed for a Debt Crisis.srt (ClearValue)"
+      at: 00:06:14
+      en: "Now back in 1982, debt to GDP was 32%. And right now it's at 127%."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The United States is Headed for a Debt Crisis.srt (ClearValue)"
+      at: 00:08:51
+      en: "Now, when a major economy hits a debt to GDP level of greater than 100%, that is considered unsustainable"
+    - date: '2025-05-20'
+      file: 市场概述2025年5月20日
+      at: 00:26:56
+      zh: 所以我觉得 其实没有特别大的必要去担心美国债务
+      en: "So I think there is really no great need to worry about US debt."
+    - date: '2026-09-01'
+      file: 市场概述2026年9月1日
+      at: 00:13:28
+      zh: 就是你不要觉得什么美国欠债 有美国债务问题 没有的
+      en: "Don't think that because the US owes debt there is a US debt problem - there isn't."
+    - external: true
+      file: "FRED GFDEGDQ188S, Federal Debt: Total Public Debt as Percent of GDP (OMB)"
+      url: https://fred.stlouisfed.org/series/GFDEGDQ188S
+      en: "Percent of GDP, seasonally adjusted, quarterly. Q2 2026: 121.19."
+    - external: true
+      file: American Action Forum, CBO FY 2026 Budget Deficit Totaled $2 Trillion
+      url: https://www.americanactionforum.org/insight/cbo-fy-2026-budget-deficit-totaled-2-trillion/
+      en: "At the end of FY 2026, federal debt held by the public totaled $32.4 trillion. ... As a share of GDP, the debt was an estimated 100 percent."
+    - external: true
+      file: Penn Wharton Budget Model, When Does Federal Debt Reach Unsustainable Levels? (2023-10-06)
+      url: https://budgetmodel.wharton.upenn.edu/issues/2023/10/6/when-does-federal-debt-reach-unsustainable-levels
+      en: "The economics profession has long focused on 'debt held by the public' ... We estimate that the U.S. debt held by the public cannot exceed about 200 percent of GDP."
+    - external: true
+      file: Finance Canada, Annual Financial Report of the Government of Canada 2025-2026
+      url: https://www.canada.ca/content/dam/fin/publications/afr-rfa/2026/afr-rfa-2025-26-eng.pdf
+      en: "The accumulated deficit ... or federal debt, stood at $1,306.1 billion at March 31, 2026. The accumulated deficit-to-gross domestic product (GDP) ratio was 40.2 per cent (Canadian comparison; net measure)."
+    open_questions:
+    - Q31
+  us_deficit_gdp:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-2-c2
+    attribution: "ClearValue · Not Shanghao: US fiscal & debt service (ClearValue Round 2, C2). US fiscal data, not Canadian."
+    measures: "Federal Surplus or Deficit [-] as Percent of Gross Domestic Product (FRED FYFSGDA188S, OMB), annual by fiscal year (October-September), not seasonally adjusted. Negative = deficit. Latest: -5.8% for FY2025 (FY2026 not yet published on FRED). Needs FRED_API_KEY."
+    how_to_read: "ClearValue (Not Shanghao): the government got to its debt by spending more than it collects; he cites a $1.78 trillion FY2025 deficit, about $2 trillion a year, and Treasury borrowing of $739 billion in Q3 2026. He also notes recessions widen deficits because tax collections fall while spending rises. The card shows the deficit relative to GDP so years are comparable. US only: Canada's federal budgetary deficit was 1.2% of GDP in 2025-26 (Finance Canada)."
+    his_view: "Shanghao discusses fiscal expansion mainly through its effect on yields and issuance, not as a deficit-to-GDP rule. Context only."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "U.S. National Debt： Government Announces Massive New Borrowing.srt (ClearValue)"
+      at: 00:03:38
+      en: "So if you take a look at fiscal year 2025, the government overspent by $1.78 trillion."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "U.S. National Debt： Government Announces Massive New Borrowing.srt (ClearValue)"
+      at: 00:00:46
+      en: "Treasury expects to borrow $739 billion in privately held net marketable debts."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The U.S. Can’t Afford a Recession — So They’ll Print Trillions.srt (ClearValue)"
+      at: 00:06:34
+      en: "So it's a $2 trillion deficit this year, and that's going to be $2 trillion more of additional debts."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The U.S. Can’t Afford a Recession — So They’ll Print Trillions.srt (ClearValue)"
+      at: 00:05:11
+      en: "Recessions don't just slow down the economy. They hit the federal budget from both sides. Revenue goes down and spending goes up."
+    - external: true
+      file: FRED FYFSGDA188S, Federal Surplus or Deficit [-] as Percent of GDP (OMB)
+      url: https://fred.stlouisfed.org/series/FYFSGDA188S
+      en: "Percent of GDP, not seasonally adjusted, annual. FY2025: -5.75."
+    - external: true
+      file: American Action Forum, CBO FY 2026 Budget Deficit Totaled $2 Trillion
+      url: https://www.americanactionforum.org/insight/cbo-fy-2026-budget-deficit-totaled-2-trillion/
+      en: "As a share of the economy, the FY 2026 deficit was an estimated 6.2 percent of gross domestic product (GDP)."
+    - external: true
+      file: Finance Canada, Annual Financial Report of the Government of Canada 2025-2026
+      url: https://www.canada.ca/content/dam/fin/publications/afr-rfa/2026/afr-rfa-2025-26-eng.pdf
+      en: "the budgetary deficit was 1.2 per cent of GDP, unchanged from a year earlier (Canadian comparison)."
+    open_questions:
+    - Q32
+  us_interest_outlays:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-2-c2
+    attribution: "ClearValue · Not Shanghao: US fiscal & debt service (ClearValue Round 2, C2). US fiscal data, not Canadian. Shanghao's term-premium remark is cited as context only."
+    measures: "Federal government current expenditures: Interest payments (FRED A091RC1Q027SBEA, BEA NIPA), quarterly, billions of dollars, seasonally adjusted annual rate. Latest: about $1,329bn for Q3 2026. Needs FRED_API_KEY. Note: the NIPA accrual measure differs from Treasury/OMB cash net interest (OMB FYOINT: $1.36T in FY2026)."
+    how_to_read: "ClearValue (Not Shanghao): interest is the cost of the debt, and it rises when the debt grows and rates rise. He cites interest of $970 billion in 2025, about $1.0-1.1 trillion in 2026, $827 billion paid through June of FY2026, and says interest now exceeds national defense. More interest leaves less room for other spending and widens the deficit."
+    his_view: "Shanghao links heavy US Treasury issuance to a rising term premium: on 2026-11-10 he said a rising term premium is inevitable over the long term. Context only."
+    thresholds:
+    - name: "ClearValue's cited figures: ~$1.0-1.1 trillion a year (2026) - observations, NOT alerts"
+      value: null
+      unit: '$bn'
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '$bn'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "US Government is Running Out of People to Borrow Money From.srt (ClearValue)"
+      at: 00:10:03
+      en: "And then 2025 was $970 billion in interest expense. That's way more than we spent on the military."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "US Government is Running Out of People to Borrow Money From.srt (ClearValue)"
+      at: 00:10:09
+      en: "This year in 2026, it's going to be about $1.1 trillion of interest expense."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The Great Melt-Up： US Government will Manufacture a Crisis to Refinance National Debt.srt (ClearValue)"
+      at: 00:01:54
+      en: "the U.S. government will spend more than $1 trillion on interest expense."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "U.S. National Debt： Government Announces Massive New Borrowing.srt (ClearValue)"
+      at: 00:05:41
+      en: "The government has paid interest expense of $827 billion already in this fiscal year."
+    - date: '2026-11-10'
+      file: 市场概述2026年11月10日
+      at: 00:30:06
+      zh: 这个Term premium上升就是必然 这是一个长期必然的事情
+      en: "The term premium rising is inevitable - a long-term certainty."
+    - external: true
+      file: "FRED A091RC1Q027SBEA, Federal government current expenditures: Interest payments (BEA)"
+      url: https://fred.stlouisfed.org/series/A091RC1Q027SBEA
+      en: "Billions of dollars, seasonally adjusted annual rate, quarterly. Q3 2026: 1328.8."
+    - external: true
+      file: "FRED FYOINT, Federal Outlays: Interest (OMB, fiscal year)"
+      url: https://fred.stlouisfed.org/series/FYOINT
+      en: "Millions of dollars, not seasonally adjusted, annual fiscal year. FY2026: 1,359,953 (about $1.36T)."
+    open_questions:
+    - Q33
+  us_interest_to_receipts:
+    coverage: partial
+    new_card: true
+    added_in: clearvalue-round-2-c2
+    attribution: "ClearValue · Not Shanghao: US fiscal & debt service (ClearValue Round 2, C2). US fiscal data, not Canadian."
+    measures: "Federal interest payments (FRED A091RC1Q027SBEA) divided by federal government current receipts (FRED FGRECPT), both BEA NIPA quarterly SAAR, matched by the same quarter, in %. Latest: about 21.8% for Q3 2026 (1328.8 / 6097.0). Needs FRED_API_KEY. Current receipts include social insurance contributions, so this is not exactly 'per tax dollar'."
+    how_to_read: "ClearValue (Not Shanghao): the interest burden relative to what the government collects. He says that for every dollar of taxes, $0.22 goes to interest in FY2026, and asks whether it will be $0.25 or $0.30 next. A rising ratio means more revenue is absorbed before any program spending. No official cut-off found. US comparison: Canada's federal interest ratio (public debt charges / revenues) was 10.2% in 2025-26 (Finance Canada)."
+    his_view: "Shanghao does not discuss the interest-to-revenue ratio. Context only: he argues US debt is not a serious problem (2025-05-20), unlike ClearValue."
+    thresholds:
+    - name: "ClearValue's cited figure: $0.22 of every tax dollar (FY2026) - observation, NOT an alert"
+      value: 22
+      unit: '%'
+      not_his: true
+      as_of: '2026-12-17'
+      note: "Shown as context only. Alert level TBD (Q33)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The United States is Headed for a Debt Crisis.srt (ClearValue)"
+      at: 00:07:33
+      en: "So that means that for every dollar of taxes that you pay, $0.22 is going towards paying the government's interest on their debt."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The United States is Headed for a Debt Crisis.srt (ClearValue)"
+      at: 00:06:48
+      en: "the government's going to end fiscal year 2026, paying $1.1 trillion just for interest."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "The U.S. Can’t Afford a Recession — So They’ll Print Trillions.srt (ClearValue)"
+      at: 00:10:14
+      en: "So this year, they're going to spend $1 trillion on interest payments, which is, of course, a lot."
+    - date: '2025-05-20'
+      file: 市场概述2025年5月20日
+      at: 00:26:46
+      zh: 所以美国债务情况 我不觉得很严重
+      en: "So the US debt situation - I don't think it is very serious."
+    - external: true
+      file: FRED FGRECPT, Federal Government Current Receipts (BEA)
+      url: https://fred.stlouisfed.org/series/FGRECPT
+      en: "Billions of dollars, seasonally adjusted annual rate, quarterly. Q3 2026: 6097.0."
+    - external: true
+      file: Finance Canada, Annual Financial Report of the Government of Canada 2025-2026
+      url: https://www.canada.ca/content/dam/fin/publications/afr-rfa/2026/afr-rfa-2025-26-eng.pdf
+      en: "The interest ratio (public debt charges as a percentage of revenues) ... has since increased to 10.2 per cent in 2025-26 (Canadian comparison)."
+    open_questions:
+    - Q33
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

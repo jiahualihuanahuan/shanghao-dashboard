@@ -119,6 +119,13 @@ def yoy_pct_monthly(level: Series) -> Series:
     return out
 
 
+def ratio_same_date(num: Series, den: Series) -> Series:
+    """num / den * 100 for dates present in BOTH series (exact match). Zero or missing denominators are skipped.
+    Used for the federal interest-to-receipts ratio (US fiscal tab, T15)."""
+    d_by = dict(den)
+    return [(d, v / d_by[d] * 100.0) for d, v in num if d_by.get(d)]
+
+
 CORR_WINDOW = 60  # observations (trading days) in the rolling Brent / 10Y correlation
 
 
@@ -240,6 +247,13 @@ DERIVED = {
                             "FRED / BEA (calculated)", ["fred_pce_nom", "fred_pce_real"],
                             lambda s: _spread(yoy_pct_monthly(s.get("fred_pce_nom") or []),
                                               yoy_pct_monthly(s.get("fred_pce_real") or []), lambda n, r: n - r)),
+    # US fiscal & debt service tab (T15, ClearValue Round 2 C2, ClearValue, NOT Shanghao): interest burden.
+    # BEA NIPA federal interest payments as % of federal current receipts, same quarter only (exact date match,
+    # never forward-filled), so a missing quarter cannot pair interest with another quarter's receipts.
+    "fed_interest_to_receipts": ("US federal interest payments as % of federal current receipts (BEA NIPA, quarterly)",
+                                "%", 1, 230, "FRED / BEA (calculated)", ["fred_fed_interest", "fred_fed_receipts"],
+                                lambda s: ratio_same_date(s.get("fred_fed_interest") or [],
+                                                          s.get("fred_fed_receipts") or [])),
 }
 
 
