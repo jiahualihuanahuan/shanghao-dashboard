@@ -60,6 +60,11 @@ SYMBOLS = {
     "yh_copx": ("COPX", "Global X Copper Miners ETF (COPX)", "USD", 2),
     "yh_fcx": ("FCX", "Freeport-McMoRan (FCX, copper/gold miner)", "USD", 2),
     "yh_ivn": ("IVN.TO", "Ivanhoe Mines (IVN.TO, TSX, CAD)", "CAD", 2),
+    # Energy oil-beta & sector rotation tab (T25, Shepherd Not Shanghao).
+    "yh_xeg": ("XEG.TO", "iShares S&P/TSX Capped Energy Index ETF (XEG.TO, Canada, CAD)", "CAD", 2),
+    "yh_xle": ("XLE", "Energy Select Sector SPDR ETF (XLE, US, USD)", "USD", 2),
+    "yh_gld": ("GLD", "SPDR Gold Shares ETF (GLD, USD)", "USD", 2),
+    "yh_spy": ("SPY", "SPDR S&P 500 ETF Trust (SPY, USD)", "USD", 2),
 }
 SERIES = [(sid, f"{lab} [Yahoo, unofficial]", unit, 4, dec, "Yahoo Finance (unofficial)")
           for sid, (_sym, lab, unit, dec) in SYMBOLS.items()]

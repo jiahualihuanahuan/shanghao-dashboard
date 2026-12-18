@@ -27,6 +27,7 @@ topics:
   T22: Oil x CPI danger zone (Not Shanghao)
   T23: US crude days of supply (Not Shanghao)
   T24: Uranium & copper miners (Not Shanghao)
+  T25: Energy positioning & sector rotation (Not Shanghao)
 
 indicators:
   rates_10y:
@@ -199,3 +200,8 @@ indicators:
     name: Uranium & copper miners (Not Shanghao)
     min_hits: 1
     keywords: ["铀矿", "铜矿", "矿股", "\\bCCJ\\b", "\\bFCX\\b", "\\bCOPX\\b", "\\bIVN\\b"]
+  energy_rotation:
+    topic: T25
+    name: Energy positioning & sector rotation (Not Shanghao)
+    min_hits: 1
+    keywords: ["油气", "相对强度", "板块轮动", "净多头", "\\bXEG\\b", "\\bXLE\\b", "\\bbeta\\b"]

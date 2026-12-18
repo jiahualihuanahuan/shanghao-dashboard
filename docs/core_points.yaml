@@ -196,3 +196,12 @@ points:
     logic_zh: "Shepherd Capital Markets（非Shanghao）通过200日均线Z-score（CCJ）衡量矿股超卖程度，对比实物大宗与矿股回撤（U.UN vs CCJ、铜 vs COPX）以检验价格与基本面是否背离，跟踪IVN/铜相对比值，并以个人估算的29–36美元作为FCX估值参考带。"
     dashboard_en: "New tab T24 (Uranium & copper miners, Not Shanghao) uses free Yahoo Finance daily closes (CCJ, U-UN.TO, HG=F, COPX, IVN.TO, FCX) and derived 200DMA Z-score, 52w drawdowns, and IVN/copper ratio. No alerts are set (Q53-Q54)."
     dashboard_zh: "新增T24标签页（铀矿与铜矿股，非Shanghao），采用免费Yahoo日频数据（CCJ、U-UN.TO、HG=F、COPX、IVN.TO、FCX）计算200日线Z-score、52周回撤与IVN/铜比值。不设自动预警（Q53-Q54）。"
+  - id: energy-rotation
+    cards: [cot_cl_mm, energy_oil_beta, rs_xlf_spy, rs_xle_spy, rs_gld_spy]
+    include_other_creator: true
+    title_en: "Energy positioning, oil beta & sector rotation (Shepherd, not Shanghao)"
+    title_zh: "能源持仓、油价Beta与板块轮动（Shepherd，非Shanghao）"
+    logic_en: "Shepherd Capital Markets (Not Shanghao) monitors speculative/CTA net long build-up in crude oil as a volatility amplifier, uses rolling oil beta (setting crude = 1) to stress-test Canadian energy ETF exposure (XEG.TO vs XLE), and tracks sector-to-SPY relative strength (financials, energy, gold) to spot early rotation."
+    logic_zh: "Shepherd Capital Markets（非Shanghao）关注原油投机/CTA净多头堆积对波动率的放大效应，通过设定原油Beta=1来对加拿大油气ETF（XEG.TO）与美国能源（XLE）做压力测试，并用板块ETF÷SPY相对强弱观察金融、能源与黄金轮动。"
+    dashboard_en: "New tab T25 (Energy positioning, oil beta & sector rotation, Not Shanghao) adds free CFTC Disaggregated weekly WTI Managed Money net contracts (cot_cl_mm_net), rolling 60d oil beta of XEG.TO (Canada) and XLE (US) vs WTI, and XLF/SPY, XLE/SPY, GLD/SPY relative-strength ratios. No alerts are set (Q55-Q56)."
+    dashboard_zh: "新增T25标签页（能源持仓、油价Beta与板块轮动，非Shanghao），接入免费CFTC周频WTI原油基金净多头（cot_cl_mm_net）、加拿大XEG.TO与美国XLE对WTI的60日滚动Beta，以及XLF/SPY、XLE/SPY、GLD/SPY相对强弱比值。不设自动预警（Q55-Q56）。"

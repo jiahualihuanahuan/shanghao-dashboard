@@ -220,6 +220,29 @@ def yoy_pct_daily(level: Series) -> Series:
     return out
 
 
+
+def rolling_beta(asset: Series, bench: Series, window: int = CORR_WINDOW) -> Series:
+    """Rolling OLS beta of daily % returns of asset vs bench: cov(ra, rb) / var(rb)."""
+    pts = ffill_align(asset, bench)
+    rets = []
+    for i in range(1, len(pts)):
+        if pts[i - 1][1] and pts[i - 1][2]:
+            ra = pts[i][1] / pts[i - 1][1] - 1.0
+            rb = pts[i][2] / pts[i - 1][2] - 1.0
+            rets.append((pts[i][0], ra, rb))
+    out = []
+    for i in range(window - 1, len(rets)):
+        w = rets[i - window + 1:i + 1]
+        xs = [x[1] for x in w]
+        ys = [x[2] for x in w]
+        mx, my = sum(xs) / window, sum(ys) / window
+        vyy = sum((y - my) ** 2 for y in ys)
+        if vyy > 0:
+            cov = sum((x - mx) * (y - my) for x, y in zip(xs, ys))
+            out.append((w[-1][0], cov / vyy))
+    return out
+
+
 DERIVED = {
     "us10y": ("US 10Y yield (best of live/Treasury)", "%", 3, 4, "Yahoo (unofficial) / US Treasury",
               ["yh_tnx", "ust_10y"], lambda s: pick(s, "yh_tnx", "ust_10y")),
@@ -426,6 +449,25 @@ DERIVED = {
                          "Yahoo (calculated)", ["yh_ivn", "yh_copper"],
                          lambda s: _spread(s.get("yh_ivn") or [], s.get("yh_copper") or [],
                                            lambda ivn, cu: ivn / cu if cu else float("nan"))),
+    # Energy positioning, oil beta & sector rotation tab (T25, Shepherd Not Shanghao).
+    "xeg_oil_beta60": ("Canada Energy ETF (XEG.TO) rolling 60d beta vs WTI crude (CL=F)", "beta", 2, 5,
+                       "Yahoo (calculated)", ["yh_xeg", "yh_wti"],
+                       lambda s: rolling_beta(s.get("yh_xeg") or [], s.get("yh_wti") or [])),
+    "xle_oil_beta60": ("US Energy ETF (XLE) rolling 60d beta vs WTI crude (CL=F)", "beta", 2, 5,
+                       "Yahoo (calculated)", ["yh_xle", "yh_wti"],
+                       lambda s: rolling_beta(s.get("yh_xle") or [], s.get("yh_wti") or [])),
+    "xlf_spy_rs": ("Financials relative strength vs S&P 500 (XLF / SPY)", "x", 4, 4,
+                   "Yahoo (calculated)", ["yh_xlf", "yh_spy"],
+                   lambda s: _spread(s.get("yh_xlf") or [], s.get("yh_spy") or [],
+                                     lambda a, b: a / b if b else float("nan"))),
+    "xle_spy_rs": ("Energy relative strength vs S&P 500 (XLE / SPY)", "x", 4, 4,
+                   "Yahoo (calculated)", ["yh_xle", "yh_spy"],
+                   lambda s: _spread(s.get("yh_xle") or [], s.get("yh_spy") or [],
+                                     lambda a, b: a / b if b else float("nan"))),
+    "gld_spy_rs": ("Gold relative strength vs S&P 500 (GLD / SPY)", "x", 4, 4,
+                   "Yahoo (calculated)", ["yh_gld", "yh_spy"],
+                   lambda s: _spread(s.get("yh_gld") or [], s.get("yh_spy") or [],
+                                     lambda a, b: a / b if b else float("nan"))),
 }
 
 

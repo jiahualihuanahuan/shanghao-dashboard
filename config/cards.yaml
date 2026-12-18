@@ -238,6 +238,14 @@ open_questions:
     question: "Uranium & copper miners tab (T24, second creator / Shepherd Capital Markets, Not Shanghao): should FCX's $29-$36 fair-value range (initial test ~$35, target avg ~$30) or IVN/copper ratio carry any alert? FCX's $29-$36 band is Shepherd's personal valuation estimate from one episode, not an automated rule. Alert TBD."
     status: open
     answer: "Open: alert left TBD (null); Shepherd's $29-$36 band shown as observation only."
+  Q55:
+    question: "Energy positioning & oil beta (new, T25, second creator / Shepherd Capital Markets, Not Shanghao): what alert levels, if any, should apply to WTI Managed Money net contracts (CFTC Disaggregated weekly) or rolling 60d oil beta of XEG.TO (Canada) and XLE (US) vs WTI? Shepherd cites ~170k-228k CTA contracts and XEG oil beta ~1.4 as descriptive context for portfolio stress-testing, not trading triggers. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null)."
+  Q56:
+    question: "Sector relative strength vs S&P 500 (T25, second creator / Shepherd Capital Markets, Not Shanghao: XLF/SPY, XLE/SPY, GLD/SPY): should 60-day / 200-day moving-average crossovers be plotted or alerted on these ratios? Shepherd uses relative strength qualitatively to spot sector rotation without numeric cut-offs. XLF/SPY and XLE/SPY are US sectors, not Canadian. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null)."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -3926,6 +3934,116 @@ cards:
       en: "Estimates FCX's reasonable valuation range at roughly $29-$36, with ~$30 or below leaning cheaper."
     open_questions:
     - Q54
+  cot_cl_mm:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m4-energy-rotation
+    attribution: "Not Shanghao: WTI crude Managed Money positioning comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv)."
+    measures: "CFTC Disaggregated Futures weekly Managed Money net position (Long minus Short, contracts) for NYMEX WTI-Physical crude oil (f_disagg.txt, free, no API key)."
+    how_to_read: "Second creator (Not Shanghao) watches speculative/CTA net long build-up in crude oil as a volatility amplifier during oil spikes. Free CFTC Managed Money is the closest public weekly proxy to bank CTA contract estimates."
+    his_view: "Shepherd framework only; Shanghao's positioning focus is equity/FX CTA flows (see T4)."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: ct
+    citations:
+    - external: true
+      other_creator: true
+      file: "通过经济市场结构与CTA的作用看现在的能源市场.srt"
+      at: 00:01:06
+      zh: 我们看到的这个CTA 他的这个净多头合约数是升到了22万8千左右
+      en: "Notes CTA crude-oil net long contracts climbed to ~228,000, amplifying price swings."
+    - date: '2026-09-08'
+      file: 市场概述2026年9月8日
+      at: 00:03:26
+      zh: 通胀三部分那个service 然后房租然后输入性的产品
+      en: "Shanghao context only: tracks oil primarily through inflation/rates rather than NYMEX COT."
+    open_questions:
+    - Q55
+  energy_oil_beta:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m4-energy-rotation
+    attribution: "Not Shanghao: energy oil-beta stress-testing comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). XEG.TO is Canadian energy (TSX CAD); XLE is US energy (USD)."
+    measures: "Rolling 60-trading-day OLS beta of daily % returns of XEG.TO (Canada energy) and XLE (US energy) against WTI crude futures (CL=F), derived from Yahoo Finance."
+    how_to_read: "Second creator (Not Shanghao) sets oil beta = 1 and measures each energy ETF's beta to oil (citing XEG ~1.4) to stress-test how much his Canadian oil & gas portfolio drops if crude falls 10%."
+    his_view: "Shepherd portfolio stress-test framework; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: beta
+    citations:
+    - external: true
+      other_creator: true
+      file: "能源需求 vs 委内瑞拉增产： 我的加拿大油气组合压力测试.srt"
+      at: 00:16:39
+      zh: 如果我们把oil的beta设置成1的话 再去衡量自己的这个投资账户有多大的一个曝光
+      en: "Sets oil's beta to 1 to measure portfolio exposure and stress-test oil drawdowns."
+    open_questions:
+    - Q55
+  rs_xlf_spy:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m4-energy-rotation
+    attribution: "Not Shanghao: sector relative strength comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US equities, not Canadian."
+    measures: "XLF / SPY daily close ratio (derived from Yahoo Finance). US financials vs S&P 500."
+    how_to_read: "Rising ratio means US financials are outperforming the S&P 500; Shepherd tracks sector/SPY ratios to detect early rotation."
+    his_view: "Shepherd relative-strength framework (contrast with Shanghao's fundamental/regulatory caution on US banks on T21)."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: x
+    citations:
+    - external: true
+      other_creator: true
+      file: "金融，能源，黄金同时转强：用相对强度提前看出板块轮动.srt"
+      at: 00:09:47
+      zh: 首先就是这个金融的板块 这边看的是相对强度 你拿金融板块的ETF 除以大盘的ETF
+      en: "Computes financials relative strength by dividing the financials ETF by the broad-market ETF."
+    open_questions:
+    - Q56
+  rs_xle_spy:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m4-energy-rotation
+    attribution: "Not Shanghao: sector relative strength comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US equities, not Canadian."
+    measures: "XLE / SPY daily close ratio (derived from Yahoo Finance). US energy vs S&P 500."
+    how_to_read: "Rising ratio means US energy is outperforming the S&P 500; part of Shepherd's financials/energy/gold rotation triad."
+    his_view: "Shepherd relative-strength framework; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: x
+    citations:
+    - external: true
+      other_creator: true
+      file: "金融，能源，黄金同时转强：用相对强度提前看出板块轮动.srt"
+      at: 00:09:47
+      zh: 这边看的是相对强度 你拿板块的ETF 除以大盘的ETF 就能得到这个相对强度的比例
+      en: "Dividing a sector ETF by the broad-market ETF tracks sector rotation."
+    open_questions:
+    - Q56
+  rs_gld_spy:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m4-energy-rotation
+    attribution: "Not Shanghao: gold relative strength comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv)."
+    measures: "GLD / SPY daily close ratio (derived from Yahoo Finance). Gold ETF vs S&P 500."
+    how_to_read: "Rising ratio means gold is outperforming US equities; complements the Gold tab (T11) with an equity-relative view."
+    his_view: "Shepherd relative-strength framework; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: x
+    citations:
+    - external: true
+      other_creator: true
+      file: "金融，能源，黄金同时转强：用相对强度提前看出板块轮动.srt"
+      at: 00:09:47
+      zh: 这边看的是相对强度 你拿板块的ETF 除以大盘的ETF 就能得到这个相对强度的比例
+      en: "Tracks gold's relative strength against the broad equity market."
+    open_questions:
+    - Q56
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv
