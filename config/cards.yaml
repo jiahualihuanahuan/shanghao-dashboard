@@ -122,7 +122,7 @@ open_questions:
     status: open
     answer: "Open: alert left TBD (null)."
   Q26:
-    question: "Stocks vs bonds tab (new, T13, ClearValue · Not Shanghao, daily pick 2026-12-17): should the rolling stock-bond correlation have an alert, and at what level? Zero is only the sign boundary between 'bonds hedge stocks' and 'stocks and bonds move together' (BIS, Fed); no source gives an alert cut-off. Also: keep the 60-day window used by the other correlation cards, or move to the Fed's 1-year (252-day) window? The 1-year window needs about 2 years of daily data, but the Yahoo adapter fetches only 1 year. Card alert is TBD."
+    question: "Stocks vs bonds tab (new, T13, ClearValue · Not Shanghao, daily pick 2026-12-17): should the rolling stock-bond correlation have an alert, and at what level? Zero is only the sign boundary between 'bonds hedge stocks' and 'stocks and bonds move together' (BIS, Fed); no source gives an alert cut-off. Also: keep the 60-day window used by the other correlation cards, or move to the Fed's 1-year (252-day) window? The 1-year window needs about 2 years of daily data, and the Yahoo adapter now fetches about 2 years (range=2y since 2026-12-18). Card alert is TBD."
     status: open
     answer: "Open: no alert; zero shown as a reference marker only; 60-day window kept for consistency."
   Q27:
@@ -170,7 +170,7 @@ open_questions:
     status: open
     answer: "Open: averages shown only as cited observations."
   Q38:
-    question: "Midterm-year S&P 500 pattern tab (T17): Yahoo ^GSPC returns about 1 year of daily closes, so the YTD series cannot show earlier midterm years and can lose the previous year-end close in the last days of December. Add a longer free daily history (e.g. a stored history or another source) so past midterm years can be compared on the chart?"
+    question: "Midterm-year S&P 500 pattern tab (T17): Yahoo ^GSPC returns about 2 years of daily closes (range=2y since 2026-12-18), so the YTD series still cannot show earlier midterm years; with 2 years the previous year-end close no longer drops out in the last days of December. Add a longer free daily history (e.g. a stored history or another source) so past midterm years can be compared on the chart?"
     status: open
     answer: "Open: current-year path only."
   Q39:
@@ -186,7 +186,7 @@ open_questions:
     status: open
     answer: "Open: Brent used; no alert."
   Q42:
-    question: "Silver & oil hedges tab (T18): keep the 60-day correlation window (same as the stock-bond and oil-rates cards) or add a longer 120-day / 1-year window? Yahoo returns about 1 year, so a 250-day window gives only a few points. Also add CAD/USD-adjusted silver and oil series for a Canadian investor?"
+    question: "Silver & oil hedges tab (T18): keep the 60-day correlation window (same as the stock-bond and oil-rates cards) or add a longer 120-day / 1-year window? Yahoo returns about 2 years (range=2y since 2026-12-18), so a 250-day window gives about a year of points. Also add CAD/USD-adjusted silver and oil series for a Canadian investor?"
     status: open
     answer: "Open: 60-day window; USD series only."
   Q43:
@@ -194,7 +194,7 @@ open_questions:
     status: open
     answer: "Open: alert left TBD (null); his 0.07 and 0.17 are listed as observations only."
   Q44:
-    question: "Gold miners/gold ratio construction: keep GDX / gold futures (GC=F, price only, 1 year of history from Yahoo), or switch to GDX / GLD with dividends reinvested (the form used by long-run studies, e.g. YX Insights, indexed to 100 in 2006), and/or fetch longer history so a multi-year average can be shown? Also: since Sept 2025 the GDX index includes silver producers and royalty companies, which dilutes the pure gold-miner signal. OK to keep GDX / GC=F for now?"
+    question: "Gold miners/gold ratio construction: keep GDX / gold futures (GC=F, price only, about 2 years of history from Yahoo since 2026-12-18), or switch to GDX / GLD with dividends reinvested (the form used by long-run studies, e.g. YX Insights, indexed to 100 in 2006), and/or fetch longer history so a multi-year average can be shown? Also: since Sept 2025 the GDX index includes silver producers and royalty companies, which dilutes the pure gold-miner signal. OK to keep GDX / GC=F for now?"
     status: open
     answer: "Open."
 
@@ -2016,7 +2016,7 @@ cards:
     - name: "His 38-year average on his chart (about 0.17; observation, different instrument scale, not a rule)"
       value: null
       unit: x
-      note: "Observation only, same scale caveat. The Yahoo adapter fetches 1 year, so no long-run average is computed."
+      note: "Observation only, same scale caveat. The Yahoo adapter fetches about 2 years, so no long-run average is computed."
     - name: Alert level TBD (no sourced cut-off; his levels are chart readings on another scale)
       value: null
       unit: x
@@ -2890,7 +2890,7 @@ cards:
     new_card: true
     added_in: clearvalue-round-4-c5
     attribution: "ClearValue · Not Shanghao: Midterm-year S&P 500 pattern (ClearValue Round 4, C5) comes from the ClearValue channel (English personal-finance and investing videos, Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4). US equity seasonality / US midterm-cycle data. Shanghao's remarks on 2026 as a midterm year are cited below as context only."
-    measures: "S&P 500 index level (Yahoo Finance ^GSPC, unofficial), daily closes, about 1 year of history. Context for the YTD and drawdown cards. Latest close: 6,974.08 on 2026-12-16."
+    measures: "S&P 500 index level (Yahoo Finance ^GSPC, unofficial), daily closes, about 2 years of history. Context for the YTD and drawdown cards. Latest close: 6,974.08 on 2026-12-16."
     how_to_read: "ClearValue (Not Shanghao) places 2026 as the midterm-election year (election 2026-11-03), 2027 as the pre-election year and 2028 as the presidential-election year. The index level itself says nothing about the cycle; read it together with the YTD return and the drawdown from the year's peak. US equity seasonality: Canadian investors who hold US equities (for example through S&P 500 ETFs) are still exposed to US market cycles, while Canadian federal elections do not follow the US fixed 4-year presidential calendar. The pattern is a historical average over a small number of 4-year cycles, not a timing signal."
     his_view: "Shanghao does not discuss the US midterm-year pattern as a rule. Context only (2026-01-20): he expects 2026, a midterm-election year, to be a year of rising with volatility, a 'volatile bull market', and says that apart from some midterm-election volatility he expects the US to outperform again."
     thresholds:
@@ -2917,7 +2917,7 @@ cards:
     - external: true
       file: Yahoo Finance chart endpoint, ^GSPC daily closes (unofficial)
       url: https://finance.yahoo.com/quote/%5EGSPC/history/
-      en: "S&P 500 daily closes, about 1 year of history, no API key. Latest close 2026-12-16: 6,974.08; previous year-end close 2025-12-31: 6,845.50."
+      en: "S&P 500 daily closes, about 2 years of history, no API key. Latest close 2026-12-16: 6,974.08; previous year-end close 2025-12-31: 6,845.50."
     open_questions:
     - Q38
   spx_midterm_ytd:
@@ -2925,7 +2925,7 @@ cards:
     new_card: true
     added_in: clearvalue-round-4-c5
     attribution: "ClearValue · Not Shanghao: Midterm-year S&P 500 pattern (ClearValue Round 4, C5). US equity seasonality / US midterm-cycle data."
-    measures: "S&P 500 calendar-year YTD return %, derived from Yahoo ^GSPC daily closes: (latest close / last close of the previous calendar year - 1) x 100. Price return, no dividends. Latest: about +1.9% on 2026-12-16 (6,974.08 vs 6,845.50 on 2025-12-31). History limit: Yahoo returns about 1 year, so in the last days of December the previous year-end close can drop out of the window; the series is then empty rather than guessed."
+    measures: "S&P 500 calendar-year YTD return %, derived from Yahoo ^GSPC daily closes: (latest close / last close of the previous calendar year - 1) x 100. Price return, no dividends. Latest: about +1.9% on 2026-12-16 (6,974.08 vs 6,845.50 on 2025-12-31). History limit: Yahoo returns about 2 years (since 2026-12-18), so the previous year-end close stays in the window through December; if it were ever missing, the series would be empty rather than guessed. The chart shows the last 365 days."
     how_to_read: "ClearValue (Not Shanghao): over the past 98 years the midterm year was historically the worst-performing year of the presidential cycle - average return 7.1%, median 5%, and positive only 58.3% of the time vs 73.5% for any year; the pre-election year (2027) was the best (average 17.8%, median 22.5%, positive 91.7%). In a second video he says that since 1950 the S&P 500 was higher 12 months after the midterms 19 out of 19 times, averaging +15.4% vs a 9.7% average annual return (no dividends), but 84% of the time over all of US market history. He himself warns: past performance does not guarantee future results, the sample is about 24 four-year cycles, and black-swan events override the cycle. Industry sources agree on direction: Capital Group finds an average 4.7% S&P 500 price return in midterm years since 1931 vs 9.5% in other years, and an average 15.1% one-year return after midterms since 1950; LPL says midterm years averaged roughly five percentage points less than the other three years. US equity seasonality: Canadian investors holding US equities via S&P 500 ETFs are still exposed to US market cycles, while Canadian federal elections do not follow the US 4-year calendar. Compare the live YTD path with these averages; do not use them as a forecast."
     his_view: "Shanghao does not discuss midterm-year return statistics. Context only: see the S&P 500 level card for his 2026-01-20 remarks on a volatile midterm year."
     thresholds:
@@ -2991,7 +2991,7 @@ cards:
     new_card: true
     added_in: clearvalue-round-4-c5
     attribution: "ClearValue · Not Shanghao: Midterm-year S&P 500 pattern (ClearValue Round 4, C5). US equity seasonality / US midterm-cycle data."
-    measures: "S&P 500 drawdown % from its running peak within the calendar year, derived from Yahoo ^GSPC daily closes: (close / highest close since the previous year-end close - 1) x 100; always 0 or negative. This is the current pullback from the year's peak, not the 52-week drawdown shown elsewhere. Latest: about -10.8% on 2026-12-16 (peak 7,818.93 on 2026-10-06); deepest this year about -11.8% on 2026-12-15. Same 1-year history limit as the YTD card."
+    measures: "S&P 500 drawdown % from its running peak within the calendar year, derived from Yahoo ^GSPC daily closes: (close / highest close since the previous year-end close - 1) x 100; always 0 or negative. This is the current pullback from the year's peak, not the 52-week drawdown shown elsewhere. Latest: about -10.8% on 2026-12-16 (peak 7,818.93 on 2026-10-06); deepest this year about -11.8% on 2026-12-15. Same 2-year history limit as the YTD card."
     how_to_read: "ClearValue (Not Shanghao) frames the midterm year as the weakest year of the cycle and the 12 months after the midterms as strong, but his videos do not give an intra-year drawdown figure. Industry sources do: Oppenheimer says that of the four years in a presidential cycle, midterm years have historically produced the largest average intra-year decline for the S&P 500, roughly 16% peak-to-trough since World War II, and that a double-digit decline at some point during a midterm year has historically been the norm; it adds that these lows are identified only in hindsight and that the figures are averages from roughly two dozen cycles (it notes 2026 has not followed the pattern particularly well so far). Capital Group finds higher volatility in midterm years (median ~16% vs 13% in other years since 1970). The ~16% figure is a historical average, not an alert. US equity seasonality: Canadian investors holding US equities via S&P 500 ETFs are still exposed to US market cycles."
     his_view: "Shanghao does not discuss midterm-year drawdowns. Context only (2026-01-20): in a volatile bull market he talks about hedging against a 15-20% index decline, a general risk remark, not a midterm statistic."
     thresholds:
@@ -3033,7 +3033,7 @@ cards:
     new_card: true
     added_in: clearvalue-round-5-c6
     attribution: "ClearValue · Not Shanghao: Silver & oil as crash / inflation hedges (ClearValue Round 5, C6) comes from the ClearValue channel (English personal-finance and investing videos, Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4). Commodity prices are global and USD-denominated. Shanghao's remarks on silver are cited below as context only."
-    measures: "Front-month COMEX silver futures (Yahoo SI=F, unofficial, delayed), USD per troy ounce, about 1 year of daily closes. T11 (Gold & real rates) shows gold and the gold/silver ratio but no standalone silver price. Latest close: 41.38 on 2026-12-16 (43.49 intraday on 2026-12-17)."
+    measures: "Front-month COMEX silver futures (Yahoo SI=F, unofficial, delayed), USD per troy ounce, about 2 years of daily closes. T11 (Gold & real rates) shows gold and the gold/silver ratio but no standalone silver price. Latest close: 41.38 on 2026-12-16 (43.49 intraday on 2026-12-17)."
     how_to_read: "ClearValue (Not Shanghao) buys silver because demand exceeds supply (Silver Institute data, deficits in 2021-2025), because 'silver protects you from inflation', and because he sees it as undervalued on the gold/silver ratio (about 100 at the time of his video, vs a usual 40-80 range). He warns that silver generally follows gold and that in a stock-market crash silver will most likely fall at first, as investors sell what they can to meet margin calls. So the silver price alone does not say whether silver is hedging: read it with the silver-vs-S&P 500 correlation card. Industry view: the World Gold Council (Mar 2026) calls silver a 'hybrid - part precious metal and part industrial metal', with higher volatility and greater equity sensitivity during drawdowns than gold; the Silver Institute says the market is on track for a sixth straight annual deficit in 2026. Canadian investor: SI=F is priced in USD, so the CAD value also moves with CAD/USD; futures are a delayed, unofficial feed and roll between contracts."
     his_view: "Context only, not about hedging: on 2026-02-03 Shanghao explained the gold and silver surge and crash by a physical squeeze after US tariff threats, ETF buying and later CME margin hikes, and said silver has real industrial demand (solar), while gold's real demand is more from central banks."
     thresholds:
@@ -3098,7 +3098,7 @@ cards:
     - external: true
       file: Yahoo Finance chart endpoint, SI=F daily closes (unofficial)
       url: https://finance.yahoo.com/quote/SI%3DF/history/
-      en: "COMEX silver front-month futures, daily closes, about 1 year of history, no API key. Close 2026-12-16: 41.38 USD/oz."
+      en: "COMEX silver front-month futures, daily closes, about 2 years of history, no API key. Close 2026-12-16: 41.38 USD/oz."
     open_questions:
     - Q40
     - Q42
@@ -3135,7 +3135,7 @@ cards:
     - external: true
       file: Yahoo Finance chart endpoint, GC=F and BZ=F daily closes (unofficial)
       url: https://finance.yahoo.com/quote/BZ%3DF/history/
-      en: "Gold and Brent front-month futures, daily closes, about 1 year, no API key. 2026-12-16: gold 3,638.8 USD/oz, Brent 86.18 USD/bbl, ratio about 42.2."
+      en: "Gold and Brent front-month futures, daily closes, about 2 years, no API key. 2026-12-16: gold 3,638.8 USD/oz, Brent 86.18 USD/bbl, ratio about 42.2."
     open_questions:
     - Q41
     - Q42

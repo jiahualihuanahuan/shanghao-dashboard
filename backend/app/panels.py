@@ -232,7 +232,7 @@ PANELS = [
           note="Shanghao S4 (Hong Kong & China ADRs). Yahoo unofficial daily close. No alert (Q47)."),
         C("hk_tech", "Hang Seng TECH ETF (3033.HK) / 恒生科技ETF（3033.HK）",
           ["yh_hstech"], "HKD", indicator="cn_equities", days=365,
-          note="CSOP Hang Seng TECH ETF (3033.HK) used as free 1y daily proxy because HSTECH.HK returns only 1 point on Yahoo. No alert (Q47)."),
+          note="CSOP Hang Seng TECH ETF (3033.HK) used as free daily proxy (Yahoo range=2y) because HSTECH.HK returns only 1 point on Yahoo. No alert (Q47)."),
         C("cn_kweb", "China Internet ADRs ETF (KWEB) / 中概互联网ETF（KWEB）",
           ["yh_kweb"], "USD", indicator="cn_equities", days=365,
           note="US-listed China internet / ADR benchmark. Shanghao tracks cross-border capital rotation between US equities and China ADRs. No alert (Q47)."),

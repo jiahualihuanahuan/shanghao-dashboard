@@ -1,6 +1,6 @@
 """Yahoo Finance chart endpoint (UNOFFICIAL, undocumented; can change or rate-limit at any time).
 
-One request per symbol, 1y of daily closes; the latest bar is replaced by the delayed live price."""
+One request per symbol, 2y of daily closes (range=2y since 2026-12-18); the latest bar is replaced by the delayed live price."""
 from __future__ import annotations
 import json
 import time

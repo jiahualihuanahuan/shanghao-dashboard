@@ -405,10 +405,10 @@ DERIVED = {
                             lambda s: _spread(s.get("fred_mortgage30") or [], s.get("fred_dgs10") or [],
                                               lambda m, y: m - y)),
     # Midterm-year S&P 500 pattern tab (T17, ClearValue Round 4 C5, ClearValue, NOT Shanghao).
-    # Built on the existing Yahoo ^GSPC series (~1y of daily closes, no API key). FRED SP500 needs a key and its
-    # licence keeps only ~10 years, so Yahoo is used. Limitation: with ~1y of history the previous year-end close
-    # is in the window until late December; in the last days of December it can drop out, and then these series
-    # are empty until the new year (never guessed).
+    # Built on the existing Yahoo ^GSPC series (~2y of daily closes since 2026-12-18, no API key). FRED SP500 needs a key and its
+    # licence keeps only ~10 years, so Yahoo is used. With ~2y of history the previous year-end close stays in the
+    # window all year, and the previous calendar year's YTD is covered too. If a year's base were ever missing,
+    # that year is skipped rather than guessed. Charts show the last 365 days.
     "spx_ytd_pct": ("S&P 500 calendar-year YTD return % (vs previous year-end close)", "%", 2, 4,
                     "Yahoo (unofficial, calculated)", ["yh_spx"], lambda s: ytd_pct(s.get("yh_spx") or [])),
     "spx_ytd_drawdown_pct": ("S&P 500 drawdown % from calendar-year (YTD) running peak", "%", 2, 4,
