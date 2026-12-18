@@ -46,3 +46,34 @@ def test_gold_metals_word_boundary_does_not_match_inside_words():
 def test_gold_metals_keywords_have_no_control_characters():
     for k in _indicators()["gold_metals"]["keywords"]:
         assert not any(ord(c) < 32 for c in k), repr(k)
+
+
+def test_no_indicator_keyword_contains_control_characters():
+    """Every keyword of every indicator must load without backspace or other control characters."""
+    bad = []
+    for name, ind in _indicators().items():
+        for k in ind.get("keywords", []):
+            if any(ord(c) < 32 for c in k):
+                bad.append((name, repr(k)))
+    assert not bad, bad
+
+
+import pytest
+
+
+@pytest.mark.parametrize(
+    "indicator,keyword,text,inside_word",
+    [
+        ("funding", "\\bTGA\\b", "The TGA balance rose", "XTGAX"),
+        ("funding", "\\bQE\\b", "The Fed restarted QE", "QED"),
+        ("funding", "\\bQT\\b", "QT continues this month", "QTX"),
+        ("power_supply", "\\bGW\\b", "added 5 GW of capacity", "GWX"),
+    ],
+)
+def test_acronym_keywords_match_as_whole_words(indicator, keyword, text, inside_word):
+    kw = _indicators()[indicator]["keywords"]
+    assert keyword in kw
+    rx = re.compile(keyword, re.I)
+    assert rx.search(text)
+    assert not rx.search(inside_word)
+    assert _matches(kw, text)
