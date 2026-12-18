@@ -42,7 +42,7 @@ indicators:
     title: Funding & liquidity plumbing (SOFR, repo, TGA, balance sheet)
     topic: T1
     min_hits: 1
-    keywords: ["SOFR", "repo", "\bTGA\b", "缩表", "扩表", "\bQE\b", "\bQT\b", "准备金", "reserve", "资金面", "缺钱", "流动性紧", "FCI", "流动性(紧缩|匮乏|冲击|shock|不足)", "eSLR|ESLR"]
+    keywords: ["SOFR", "repo", "\\bTGA\\b", "缩表", "扩表", "\\bQE\\b", "\\bQT\\b", "准备金", "reserve", "资金面", "缺钱", "流动性紧", "FCI", "流动性(紧缩|匮乏|冲击|shock|不足)", "eSLR|ESLR"]
   credit_spreads:
     title: Credit spreads (HY, CCC, IG), CDS
     topic: T2
@@ -97,7 +97,7 @@ indicators:
     title: Power, permitting and supply bottlenecks
     topic: T6
     min_hits: 1
-    keywords: ["电力", "审批", "\bGW\b", "并网", "电网", "供应瓶颈", "turbine", "燃气轮机"]
+    keywords: ["电力", "审批", "\\bGW\\b", "并网", "电网", "供应瓶颈", "turbine", "燃气轮机"]
   tariffs:
     title: Tariffs and trade
     topic: T7
@@ -124,10 +124,10 @@ indicators:
     min_hits: 1
     keywords: ["crypto", "比特币", "bitcoin", "\\bBTC\\b", "稳定币", "stablecoin", "加密"]
   gold_metals:
-    title: Gold, silver, real yields, central-bank gold buying
+    title: Gold, silver, gold miners, real yields, central-bank gold buying
     topic: T11
     min_hits: 1
-    keywords: ["黄金", "白银", "金银比", "实际利率", "央行购金", "\\bgold\\b", "\\bsilver\\b", "real yield", "TIPS"]
+    keywords: ["黄金", "白银", "金银比", "实际利率", "央行购金", "金矿", "\\bgold\\b", "\\bsilver\\b", "real yield", "TIPS"]
   europe_france:
     title: Europe, France, euro-area sovereign spreads
     topic: T12

@@ -103,6 +103,11 @@ PANELS = [
           note="Tests whether the textbook inverse link still holds (it weakened after 2022). No alert."),
         C("gs_ratio", "Gold / silver ratio / 金银比", ["gold_silver_ratio"], "x", indicator="gold_metals", days=365,
           note="Second creator's pair-trade gauge (Not Shanghao): his chart top ~100, mean ~70."),
+        C("gdx", "Gold miners ETF (GDX) / 金矿股ETF（GDX）", ["yh_gdx"], "USD", indicator="gold_metals", days=365,
+          note="Added 2026-12-18 (daily concept pick): the miner leg of the ratio below (second creator, Not Shanghao)."),
+        C("gdx_gold", "Gold miners / gold ratio (GDX / gold futures) / 金矿股与黄金比值（GDX÷黄金期货）", ["gdx_gold_ratio"],
+          "x", indicator="gold_metals", days=365,
+          note="Daily concept pick 2026-12-18, second creator (Not Shanghao). Rising = miners outperforming gold. The level depends on the instruments (about 0.02 here vs about 0.07 on his chart), so compare direction, not level. Alert TBD (Q43)."),
     ]),
     dict(id="europe", title="Europe & France spread / 欧洲与法德利差", topic="T12", charts=[
         C("fr10y", "France 10Y yield, monthly average (needs FRED key) / 法国10年期国债收益率（月均）", ["fred_fr10y"], "%",

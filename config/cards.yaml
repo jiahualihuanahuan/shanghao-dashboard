@@ -18,7 +18,7 @@
 #
 # Built from the 91 Whisper transcripts in Jenny's Drive folder 1kUKzfhgm06mk0o_RO0uS9U9zjHJMOT5c (episodes
 # 2024-05-28 .. 2026-12-08). Transcripts themselves are NOT in this repo. ASR can garble finance terms.
-as_of: '2026-12-17'
+as_of: '2026-12-18'
 transcripts: 91 episodes, Drive folder 1kUKzfhgm06mk0o_RO0uS9U9zjHJMOT5c; latest episode 2026-12-08
 open_questions:
   Q1:
@@ -189,6 +189,15 @@ open_questions:
     question: "Silver & oil hedges tab (T18): keep the 60-day correlation window (same as the stock-bond and oil-rates cards) or add a longer 120-day / 1-year window? Yahoo returns about 1 year, so a 250-day window gives only a few points. Also add CAD/USD-adjusted silver and oil series for a Canadian investor?"
     status: open
     answer: "Open: 60-day window; USD series only."
+  Q43:
+    question: "Gold miners/gold ratio (supplement to the Gold tab T11, second creator / Shepherd Capital Markets, Not Shanghao, daily pick 2026-12-18): should it have an alert, and at what level? He gives no rule: his ~0.07 (then) and ~0.17 (38-year average) are readings of his own chart, and that chart uses a different instrument mix from GDX / GC=F (about 0.021 now), so his numbers cannot be used as levels here. No industry source gives a cut-off. Card alert is TBD."
+    status: open
+    answer: "Open: alert left TBD (null); his 0.07 and 0.17 are listed as observations only."
+  Q44:
+    question: "Gold miners/gold ratio construction: keep GDX / gold futures (GC=F, price only, 1 year of history from Yahoo), or switch to GDX / GLD with dividends reinvested (the form used by long-run studies, e.g. YX Insights, indexed to 100 in 2006), and/or fetch longer history so a multi-year average can be shown? Also: since Sept 2025 the GDX index includes silver producers and royalty companies, which dilutes the pure gold-miner signal. OK to keep GDX / GC=F for now?"
+    status: open
+    answer: "Open."
+
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -1894,6 +1903,89 @@ cards:
       en: "Since the mid-1970s one ounce of gold bought from 17 to 123 ounces of silver; the ratio rose to as high as 124 after 2011 and snapped back to 64 in 2020; gold-silver daily moves correlate about +0.8 since 2004 and silver is the higher-beta metal."
     open_questions:
     - Q24
+  gdx:
+    coverage: not_covered
+    new_card: true
+    added_in: daily-concept-pick-2026-12-18
+    attribution: "Context card for the gold-miners/gold ratio added on 2026-12-18. The concept is from the second creator (Shepherd Capital Markets, Not Shanghao), video 'one video on the data logic behind long-term bullish and short-term bearish gold'. Shanghao does not discuss gold miners."
+    measures: "VanEck Gold Miners ETF (GDX, Yahoo, unofficial, delayed), USD per share, price only (no dividends). GDX holds 50+ of the largest gold miners; since Sept 2025 its index also includes silver producers and royalty companies."
+    how_to_read: "Miners are a leveraged play on gold: their costs are largely fixed, so profit per ounce (gold price minus cost) moves by a larger percentage than gold itself. VanEck describes GDX as historically giving high-beta exposure to gold. The leverage cuts both ways: over Aug 25 to Nov 25, 2026, GDX fell about 30% while the LBMA gold price fell about 25% (Canadian Mining Report). Read it together with the gold card and the ratio below."
+    his_view: "Not discussed by Shanghao. The second creator (Not Shanghao) says GDX rose a lot in the gold rally while GDXJ (smaller miners) rose less, because the large miners control most known resources. His bull case is margin expansion: costs (AISC) rose much less than the gold price, so miner margins improved."
+    direction: "Follows gold with amplification in both directions; not a standalone buy/sell signal."
+    thresholds:
+    - name: No level - context chart
+      value: null
+      unit: USD
+    citations:
+    - external: true
+      other_creator: true
+      file: 一个视频揭秘黄金长期看涨与短期看跌的底层数据逻辑
+      at: 00:12:12
+      zh: 这也是为什么我们在这一次黄金上涨的时候看GDX涨的这么多然后GDXJ这些小市值的黄金股涨的反而没有那么多的一个原因
+      en: That is one reason why, in this gold rally, we saw GDX rise so much while GDXJ, the small-cap gold miners, rose less.
+    - external: true
+      file: VanEck, GDX Gold Miners ETF fund page
+      url: https://www.vaneck.com/us/en/investments/gold-miners-etf-gdx/
+      en: "High beta exposure to gold prices: gold miners have historically provided leveraged exposure to gold prices (source: Morningstar)."
+    - external: true
+      file: Canadian Mining Report, Gold Miners vs Gold Price - Why GDX and GDXJ Swing Harder (Nov 2026)
+      url: https://www.canadianminingreport.com/blog/should-you-be-surprised-that-gold-miners-fell-harder-than-gold-operating-leverage-explained
+      en: "GDX fell 30.0% from its Aug 25, 2026 close to Nov 25, while the LBMA gold price fell 24.9%; fixed mine costs and operating leverage explain why miners swing harder than bullion."
+  gdx_gold:
+    coverage: not_covered
+    new_card: true
+    added_in: daily-concept-pick-2026-12-18
+    attribution: "Not Shanghao's gauge: from the second creator (Shepherd Capital Markets, Not Shanghao), who shows 'gold miners divided by gold' with a 38-year average. Shanghao does not discuss gold miners."
+    measures: "GDX price divided by the front-month gold futures price (Yahoo GDX / GC=F, unofficial), on GDX trading dates. Rising = miners outperforming gold. LEVEL CAVEAT: the number depends on which miner and gold instruments are used. Here it is about 0.021 (2026-12-17: GDX 77.26 / gold 3,734.6). The creator's chart read about 0.07 with a 38-year mean of about 0.17, and a GDX/GLD total-return ratio indexed to 100 is another common form. So compare the direction and the change over time, never the level against his numbers."
+    how_to_read: "Operating leverage: with costs largely fixed, miner profits rise faster than gold in a rally, so miners tend to beat gold when gold rises and lag it when gold falls. In practice the effect is uneven. Over 2006-2026 GDX trailed gold overall (GLD about 8.3%/yr vs GDX about 4.6%/yr, YX Insights), and miners beat gold in only 3 of the 10 years 2016-2025, because costs, share issuance and mine depletion erode the leverage. Zeal/MINING.COM notes major gold stocks normally amplify material gold moves by 2x to 3x. Use the ratio to see whether miners are confirming a gold move, not as a valuation rule."
+    his_view: "Not discussed by Shanghao. The second creator (Not Shanghao) says the miners/gold ratio was about 0.07, far below its 38-year average of about 0.17, so it would have to at least double to get back to average; he reads that as room for gold miners to rise, with drawdowns along the way. He also cites miner margins (about 25.8% vs about 13.7% for the S&P 500) and low leverage. His 0.07 and 0.17 are readings of his own chart, not rules, and are on a different scale from this card."
+    direction: "Rising = miners outperforming gold (his long-term bullish reading for miners); falling = miners lagging gold. Descriptive, not a trade signal."
+    thresholds:
+    - name: "Level he observed on his chart (about 0.07; observation, different instrument scale, not a rule)"
+      value: null
+      unit: x
+      note: "Shown as an observation only: his chart's scale differs from GDX / GC=F, so 0.07 is not plotted as a level here."
+    - name: "His 38-year average on his chart (about 0.17; observation, different instrument scale, not a rule)"
+      value: null
+      unit: x
+      note: "Observation only, same scale caveat. The Yahoo adapter fetches 1 year, so no long-run average is computed."
+    - name: Alert level TBD (no sourced cut-off; his levels are chart readings on another scale)
+      value: null
+      unit: x
+    citations:
+    - external: true
+      other_creator: true
+      file: 一个视频揭秘黄金长期看涨与短期看跌的底层数据逻辑
+      at: 00:13:51
+      zh: 它的黄色的橘色的曲线代表的就是黄金股除以黄金的比例……然后这个紫色的线它是一个38年的这样的一个平均
+      en: The orange curve is the ratio of gold miners divided by gold... and the purple line is a 38-year average.
+    - external: true
+      other_creator: true
+      file: 一个视频揭秘黄金长期看涨与短期看跌的底层数据逻辑
+      at: 00:14:18
+      zh: 现在这个黄金股除以黄金的比例差不多是0.07……它如果说回到平均的这个0.17至少还要从现在的这个水平再往上去涨一倍
+      en: The miners/gold ratio is about 0.07 now... if it went back to the average of 0.17 it would have to at least double from here.
+    - external: true
+      other_creator: true
+      file: 一个视频揭秘黄金长期看涨与短期看跌的底层数据逻辑
+      at: 00:17:41
+      zh: 也是主要看涨黄金股的为什么黄金股能涨得比黄金多的这样的一个主要原因因为它的margin expansion
+      en: "This is the main reason for being bullish on gold miners, and why gold miners can rise more than gold: their margin expansion."
+    - external: true
+      file: MINING.COM (Zeal Intelligence), Gold stock valuation anomaly (Feb 2025)
+      url: https://www.mining.com/web/gold-stock-valuation-anomaly/
+      en: "The major gold stocks of GDX normally see their stock prices amplify material gold moves by 2x to 3x; mining costs lag gold because they are largely fixed."
+    - external: true
+      file: YX Insights, Gold Miners vs Gold - $100 Became $254 vs $509 Since 2006 (Dec 2026)
+      url: https://www.yxinsights.com/p/gold-miners-vs-gold
+      en: "Since 22 May 2006, GLD grew to $509 (8.3% a year) and GDX to $254 (4.6% a year); the GDX/GLD ratio (total return, =100 at start) hit a low of 23.1 on 19 Jan 2016 and stood at 49.9 on 30 Nov 2026."
+    - external: true
+      file: My Finance Memo, Gold Mining Shares vs Gold - Do Miners Really Do Better? (Dec 2026)
+      url: https://myfinancememo.com/gold-mining-shares-vs-gold/
+      en: "In 2016-2025 miners beat gold in only 3 of 10 years; since Sept 2025 the GDX index also includes silver producers and royalty companies."
+    open_questions:
+    - Q43
+    - Q44
   fr10y:
     coverage: covered
     new_card: true

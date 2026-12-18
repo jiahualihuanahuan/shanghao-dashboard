@@ -29,6 +29,8 @@ SYMBOLS = {
     "yh_btc": ("BTC-USD", "Bitcoin (Yahoo)", "USD", 0),
     "yh_gold": ("GC=F", "Gold futures (front)", "USD/oz", 1),      # Gold tab (FRED no longer carries the LBMA price)
     "yh_silver": ("SI=F", "Silver futures (front)", "USD/oz", 2),
+    # Gold miners ETF: numerator of the miners/gold ratio (daily pick 2026-12-18, second creator, Not Shanghao).
+    "yh_gdx": ("GDX", "VanEck Gold Miners ETF (GDX)", "USD", 2),
     "yh_nvda": ("NVDA", "NVIDIA", "USD", 2),
     "yh_tsm": ("TSM", "TSMC (ADR)", "USD", 2),
     "yh_amd": ("AMD", "AMD", "USD", 2),
