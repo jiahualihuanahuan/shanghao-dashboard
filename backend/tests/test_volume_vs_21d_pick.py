@@ -42,4 +42,4 @@ def test_panel_attribution_and_cards_valid():
         assert any("TBD" in tr["name"] for tr in cfg["cards"][cid]["thresholds"])
     assert cfg["open_questions"]["Q61"]["status"] == "open"
     doc = (ROOT / "docs/core-volume-vs-21d.md").read_text(encoding="utf-8")
-    assert "Q61" in doc and "Not Shanghao" in doc and "youtu.be/" in doc
+    assert "Q61" in doc and "Not Shanghao" in doc and ".srt" in doc and "no public link" in doc

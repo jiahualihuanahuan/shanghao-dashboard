@@ -33,4 +33,8 @@ def test_docs_are_public_safe_and_bilingual():
         assert "192.168." not in t and not re.search(r"(?i)api[_-]?key\s*[:=]\s*\w{10,}", t), p.name
     for p in (ROOT / "docs").glob("core-*.md"):
         t = p.read_text(encoding="utf-8")
-        assert re.search(r"[\u4e00-\u9fff]", t) and "youtu.be/" in t, p.name
+        assert re.search(r"[\u4e00-\u9fff]", t), p.name
+        # Every core doc must cite a source. Shanghao / ClearValue citations carry a youtu.be link;
+        # Shepherd-only docs cite .srt transcripts marked "no public link" (the unrelated Shanghao
+        # quote that used to supply a youtu.be link to those docs was removed on 2026-12-18).
+        assert "youtu.be/" in t or (".srt" in t and "no public link" in t), p.name

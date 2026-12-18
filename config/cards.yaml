@@ -3670,11 +3670,6 @@ cards:
       at: 00:13:07
       zh: 当通胀是4到5% 或者说5%以上的时候 我们就会看到这个NASDAQ100指数的表现 有一个非常明显的下滑
       en: "When inflation reaches 4-5% or above 5%, Nasdaq-100 forward performance drops sharply."
-    - date: '2026-09-08'
-      file: 市场概述2026年9月8日
-      at: 00:03:26
-      zh: 通胀三部分那个service 然后房租然后输入性的产品 那么现在通胀更多的是来自于第三部分
-      en: "Shanghao context only (distinct from Shepherd's Oil × CPI matrix): US inflation breaks into services, shelter, and imported goods/commodities."
     open_questions:
     - Q51
   cpi_sweet_spot:
@@ -3762,11 +3757,6 @@ cards:
       at: 00:06:36
       zh: 每一天平均放进去多少桶的原油呢 17.1个million桶的原油进去这个refinery里面
       en: "Refinery crude inputs average ~17.1 million barrels per day (409.7 / 17.1 ≈ 24 commercial days)."
-    - date: '2026-09-08'
-      file: 市场概述2026年9月8日
-      at: 00:03:26
-      zh: 通胀三部分那个service 然后房租然后输入性的产品
-      en: "Shanghao context only: tracks energy/commodities primarily through the inflation and rates channel."
     open_questions:
     - Q52
   us_crude_stocks:
@@ -3851,11 +3841,6 @@ cards:
       at: 00:00:35
       zh: CCJ收盘在了88.06 它现在这个价格距离自己的200日均线是差了16%左右 也就是说它现在的Zscore是负的 接近3左右
       en: "CCJ closed ~16% below its 200-day average with a Z-score near -3."
-    - date: '2026-09-08'
-      file: 市场概述2026年9月8日
-      at: 00:03:26
-      zh: 通胀三部分那个service 然后房租然后输入性的产品
-      en: "Shanghao context only: does not track individual uranium/copper miners."
     open_questions:
     - Q53
   uranium_miner_dd:
@@ -3973,11 +3958,6 @@ cards:
       at: 00:01:06
       zh: 我们看到的这个CTA 他的这个净多头合约数是升到了22万8千左右
       en: "Notes CTA crude-oil net long contracts climbed to ~228,000, amplifying price swings."
-    - date: '2026-09-08'
-      file: 市场概述2026年9月8日
-      at: 00:03:26
-      zh: 通胀三部分那个service 然后房租然后输入性的产品
-      en: "Shanghao context only: tracks oil primarily through inflation/rates rather than NYMEX COT."
     open_questions:
     - Q55
   energy_oil_beta:
@@ -4128,11 +4108,6 @@ cards:
       at: 00:15:30
       zh: 回撤到什么200日元附近啊这样的一个情况 那我反而会觉得那些东西的价值呢或者说这个相对的盈亏比呢 要比这个大盘稍微的要好一些
       en: "A pullback toward the 200-day average would make the risk/reward somewhat better."
-    - date: '2026-09-08'
-      file: 市场概述2026年9月8日
-      at: 00:03:26
-      zh: 通胀三部分那个service 然后房租然后输入性的产品
-      en: "Shanghao context only: he does not use 200-day Z-scores; cited so the doc links a Shanghao episode."
     open_questions:
     - Q57
   gdx_ma200:
@@ -4289,11 +4264,6 @@ cards:
       at: 00:10:05
       zh: 相对比例的这个线 在突破了自己60日均线之后 现在是拿下了自己200日的均线
       en: "The relative-strength line broke above its 60-day average and then took out its 200-day average."
-    - date: '2026-09-08'
-      file: 市场概述2026年9月8日
-      at: 00:03:26
-      zh: 通胀三部分那个service 然后房租然后输入性的产品
-      en: "Shanghao context only: he does not track sector relative-strength crosses; cited so the doc links a Shanghao episode."
     open_questions:
     - Q58
   xeg_xle_ratio:
@@ -4321,11 +4291,6 @@ cards:
       at: 00:05:48
       zh: 加拿大这个估值相比于美国
       en: "Canadian valuation compared with the US."
-    - date: '2026-09-08'
-      file: 市场概述2026年9月8日
-      at: 00:03:26
-      zh: 通胀三部分那个service 然后房租然后输入性的产品
-      en: "Shanghao context only: he does not compare Canadian and US energy; cited so the doc links a Shanghao episode."
     open_questions:
     - Q59
   canada_oil_beta:
@@ -4359,11 +4324,6 @@ cards:
       at: 00:19:24
       zh: UUN这个Uranium的这个东西 Beta是0 根本就基本上没有什么数据上的关系
       en: "U.UN, the uranium trust, has a beta of 0, basically no relationship in the data."
-    - date: '2026-09-08'
-      file: 市场概述2026年9月8日
-      at: 00:03:26
-      zh: 通胀三部分那个service 然后房租然后输入性的产品
-      en: "Shanghao context only: he does not discuss oil beta of Canadian energy ETFs; cited so the doc links a Shanghao episode."
     open_questions:
     - Q60
   nvda_vol21:
@@ -4397,11 +4357,6 @@ cards:
       at: 00:01:42
       zh: 换手率是怎么算出来的 当天的这个成交量 除以它现在的这个平均流通股
       en: "Turnover is the day's volume divided by the current average float shares."
-    - date: '2026-09-08'
-      file: 市场概述2026年9月8日
-      at: 00:03:26
-      zh: 通胀三部分那个service 然后房租然后输入性的产品
-      en: "Shanghao context only: he does not use turnover vs its 21-day average; cited so the doc links a Shanghao episode."
     open_questions:
     - Q61
   gold_miners_vol21:
@@ -4441,11 +4396,6 @@ cards:
       at: 00:13:14
       zh: 你就拿它的交易量除以它的这个流通股 你就可以得到这个换手率
       en: "Divide its trading volume by its float shares to get the turnover."
-    - date: '2026-09-08'
-      file: 市场概述2026年9月8日
-      at: 00:03:26
-      zh: 通胀三部分那个service 然后房租然后输入性的产品
-      en: "Shanghao context only: he does not use turnover vs its 21-day average; cited so the doc links a Shanghao episode."
     open_questions:
     - Q61
 other_sources:

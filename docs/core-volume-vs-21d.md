@@ -28,18 +28,6 @@ New tab T27 (Not Shanghao): NVIDIA, and AEM, GFI, KGC, WPM, FNV, PAAS, each as d
 
 Auto-transcribed (Whisper) speech; wording may be garbled and timestamps are approximate. 语音为自动转写，措辞可能有误，时间戳为近似值。
 
-### nvda_vol21
-
-- **2026-09-08** · 市场概述2026年9月8日 · 00:03:26 · [video / 视频](https://youtu.be/2qnPZaOwEFE?t=206)
-  - 中文: “通胀三部分那个service 然后房租然后输入性的产品”
-  - EN: “Shanghao context only: he does not use turnover vs its 21-day average; cited so the doc links a Shanghao episode.”
-
-### gold_miners_vol21
-
-- **2026-09-08** · 市场概述2026年9月8日 · 00:03:26 · [video / 视频](https://youtu.be/2qnPZaOwEFE?t=206)
-  - 中文: “通胀三部分那个service 然后房租然后输入性的产品”
-  - EN: “Shanghao context only: he does not use turnover vs its 21-day average; cited so the doc links a Shanghao episode.”
-
 ### nvda_vol21 - second creator, NOT Shanghao / 第二位创作者，非Shanghao
 
 - 通过换手率看现在黄金股与纳斯达克龙头 结论：暴跌还没开始.srt · 00:01:35 (no public link / 无公开链接)

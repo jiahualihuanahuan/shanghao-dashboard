@@ -25,12 +25,6 @@ Appended to tab T25 (Not Shanghao): rolling 60-day beta vs WTI for XEG.TO, ZEO.T
 
 Auto-transcribed (Whisper) speech; wording may be garbled and timestamps are approximate. 语音为自动转写，措辞可能有误，时间戳为近似值。
 
-### canada_oil_beta
-
-- **2026-09-08** · 市场概述2026年9月8日 · 00:03:26 · [video / 视频](https://youtu.be/2qnPZaOwEFE?t=206)
-  - 中文: “通胀三部分那个service 然后房租然后输入性的产品”
-  - EN: “Shanghao context only: he does not discuss oil beta of Canadian energy ETFs; cited so the doc links a Shanghao episode.”
-
 ### canada_oil_beta - second creator, NOT Shanghao / 第二位创作者，非Shanghao
 
 - 能源需求 vs 委内瑞拉增产： 我的加拿大油气组合压力测试.srt · 00:17:58 (no public link / 无公开链接)

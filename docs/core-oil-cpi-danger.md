@@ -29,12 +29,6 @@ New tab T22 (Oil × CPI danger zone, Not Shanghao; US CPI, not Canadian) pairs d
 
 Auto-transcribed (Whisper) speech; wording may be garbled and timestamps are approximate. 语音为自动转写，措辞可能有误，时间戳为近似值。
 
-### oil_yoy_danger
-
-- **2026-09-08** · 市场概述2026年9月8日 · 00:03:26 · [video / 视频](https://youtu.be/2qnPZaOwEFE?t=206)
-  - 中文: “通胀三部分那个service 然后房租然后输入性的产品 那么现在通胀更多的是来自于第三部分”
-  - EN: “Shanghao context only (distinct from Shepherd's Oil × CPI matrix): US inflation breaks into services, shelter, and imported goods/commodities.”
-
 ### oil_yoy_danger - second creator, NOT Shanghao / 第二位创作者，非Shanghao
 
 - 30年数据揭秘：石油，通胀，美股之间真正的危险信号.srt · 00:08:45 (no public link / 无公开链接)

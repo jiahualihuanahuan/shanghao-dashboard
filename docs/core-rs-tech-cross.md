@@ -27,12 +27,6 @@ Appended to tab T25 (Not Shanghao): XLK/SPY relative strength, and the 60d-vs-20
 
 Auto-transcribed (Whisper) speech; wording may be garbled and timestamps are approximate. 语音为自动转写，措辞可能有误，时间戳为近似值。
 
-### rs_cross_60_200
-
-- **2026-09-08** · 市场概述2026年9月8日 · 00:03:26 · [video / 视频](https://youtu.be/2qnPZaOwEFE?t=206)
-  - 中文: “通胀三部分那个service 然后房租然后输入性的产品”
-  - EN: “Shanghao context only: he does not track sector relative-strength crosses; cited so the doc links a Shanghao episode.”
-
 ### rs_xlk_spy - second creator, NOT Shanghao / 第二位创作者，非Shanghao
 
 - 金融，能源，黄金同时转强：用相对强度提前看出板块轮动.srt · 00:03:17 (no public link / 无公开链接)

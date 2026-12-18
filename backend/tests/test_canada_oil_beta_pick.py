@@ -47,4 +47,4 @@ def test_panel_attribution_and_cards_valid():
     assert any("TBD" in tr["name"] for tr in card["thresholds"])
     assert cfg["open_questions"]["Q60"]["status"] == "open"
     doc = (ROOT / "docs/core-canada-oil-beta.md").read_text(encoding="utf-8")
-    assert "Q60" in doc and "Not Shanghao" in doc and "youtu.be/" in doc
+    assert "Q60" in doc and "Not Shanghao" in doc and ".srt" in doc and "no public link" in doc

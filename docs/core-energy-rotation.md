@@ -29,12 +29,6 @@ New tab T25 (Energy positioning, oil beta & sector rotation, Not Shanghao) adds 
 
 Auto-transcribed (Whisper) speech; wording may be garbled and timestamps are approximate. 语音为自动转写，措辞可能有误，时间戳为近似值。
 
-### cot_cl_mm
-
-- **2026-09-08** · 市场概述2026年9月8日 · 00:03:26 · [video / 视频](https://youtu.be/2qnPZaOwEFE?t=206)
-  - 中文: “通胀三部分那个service 然后房租然后输入性的产品”
-  - EN: “Shanghao context only: tracks oil primarily through inflation/rates rather than NYMEX COT.”
-
 ### cot_cl_mm - second creator, NOT Shanghao / 第二位创作者，非Shanghao
 
 - 通过经济市场结构与CTA的作用看现在的能源市场.srt · 00:01:06 (no public link / 无公开链接)

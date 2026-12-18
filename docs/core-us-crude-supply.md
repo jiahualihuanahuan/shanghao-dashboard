@@ -28,12 +28,6 @@ New tab T23 (US crude days of supply, Not Shanghao; US EIA weekly data, not Cana
 
 Auto-transcribed (Whisper) speech; wording may be garbled and timestamps are approximate. 语音为自动转写，措辞可能有误，时间戳为近似值。
 
-### us_crude_days
-
-- **2026-09-08** · 市场概述2026年9月8日 · 00:03:26 · [video / 视频](https://youtu.be/2qnPZaOwEFE?t=206)
-  - 中文: “通胀三部分那个service 然后房租然后输入性的产品”
-  - EN: “Shanghao context only: tracks energy/commodities primarily through the inflation and rates channel.”
-
 ### us_crude_days - second creator, NOT Shanghao / 第二位创作者，非Shanghao
 
 - 不会吧？美国真的惨到只剩下43天的原油储备了吗.srt · 00:00:02 (no public link / 无公开链接)

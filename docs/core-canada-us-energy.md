@@ -25,12 +25,6 @@ Appended to tab T25 (Not Shanghao): XEG.TO / XLE raw price ratio and the same ra
 
 Auto-transcribed (Whisper) speech; wording may be garbled and timestamps are approximate. 语音为自动转写，措辞可能有误，时间戳为近似值。
 
-### xeg_xle_ratio
-
-- **2026-09-08** · 市场概述2026年9月8日 · 00:03:26 · [video / 视频](https://youtu.be/2qnPZaOwEFE?t=206)
-  - 中文: “通胀三部分那个service 然后房租然后输入性的产品”
-  - EN: “Shanghao context only: he does not compare Canadian and US energy; cited so the doc links a Shanghao episode.”
-
 ### xeg_xle_ratio - second creator, NOT Shanghao / 第二位创作者，非Shanghao
 
 - 在AI发展的大趋势中我却选择了能源板块分散我的风险.srt · 00:22:31 (no public link / 无公开链接)

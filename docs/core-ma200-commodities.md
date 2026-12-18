@@ -32,12 +32,6 @@ New tab T26 (Not Shanghao) shows Z-score and % distance from the 200-day average
 
 Auto-transcribed (Whisper) speech; wording may be garbled and timestamps are approximate. 语音为自动转写，措辞可能有误，时间戳为近似值。
 
-### gold_dist200
-
-- **2026-09-08** · 市场概述2026年9月8日 · 00:03:26 · [video / 视频](https://youtu.be/2qnPZaOwEFE?t=206)
-  - 中文: “通胀三部分那个service 然后房租然后输入性的产品”
-  - EN: “Shanghao context only: he does not use 200-day Z-scores; cited so the doc links a Shanghao episode.”
-
 ### gold_ma200 - second creator, NOT Shanghao / 第二位创作者，非Shanghao
 
 - 200日均线斜率与Z-Score模版教程.srt · 00:05:17 (no public link / 无公开链接)

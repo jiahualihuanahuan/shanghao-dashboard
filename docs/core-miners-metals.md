@@ -31,12 +31,6 @@ New tab T24 (Uranium & copper miners, Not Shanghao) uses free Yahoo Finance dail
 
 Auto-transcribed (Whisper) speech; wording may be garbled and timestamps are approximate. 语音为自动转写，措辞可能有误，时间戳为近似值。
 
-### ccj_z200
-
-- **2026-09-08** · 市场概述2026年9月8日 · 00:03:26 · [video / 视频](https://youtu.be/2qnPZaOwEFE?t=206)
-  - 中文: “通胀三部分那个service 然后房租然后输入性的产品”
-  - EN: “Shanghao context only: does not track individual uranium/copper miners.”
-
 ### ccj_z200 - second creator, NOT Shanghao / 第二位创作者，非Shanghao
 
 - 铀价全年没跌，CCJ却跌超30%：凭什么它还是铀矿龙头？.srt · 00:00:35 (no public link / 无公开链接)
