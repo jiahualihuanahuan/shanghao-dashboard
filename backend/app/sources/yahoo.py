@@ -43,6 +43,13 @@ SYMBOLS = {
     "yh_amzn": ("AMZN", "Amazon", "USD", 2),
     "yh_googl": ("GOOGL", "Alphabet", "USD", 2),
     "yh_meta": ("META", "Meta", "USD", 2),
+    # Hong Kong, China ADRs & A-shares tab (T20, Shanghao S4 & S5).
+    "yh_hsi": ("^HSI", "Hang Seng Index (Hong Kong)", "pts", 0),
+    "yh_hstech": ("3033.HK", "CSOP Hang Seng TECH Index ETF (3033.HK)", "HKD", 2),
+    "yh_kweb": ("KWEB", "KraneShares CSI China Internet ETF (KWEB)", "USD", 2),
+    "yh_ssec": ("000001.SS", "Shanghai Composite Index (SSE)", "pts", 0),
+    "yh_csi300_etf": ("510300.SS", "Huatai-PineBridge CSI 300 ETF (510300.SS)", "CNY", 3),
+    "yh_ashr": ("ASHR", "Xtrackers Harvest CSI 300 China A-Shares ETF (ASHR)", "USD", 2),
 }
 SERIES = [(sid, f"{lab} [Yahoo, unofficial]", unit, 4, dec, "Yahoo Finance (unofficial)")
           for sid, (_sym, lab, unit, dec) in SYMBOLS.items()]

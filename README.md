@@ -26,6 +26,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 15 | Midterm-year S&P 500 pattern: YTD path & intra-year drawdown (ClearValue, not Shanghao; US equity seasonality) / 中期选举年标普走势：年内涨跌与回撤（ClearValue，非Shanghao；美国股市季节性） | [core-midterm-pattern](docs/core-midterm-pattern.md) |
 | 16 | Silver & oil: crash & inflation hedges? (ClearValue, not Shanghao) / 白银与原油：避险还是抗通胀？（ClearValue，非Shanghao） | [core-silver-oil-hedges](docs/core-silver-oil-hedges.md) |
 | 17 | China property & local-debt restructuring (Shanghao, BIS quarterly) / 中国地产与化债（Shanghao，BIS季度） | [core-china-property-debt](docs/core-china-property-debt.md) |
+| 18 | Hong Kong, China ADRs & A-shares / National Team (Shanghao) / 港股、中概与A股/国家队（Shanghao） | [core-china-equities](docs/core-china-equities.md) |
 
 ## His thresholds at a glance / 阈值速览
 

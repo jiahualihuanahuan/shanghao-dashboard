@@ -22,6 +22,7 @@ topics:
   T17: Midterm-year S&P 500 pattern (US election-cycle seasonality)
   T18: Silver & oil as crash / inflation hedges (commodities vs equities)
   T19: China property & local debt
+  T20: Hong Kong, China ADRs & A-shares
 
 indicators:
   rates_10y:
@@ -169,3 +170,8 @@ indicators:
     name: China property & local debt
     min_hits: 1
     keywords: ["化债", "地方债", "地方政府债", "城投", "中国房地产", "楼市", "稳楼市", "居民杠杆", "\\bLGFV\\b"]
+  cn_equities:
+    topic: T20
+    name: Hong Kong, China ADRs & A-shares
+    min_hits: 1
+    keywords: ["港股", "恒生", "中概", "A股", "沪深300", "国家队", "汇金", "上证", "\\bHSI\\b", "\\bKWEB\\b"]

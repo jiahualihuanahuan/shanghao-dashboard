@@ -206,6 +206,14 @@ open_questions:
     question: "China property & local debt tab (T19, Shanghao S3): what alert level, if any, for BIS China credit-to-GDP ratios (private non-financial QCNPAM770A 202.1%, non-financial corporate incl. LGFVs QCNNAM770A 145.8%, household QCNHAM770A 56.2% in Q2 2026)? BIS quarterly data lag ~5-6 months and do not isolate off-budget LGFV debt from other corporate debt. Alert TBD."
     status: open
     answer: "Open: alert left TBD (null)."
+  Q47:
+    question: "Hong Kong & China ADRs (T20, Shanghao S4: ^HSI, 3033.HK, KWEB): what alert levels, if any, should apply? Shanghao discusses short-term tactical upside tail risk and capital rotation between US stocks and China ADRs (2024-12-10, 2025-02-11), without giving numeric index cut-offs. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null)."
+  Q48:
+    question: "A-shares & state-fund support (T20, Shanghao S5: 000001.SS, 510300.SS, ASHR): what alert levels, if any, should apply? Shanghao cites Central Huijin selling ~200bn RMB near the Oct 2024 top (2024-10-15) and later discusses structural changes in A-shares (2026-06-09), without numeric index rules. Daily state-fund ETF flow data is not available via a free API, so 510300.SS tracks price only. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null)."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -3320,6 +3328,145 @@ cards:
     open_questions:
     - Q46
 
+  hk_hsi:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s4-s5-china-equities
+    measures: "Hang Seng Index (^HSI), daily close via Yahoo Finance (unofficial, no API key)."
+    how_to_read: "Headline Hong Kong equity benchmark, heavily weighted toward Chinese tech, internet, and state-owned financials. Moves sharply on China policy headlines and global USD liquidity."
+    his_view: "Shanghao treats Hong Kong equities as a tactical, policy-driven trade with upside tail risk during policy pivots, rather than a passive buy-and-hold; he gives no numeric index alert."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: pts
+    citations:
+    - date: '2024-12-10'
+      file: 2024年12月10日
+      at: 00:00:00
+      zh: 昨天有一个比较大的新闻 就是中国的政治局会议 港股当时晚上就涨了三个点
+      en: "After the Politburo meeting readout dropped post-close, Hong Kong stocks jumped 3% that evening."
+    - date: '2025-02-11'
+      file: 2025年2月11日
+      at: 00:03:36
+      zh: 港股现在已经开始出现这种upside tail risk的一个迹象 如果你是短期的交易 你可以去参与它
+      en: "Hong Kong stocks are showing signs of upside tail risk — suitable for short-term tactical trading."
+    open_questions:
+    - Q47
+  hk_tech:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s4-s5-china-equities
+    measures: "CSOP Hang Seng TECH Index ETF (3033.HK, HKD), daily close via Yahoo Finance (unofficial). Used because HSTECH.HK returns only 1 data point on Yahoo."
+    how_to_read: "Tracks the 30 largest Hong Kong-listed Chinese technology and platform companies. Higher beta than HSI to China policy and AI/tech sentiment."
+    his_view: "Same Shanghao framing as HSI and China ADRs: tactical upside-tail-risk vehicle on China policy or tech-sentiment shifts, with no fixed price rule."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: HKD
+    citations:
+    - date: '2025-02-11'
+      file: 2025年2月11日
+      at: 00:03:36
+      zh: 港股现在已经开始出现这种upside tail risk的一个迹象 上两星期有很多人问到是不是港股可以参与 或者中概可以参与
+      en: "Hong Kong equities and China ADRs are showing upside tail risk and can be participated in as a short-term trade."
+    open_questions:
+    - Q47
+  cn_kweb:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s4-s5-china-equities
+    measures: "KraneShares CSI China Internet ETF (KWEB, USD), daily close via Yahoo Finance (unofficial)."
+    how_to_read: "Liquid US-listed proxy for China internet ADRs and Hong Kong tech. Sensitive to both China stimulus expectations and US-China capital flows."
+    his_view: "Shanghao notes that sudden China policy rallies can pull Chinese retail/institutional capital out of US high-beta names and back into China ADRs; no numeric alert rule."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: USD
+    citations:
+    - date: '2024-12-10'
+      file: 2024年12月10日
+      at: 00:01:10
+      zh: 都被这个中国中概的概念就是拖累 其实就是中国的资金在离开美股 然后要回到中国去
+      en: "High-beta US names were dragged down as China-linked capital rotated out of US stocks back into China ADRs."
+    - date: '2025-02-11'
+      file: 2025年2月11日
+      at: 00:03:38
+      zh: 上两星期有很多人问到是不是港股可以参与 或者中概可以参与 那我觉得确实如果你是短期的交易 你可以去参与它
+      en: "For short-term trading, Hong Kong stocks and China ADRs can be participated in."
+    open_questions:
+    - Q47
+  cn_ssec:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s4-s5-china-equities
+    measures: "Shanghai Composite Index (000001.SS), daily close via Yahoo Finance (unofficial)."
+    how_to_read: "Headline onshore mainland China equity index. Reflects domestic liquidity, policy expectations, and state-fund intervention."
+    his_view: "Shanghao was cautious on A-shares in Oct 2024 after state-fund selling into the spike, and later (Jun 2026) noted potential structural shifts after a decade of flat returns; no numeric index cut-off."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: pts
+    citations:
+    - date: '2024-10-15'
+      file: 2024年10月15日
+      at: 00:00:16
+      zh: 我们得到一些新的信息 所以对于A股的判断 就转的相对来说没有那么乐观
+      en: "New information made his near-term assessment of A-shares less optimistic."
+    - date: '2026-06-09'
+      file: 市场概述2026年6月9日
+      at: 00:08:41
+      zh: 为什么A股过去10年基本没有涨 那我觉得最近可能会有一些变化 最近里面的fundamental本质上是有一些变化
+      en: "Notes that while A-shares were largely flat for 10 years, some underlying fundamentals may be starting to change."
+    open_questions:
+    - Q48
+  cn_csi300_etf:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s4-s5-china-equities
+    measures: "Huatai-PineBridge CSI 300 ETF (510300.SS, CNY), daily close via Yahoo Finance (unofficial). Used because 000300.SS returns only 1 data point on Yahoo."
+    how_to_read: "The largest onshore CSI 300 ETF and a primary instrument used by Central Huijin ('National Team' / 国家队) to stabilize large-cap A-shares. Tracks price only; daily state-fund net-flow figures are not free."
+    his_view: "Shanghao specifically tracks Central Huijin's intervention behavior — noting Huijin sold ~200bn RMB into the Oct 2024 spike — and contrasts CSI 300 large caps against quant-driven small-cap flows (Jul 2026)."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: CNY
+    citations:
+    - date: '2024-10-15'
+      file: 2024年10月15日
+      at: 00:01:58
+      zh: 但我给大家讲课之后 中央汇金卖出了两千亿左右 所以呢 就是在顶部的时候啊
+      en: "Central Huijin sold around 200 billion RMB near the top right after the rally."
+    - date: '2026-07-14'
+      file: 市场概述2026年7月14日
+      at: 00:02:38
+      zh: 沪深300跌 一样道理 有大量的量化机构在中国去买小票
+      en: "Contrasts CSI 300 weakness with heavy domestic quant positioning in small-cap A-shares."
+    open_questions:
+    - Q48
+  cn_ashr:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s4-s5-china-equities
+    measures: "Xtrackers Harvest CSI 300 China A-Shares ETF (ASHR, USD), daily close via Yahoo Finance (unofficial)."
+    how_to_read: "US-listed, USD-denominated access to onshore CSI 300 A-shares; reflects both onshore A-share performance and USD/CNY exchange-rate moves."
+    his_view: "Same Shanghao A-share and CSI 300 framing as 000001.SS and 510300.SS; no numeric price rule."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: USD
+    citations:
+    - date: '2024-10-15'
+      file: 2024年10月15日
+      at: 00:01:58
+      zh: 中央汇金卖出了两千亿左右 所以呢 就是在顶部的时候啊
+      en: "Central Huijin sold around 200 billion RMB into the Oct 2024 A-share top."
+    - date: '2026-06-09'
+      file: 市场概述2026年6月9日
+      at: 00:08:41
+      zh: 为什么A股过去10年基本没有涨 那我觉得最近可能会有一些变化
+      en: "Notes potential fundamental changes in A-shares after a decade of flat performance."
+    open_questions:
+    - Q48
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

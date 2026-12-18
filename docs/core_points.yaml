@@ -145,3 +145,11 @@ points:
     logic_zh: "Shanghao将中国房地产调整与地方政府财政收入及城投化债直接挂钩：他认为化债本质是在M2内部把地方政府信用置换为中央信用，可缓解抽血但未必自动转化为M1需求。通过FRED接入BIS季度数据，免费跟踪中国实际住宅价格及私人/企业（含城投）/居民信贷占GDP比例。"
     dashboard_en: "New tab T19 (China property & local debt) plots five quarterly BIS-via-FRED series: real residential property prices (QCNR628BIS) plus derived 4-quarter YoY %, private non-financial credit % of GDP (QCNPAM770A), corporate credit incl. LGFVs % of GDP (QCNNAM770A), and household credit % of GDP (QCNHAM770A). All need FRED_API_KEY; no alerts are set (Q45-Q46)."
     dashboard_zh: "新增T19标签页（中国地产与化债），展示5个经由FRED获取的BIS季度指标：实际住宅价格指数（QCNR628BIS）及其同比%、私人非金融信贷占GDP%（QCNPAM770A）、企业（含城投）信贷占GDP%（QCNNAM770A）与居民信贷占GDP%（QCNHAM770A）。均需FRED_API_KEY，不设自动预警（Q45-Q46）。"
+  - id: china-equities
+    cards: [hk_hsi, hk_tech, cn_kweb, cn_ssec, cn_csi300_etf, cn_ashr]
+    title_en: "Hong Kong, China ADRs & A-shares / National Team (Shanghao)"
+    title_zh: "港股、中概与A股/国家队（Shanghao）"
+    logic_en: "Shanghao treats Hong Kong equities and China ADRs as tactical, policy-driven upside-tail-risk trades that also affect cross-border capital flows with US equities. For onshore A-shares, he watches state-fund (Central Huijin) intervention behavior around major tops/bottoms and structural shifts between CSI 300 large caps and small-cap quant flows."
+    logic_zh: "Shanghao将港股与中概视为受政策驱动的战术性上行尾部风险交易，并关注中美股市之间的跨境资金轮动；对A股则重点跟踪中央汇金/国家队在关键位置的买卖行为，以及沪深300大盘与量化小盘的分化。"
+    dashboard_en: "New tab T20 (Hong Kong, China ADRs & A-shares) tracks six free Yahoo Finance daily series: Hang Seng Index (^HSI), CSOP Hang Seng TECH ETF (3033.HK), KWEB, Shanghai Composite (000001.SS), CSI 300 ETF (510300.SS, National Team proxy), and ASHR. No alerts are set (Q47-Q48)."
+    dashboard_zh: "新增T20标签页（港股、中概与A股/国家队），接入6个免费Yahoo日频标的：恒生指数（^HSI）、恒生科技ETF（3033.HK）、中概互联网ETF（KWEB）、上证指数（000001.SS）、沪深300ETF（510300.SS，国家队常用标的）与美股沪深300ETF（ASHR）。不设自动预警（Q47-Q48）。"
