@@ -354,6 +354,15 @@ PANELS = [
           ["wti_z200", "xle_z200", "xeg_z200"], "z", indicator="ma200_commodities", days=365,
           note="Shepherd M5 (Not Shanghao). XLE is US energy (USD); XEG.TO is Canadian energy (TSX, CAD). No alert (Q57)."),
     ]),
+    dict(id="volume_vs_21d", title="Volume vs 21-day average: gold miners & Nasdaq leader (Not Shanghao) / 成交量对比21日均值：金矿股与纳斯达克龙头（非Shanghao）",
+         topic="T27", charts=[
+        C("nvda_vol21", "NVIDIA: daily volume / 21-day average volume (volume, not turnover) / 英伟达：日成交量÷21日均量（成交量，非换手率，美国）",
+          ["nvda_vol21"], "x", indicator="volume_vs_21d", days=365,
+          note="Shepherd M7 (Not Shanghao): volume proxy for turnover vs its 21-day average. Equal to the turnover ratio only while float shares are unchanged; absolute turnover % is not shown. US stock. 1.0 = equal to the 21-day average (reference line, not an alert; Q61)."),
+        C("gold_miners_vol21", "Large gold miners: daily volume / 21-day average volume (volume, not turnover): AEM, GFI, KGC, WPM, FNV, PAAS / 大型金矿股：日成交量÷21日均量（成交量，非换手率）",
+          ["aem_vol21", "gfi_vol21", "kgc_vol21", "wpm_vol21", "fnv_vol21", "paas_vol21"], "x", indicator="volume_vs_21d", days=365,
+          note="Shepherd M7 (Not Shanghao): he checks the large holdings inside GDX rather than GDX itself, because ETF turnover is not accurate. Volume proxy; US listings. 1.0 reference line, no alert (Q61)."),
+    ]),
     dict(id="macro", title="Tariffs, energy, Japan & crypto", topic="T7", charts=[
         C("brent", "Brent", ["brent"], "USD/bbl", indicator="energy"),
         C("crack", "ULSD-Brent crack", ["diesel_crack"], "USD/bbl", indicator="energy",

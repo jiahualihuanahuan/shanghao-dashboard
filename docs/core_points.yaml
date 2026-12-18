@@ -241,3 +241,12 @@ points:
     logic_zh: "Shepherd Capital Markets（非Shanghao）用各持仓对原油的Beta对其加拿大油气ETF账户做压力测试：其表中NRG 1.1、XEG 1.4、ZEO 1.2、ZUT 0.2、PPLN 0.6、U.UN 0。M11将原有XEG/XLE油价Beta扩展到ZEO、ZUT、PPLN和U.UN。"
     dashboard_en: "Appended to tab T25 (Not Shanghao): rolling 60-day beta vs WTI for XEG.TO, ZEO.TO, ZUT.TO, PPLN.TO and U.UN (all TSX, CAD). NRG is not plotted because no free Yahoo symbol was found. No alerts are set (Q60)."
     dashboard_zh: "追加至T25标签页（非Shanghao）：XEG.TO、ZEO.TO、ZUT.TO、PPLN.TO和U.UN（均为TSX，加元）对WTI的60日滚动Beta。NRG因未找到免费Yahoo代码而未绘制。不设自动预警（Q60）。"
+  - id: volume-vs-21d
+    cards: [nvda_vol21, gold_miners_vol21]
+    include_other_creator: true
+    title_en: "Volume vs 21-day average (Shepherd, not Shanghao)"
+    title_zh: "成交量对比21日均值（Shepherd，非Shanghao）"
+    logic_en: "Shepherd Capital Markets (Not Shanghao) compares turnover (day's volume / float shares) with its 21-day average to judge whether selling is heavy, for NVIDIA and the large gold stocks inside GDX; he says the ETF's own turnover is not accurate. Free Yahoo data has volume but no float history, so the dashboard shows volume / its 21-day average volume, which matches the turnover ratio only while float is unchanged."
+    logic_zh: "Shepherd Capital Markets（非Shanghao）把换手率（当日成交量÷流通股）与其21日均值比较，判断英伟达和GDX内大型金矿股是否有大量抛售；他认为ETF本身的换手率不准确。免费Yahoo数据有成交量但没有流通股历史，因此仪表盘显示成交量÷其21日均量，只有在流通股不变时才等于换手率之比。"
+    dashboard_en: "New tab T27 (Not Shanghao): NVIDIA, and AEM, GFI, KGC, WPM, FNV, PAAS, each as daily volume / 21-day average volume, labelled volume, not turnover (US listings). 1.0 is a reference line; no alerts are set (Q61)."
+    dashboard_zh: "新标签页T27（非Shanghao）：英伟达，以及AEM、GFI、KGC、WPM、FNV、PAAS，各自显示日成交量÷21日均量，标注为成交量而非换手率（美国上市）。1.0为参考线，不设自动预警（Q61）。"

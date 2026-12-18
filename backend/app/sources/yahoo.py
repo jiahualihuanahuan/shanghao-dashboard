@@ -75,8 +75,22 @@ SYMBOLS = {
     "yh_zut": ("ZUT.TO", "BMO Equal Weight Utilities Index ETF (ZUT.TO, Canada, CAD)", "CAD", 2),
     "yh_ppln": ("PPLN.TO", "Global X Equal Weight Canadian Pipelines Index ETF (PPLN.TO, Canada, CAD)", "CAD", 2),
 }
+# Daily trading VOLUME (M7, Shepherd, Not Shanghao). Stored as separate series yv_<name>.
+# Volume is NOT turnover: turnover = volume / float shares, and free Yahoo history has no float.
+# Volume / its own 21-day average equals turnover / its 21-day average only while float is unchanged.
+VOLUME_SYMBOLS = {
+    "yv_nvda": ("NVDA", "NVIDIA daily volume (NVDA, US)", "shares", 0),
+    "yv_aem": ("AEM", "Agnico Eagle daily volume (AEM, US)", "shares", 0),
+    "yv_gfi": ("GFI", "Gold Fields daily volume (GFI, US)", "shares", 0),
+    "yv_kgc": ("KGC", "Kinross Gold daily volume (KGC, US)", "shares", 0),
+    "yv_wpm": ("WPM", "Wheaton Precious Metals daily volume (WPM, US)", "shares", 0),
+    "yv_fnv": ("FNV", "Franco-Nevada daily volume (FNV, US)", "shares", 0),
+    "yv_paas": ("PAAS", "Pan American Silver daily volume (PAAS, US)", "shares", 0),
+}
 SERIES = [(sid, f"{lab} [Yahoo, unofficial]", unit, 4, dec, "Yahoo Finance (unofficial)")
           for sid, (_sym, lab, unit, dec) in SYMBOLS.items()]
+SERIES += [(sid, f"{lab} [Yahoo, unofficial]", unit, 4, dec, "Yahoo Finance (unofficial)")
+           for sid, (_sym, lab, unit, dec) in VOLUME_SYMBOLS.items()]
 
 
 def parse_chart(raw: bytes):
@@ -99,6 +113,25 @@ def parse_chart(raw: bytes):
     return sorted(by_day.items())
 
 
+def parse_volume(raw: bytes):
+    """Return [(date, volume)] for bars with a close and a positive volume (M7).
+    Zero or missing volume (holidays, bad bars) is dropped rather than stored as 0."""
+    res = json.loads(raw)["chart"]["result"][0]
+    meta = res.get("meta", {})
+    off = meta.get("gmtoffset", 0) or 0
+    ts = res.get("timestamp") or []
+    quote = (res.get("indicators", {}).get("quote") or [{}])[0]
+    closes = quote.get("close") or []
+    vols = quote.get("volume") or []
+    by_day = {}
+    for t, c, v in zip(ts, closes, vols):
+        if c is None or not v:
+            continue
+        day = datetime.fromtimestamp(t + off, timezone.utc).strftime("%Y-%m-%d")
+        by_day[day] = float(v)
+    return sorted(by_day.items())
+
+
 def fetch(get, env=None, pause: float | None = None, only=None):
     if pause is None:
         pause = float((env or {}).get("YAHOO_PAUSE_S", 0.35))
@@ -110,6 +143,15 @@ def fetch(get, env=None, pause: float | None = None, only=None):
             out[sid] = parse_chart(get(URL.format(sym=quote(sym, safe=""))))
         except Exception as e:  # keep going; partial data is still useful
             errors.append(f"{sym}: {e}")
+        if pause:
+            time.sleep(pause)
+    for sid, (sym, *_r) in VOLUME_SYMBOLS.items():
+        if only and sid not in only:
+            continue
+        try:
+            out[sid] = parse_volume(get(URL.format(sym=quote(sym, safe=""))))
+        except Exception as e:  # keep going; partial data is still useful
+            errors.append(f"{sym} volume: {e}")
         if pause:
             time.sleep(pause)
     if not out:

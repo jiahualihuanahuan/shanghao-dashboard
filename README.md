@@ -37,6 +37,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 26 | Tech relative strength & 60/200-day cross (second creator, not Shanghao) / 科技相对强度与60/200日交叉（非Shanghao） | [core-rs-tech-cross](docs/core-rs-tech-cross.md) |
 | 27 | Canada vs US energy price ratio (second creator, not Shanghao) / 加拿大 vs 美国能源价格比（非Shanghao） | [core-canada-us-energy](docs/core-canada-us-energy.md) |
 | 28 | Portfolio oil beta: Canadian holdings (second creator, not Shanghao) / 组合油价Beta：加拿大持仓（非Shanghao） | [core-canada-oil-beta](docs/core-canada-oil-beta.md) |
+| 29 | Volume vs 21-day average: gold miners & Nasdaq leader (second creator, not Shanghao) / 成交量对比21日均值（非Shanghao） | [core-volume-vs-21d](docs/core-volume-vs-21d.md) |
 
 ## His thresholds at a glance / 阈值速览
 

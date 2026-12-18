@@ -268,6 +268,23 @@ def ma_spread(s: Series, fast: int = RS_FAST, slow: int = RS_SLOW) -> Series:
     return [(d, (f[d] / sl[d] - 1.0) * 100.0) for d, _ in s if d in f and sl.get(d)]
 
 
+
+VOL_AVG_WINDOW = 21  # trading days in the average that daily volume is compared with (M7, matches his "21天")
+
+
+def vol_vs_avg(s: Series, n: int = VOL_AVG_WINDOW) -> Series:
+    """Daily volume divided by its trailing n-day average volume, including the current day.
+    A VOLUME gauge, not turnover. Turnover = volume / float shares; if float shares are unchanged over
+    the window, turnover / its 21-day average turnover equals this ratio. 1.0 = volume equal to its average."""
+    out = []
+    for i in range(n - 1, len(s)):
+        w = [v for _, v in s[i - n + 1:i + 1]]
+        m = sum(w) / n
+        if m > 0:
+            out.append((s[i][0], s[i][1] / m))
+    return out
+
+
 DERIVED = {
     "us10y": ("US 10Y yield (best of live/Treasury)", "%", 3, 4, "Yahoo (unofficial) / US Treasury",
               ["yh_tnx", "ust_10y"], lambda s: pick(s, "yh_tnx", "ust_10y")),
@@ -566,6 +583,21 @@ DERIVED = {
     "uun_oil_beta60": ("Sprott Physical Uranium Trust (U.UN, U-UN.TO) rolling 60d beta vs WTI crude (CL=F)", "beta", 2, 5,
                        "Yahoo (calculated)", ["yh_uun", "yh_wti"],
                        lambda s: rolling_beta(s.get("yh_uun") or [], s.get("yh_wti") or [])),
+    # Volume vs its 21-day average (T27, Shepherd M7, Not Shanghao). Volume proxy, not turnover.
+    "nvda_vol21": ("NVIDIA volume / its 21-day average volume (volume proxy, not turnover)", "x", 2, 5,
+                   "Yahoo (calculated)", ["yv_nvda"], lambda s: vol_vs_avg(s.get("yv_nvda") or [])),
+    "aem_vol21": ("Agnico Eagle volume / its 21-day average volume (volume proxy, not turnover)", "x", 2, 5,
+                  "Yahoo (calculated)", ["yv_aem"], lambda s: vol_vs_avg(s.get("yv_aem") or [])),
+    "gfi_vol21": ("Gold Fields volume / its 21-day average volume (volume proxy, not turnover)", "x", 2, 5,
+                  "Yahoo (calculated)", ["yv_gfi"], lambda s: vol_vs_avg(s.get("yv_gfi") or [])),
+    "kgc_vol21": ("Kinross volume / its 21-day average volume (volume proxy, not turnover)", "x", 2, 5,
+                  "Yahoo (calculated)", ["yv_kgc"], lambda s: vol_vs_avg(s.get("yv_kgc") or [])),
+    "wpm_vol21": ("Wheaton Precious Metals volume / its 21-day average volume (volume proxy, not turnover)", "x", 2, 5,
+                  "Yahoo (calculated)", ["yv_wpm"], lambda s: vol_vs_avg(s.get("yv_wpm") or [])),
+    "fnv_vol21": ("Franco-Nevada volume / its 21-day average volume (volume proxy, not turnover)", "x", 2, 5,
+                  "Yahoo (calculated)", ["yv_fnv"], lambda s: vol_vs_avg(s.get("yv_fnv") or [])),
+    "paas_vol21": ("Pan American Silver volume / its 21-day average volume (volume proxy, not turnover)", "x", 2, 5,
+                   "Yahoo (calculated)", ["yv_paas"], lambda s: vol_vs_avg(s.get("yv_paas") or [])),
 }
 
 

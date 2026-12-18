@@ -29,6 +29,7 @@ topics:
   T24: Uranium & copper miners (Not Shanghao)
   T25: Energy positioning & sector rotation (Not Shanghao)
   T26: 200-day MA distance & Z-score (Not Shanghao)
+  T27: Volume vs 21-day average (Not Shanghao)
 
 indicators:
   rates_10y:
@@ -211,3 +212,8 @@ indicators:
     name: 200-day MA distance & Z-score (Not Shanghao)
     min_hits: 1
     keywords: ["200日均线", "200日的均线", "Zscore", "Z-score", "\\bZ score\\b", "超卖"]
+  volume_vs_21d:
+    topic: T27
+    name: Volume vs 21-day average (Not Shanghao)
+    min_hits: 1
+    keywords: ["换手率", "成交量", "21天换手率", "\\bGDX\\b"]

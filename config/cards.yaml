@@ -262,6 +262,10 @@ open_questions:
     question: "Portfolio oil beta, Canadian holdings (T25 supplement, second creator / Shepherd Capital Markets, Not Shanghao, M11: XEG, ZEO, ZUT, PPLN, U.UN vs WTI): his table gives XEG ~1.4, ZEO ~1.1, PPLN 0.6, ZUT 0.2, U.UN 0, but not the window or method behind those betas; a rolling 60-trading-day beta of daily returns gives noticeably lower recent values. Which window should be used, and should a portfolio-level weighted beta (needs his target weights) be added? NRG (~1.2 in his table) is not plotted because no free Yahoo symbol was found (NRG.TO returns 404). Alert TBD."
     status: open
     answer: "Open: 60-day window kept to match the existing energy_oil_beta card; alert left TBD (null)."
+  Q61:
+    question: "Volume vs 21-day average (new, T27, second creator / Shepherd Capital Markets, Not Shanghao, M7): the charts show daily VOLUME divided by its 21-day average volume as a free proxy for turnover vs its 21-day average. Turnover = volume / float shares; free Yahoo history has no float, so absolute turnover % (his readings such as NVDA 0.71 vs 0.76, or '2.5%') cannot be shown. Is the volume ratio acceptable as a substitute, given it matches the turnover ratio only while float shares are unchanged? Should GDX itself be plotted even though he says ETF turnover is not accurate? Should a spike above 1.0, or any level, trigger an alert? US listings. Alert TBD."
+    status: open
+    answer: "Open: volume ratio shown and labelled as volume, not turnover; alert left TBD (null)."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -4362,6 +4366,88 @@ cards:
       en: "Shanghao context only: he does not discuss oil beta of Canadian energy ETFs; cited so the doc links a Shanghao episode."
     open_questions:
     - Q60
+  nvda_vol21:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m7-volume-21d
+    attribution: "Not Shanghao: turnover vs its 21-day average comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). Shown as a VOLUME ratio, not turnover. US listings (USD)."
+    measures: "NVDA daily trading volume divided by its trailing 21-day average volume (including the current day), from Yahoo Finance volume. US stock. A volume proxy for turnover vs its 21-day average."
+    how_to_read: "Second creator (Not Shanghao) compares turnover with its 21-day average: turnover = day's volume / average float shares. Free Yahoo data gives volume but no float history, so this card plots volume / its own 21-day average volume. That equals turnover / its 21-day average only while float shares are unchanged; it is not a turnover percentage. Above 1.0 = busier than the last 21 days. NVDA is the Nasdaq leader he starts with. 1.0 is a reference line, not an alert."
+    his_view: "Shepherd turnover framework; not Shanghao."
+    thresholds:
+    - name: 1.0 reference line (volume equals its 21-day average; NOT an alert)
+      value: 1.0
+      unit: x
+      not_his: true
+      as_of: '2026-12-18'
+      note: "Reference line only. Alert TBD (Q61)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: x
+    citations:
+    - external: true
+      other_creator: true
+      file: "通过换手率看现在黄金股与纳斯达克龙头 结论：暴跌还没开始.srt"
+      at: 00:01:35
+      zh: 现在英伟达的换手率是0.71 然后它21天换手率的平均呢 是0.76
+      en: "NVIDIA's turnover is 0.71 now, and its 21-day average turnover is 0.76."
+    - external: true
+      other_creator: true
+      file: "通过换手率看现在黄金股与纳斯达克龙头 结论：暴跌还没开始.srt"
+      at: 00:01:42
+      zh: 换手率是怎么算出来的 当天的这个成交量 除以它现在的这个平均流通股
+      en: "Turnover is the day's volume divided by the current average float shares."
+    - date: '2026-09-08'
+      file: 市场概述2026年9月8日
+      at: 00:03:26
+      zh: 通胀三部分那个service 然后房租然后输入性的产品
+      en: "Shanghao context only: he does not use turnover vs its 21-day average; cited so the doc links a Shanghao episode."
+    open_questions:
+    - Q61
+  gold_miners_vol21:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m7-volume-21d
+    attribution: "Not Shanghao: turnover vs its 21-day average comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). Shown as a VOLUME ratio, not turnover. US listings (USD)."
+    measures: "For AEM, GFI, KGC, WPM, FNV and PAAS: daily trading volume divided by its trailing 21-day average volume (including the current day), from Yahoo Finance volume. US listings. A volume proxy for turnover vs its 21-day average."
+    how_to_read: "Second creator (Not Shanghao) compares turnover with its 21-day average: turnover = day's volume / average float shares. Free Yahoo data gives volume but no float history, so this card plots volume / its own 21-day average volume. That equals turnover / its 21-day average only while float shares are unchanged; it is not a turnover percentage. Above 1.0 = busier than the last 21 days. He checks large GDX holdings (AEM, GFI, KGC, WPM, FNV, PAAS) rather than GDX itself. 1.0 is a reference line, not an alert."
+    his_view: "Shepherd turnover framework; not Shanghao."
+    thresholds:
+    - name: 1.0 reference line (volume equals its 21-day average; NOT an alert)
+      value: 1.0
+      unit: x
+      not_his: true
+      as_of: '2026-12-18'
+      note: "Reference line only. Alert TBD (Q61)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: x
+    citations:
+    - external: true
+      other_creator: true
+      file: "通过换手率看现在黄金股与纳斯达克龙头 结论：暴跌还没开始.srt"
+      at: 00:10:14
+      zh: 我们如果再看几个主要的黄金股 因为GDX不是跌了很多吗 我们看一看那边有没有什么大的抛售
+      en: "Look at a few major gold stocks, since GDX fell a lot, to see whether there was heavy selling."
+    - external: true
+      other_creator: true
+      file: "通过换手率看现在黄金股与纳斯达克龙头 结论：暴跌还没开始.srt"
+      at: 00:12:13
+      zh: GDX本身是一个ETF 我们看这个ETF的换手率是不准确的 你得去看它里面几个头要的持仓
+      en: "GDX itself is an ETF; looking at the ETF's turnover is not accurate, you have to look at its top holdings."
+    - external: true
+      other_creator: true
+      file: "通过换手率看现在黄金股与纳斯达克龙头 结论：暴跌还没开始.srt"
+      at: 00:13:14
+      zh: 你就拿它的交易量除以它的这个流通股 你就可以得到这个换手率
+      en: "Divide its trading volume by its float shares to get the turnover."
+    - date: '2026-09-08'
+      file: 市场概述2026年9月8日
+      at: 00:03:26
+      zh: 通胀三部分那个service 然后房租然后输入性的产品
+      en: "Shanghao context only: he does not use turnover vs its 21-day average; cited so the doc links a Shanghao episode."
+    open_questions:
+    - Q61
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv
