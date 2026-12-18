@@ -78,6 +78,11 @@ FRED = {
     "fred_cn_private_credit_gdp": ("QCNPAM770A", "China credit to private non-financial sector (% of GDP, BIS, quarterly)", "%", 300, 1),
     "fred_cn_corp_credit_gdp": ("QCNNAM770A", "China credit to non-financial corporations incl. LGFVs (% of GDP, BIS, quarterly)", "%", 300, 1),
     "fred_cn_hh_credit_gdp": ("QCNHAM770A", "China credit to households (% of GDP, BIS, quarterly)", "%", 300, 1),
+    # US shelter & rent inflation supplement on Fed & labor tab (T3, Shanghao S8). US CPI data, not Canadian.
+    # Monthly BLS CPI components; 50-day stale threshold matches CPIAUCSL / CPILFESL.
+    "fred_cpi_shelter": ("CUSR0000SAH1", "US CPI: Shelter (BLS, monthly, SA)", "idx", 50, 1),
+    "fred_cpi_rent": ("CUSR0000SEHA", "US CPI: Rent of primary residence (BLS, monthly, SA)", "idx", 50, 1),
+    "fred_cpi_oer": ("CUSR0000SEHC", "US CPI: Owners' equivalent rent of residences (BLS, monthly, SA)", "idx", 50, 1),
 }
 # Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
 # everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.
@@ -85,7 +90,8 @@ FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "f
                 "fred_psavert", "fred_pce_nom", "fred_pce_real", "fred_cc_delinq",
                 "fred_debt_gdp", "fred_deficit_gdp", "fred_fed_interest", "fred_fed_receipts",
                 "fred_mortgage30", "fred_case_shiller", "fred_new_home_supply",
-                "fred_cn_home_prices", "fred_cn_private_credit_gdp", "fred_cn_corp_credit_gdp", "fred_cn_hh_credit_gdp"}
+                "fred_cn_home_prices", "fred_cn_private_credit_gdp", "fred_cn_corp_credit_gdp", "fred_cn_hh_credit_gdp",
+                "fred_cpi_shelter", "fred_cpi_rent", "fred_cpi_oer"}
 FULL_START = "1990-01-01"
 SERIES = [(sid, lab, unit, st, dec, "FRED") for sid, (_f, lab, unit, st, dec) in FRED.items()]
 

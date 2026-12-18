@@ -364,6 +364,16 @@ DERIVED = {
                       "Yahoo (unofficial, calculated)", ["yh_kre", "yh_xlf"],
                       lambda s: _spread(s.get("yh_kre") or [], s.get("yh_xlf") or [],
                                         lambda k, x: k / x if x else float("nan"))),
+    # US shelter & rent inflation (T3 supplement, Shanghao S8; US CPI data, not Canadian).
+    "cpi_shelter_yoy": ("US CPI Shelter YoY % (BLS via FRED CUSR0000SAH1)", "%", 2, 50,
+                        "FRED / BLS (calculated)", ["fred_cpi_shelter"],
+                        lambda s: yoy_pct_monthly(s.get("fred_cpi_shelter") or [])),
+    "cpi_rent_yoy": ("US CPI Rent of primary residence YoY % (BLS via FRED CUSR0000SEHA)", "%", 2, 50,
+                     "FRED / BLS (calculated)", ["fred_cpi_rent"],
+                     lambda s: yoy_pct_monthly(s.get("fred_cpi_rent") or [])),
+    "cpi_oer_yoy": ("US CPI Owners' equivalent rent (OER) YoY % (BLS via FRED CUSR0000SEHC)", "%", 2, 50,
+                    "FRED / BLS (calculated)", ["fred_cpi_oer"],
+                    lambda s: yoy_pct_monthly(s.get("fred_cpi_oer") or [])),
 }
 
 

@@ -57,6 +57,12 @@ PANELS = [
         C("cpi", "CPI, YoY % (needs FRED key)", ["fred_cpi"], "%", transform="yoy", indicator="labor_inflation", days=1000),
         C("ccpi", "Core CPI, YoY % (needs FRED key)", ["fred_core_cpi"], "%", transform="yoy", indicator="labor_inflation",
           days=1000),
+        C("us_shelter_yoy", "US CPI Shelter YoY % (needs FRED key) / 美国CPI住房通胀同比%（美国数据，非加拿大）",
+          ["cpi_shelter_yoy"], "%", indicator="labor_cpi", days=1825,
+          note="Shanghao S8 (US CPI data, not Canadian; FRED CUSR0000SAH1 YoY). Shanghao cites lagging shelter/rent disinflation as a key downward pull on US CPI. No alert (Q50)."),
+        C("us_rent_oer_yoy", "US CPI Rent vs Owners' Equivalent Rent (OER) YoY % (needs FRED key) / 美国房租与业主等价租金同比%（美国数据）",
+          ["cpi_rent_yoy", "cpi_oer_yoy"], "%", indicator="labor_cpi", days=1825,
+          note="FRED CUSR0000SEHA (primary rent) & CUSR0000SEHC (OER) YoY %. Both lag market asking rents by ~12 months. US data, not Canadian. No alert (Q50)."),
     ]),
     dict(id="positioning", title="Positioning, flows & valuation", topic="T4", charts=[
         C("vix", "VIX and VIX3M", ["vix", "vix3m"], "pts", indicator="vol_gamma"),

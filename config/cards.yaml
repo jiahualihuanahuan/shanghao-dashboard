@@ -218,6 +218,10 @@ open_questions:
     question: "US banks & financials tab (new, T21, Shanghao S7: XLF, KRE, KRE/XLF; US equities, not Canadian): what alert levels, if any, should apply? Shanghao said he is most pessimistic on banks and financials due to political/regulatory gridlock on financial deregulation and eSLR (2026-11-10) and spillover from European credit spreads (2026-10-06), without stating price cut-offs. Alert TBD."
     status: open
     answer: "Open: alert left TBD (null)."
+  Q50:
+    question: "US shelter & rent inflation (T3 supplement, Shanghao S8: FRED CUSR0000SAH1, CUSR0000SEHA, CUSR0000SEHC; US CPI data, not Canadian): what alert level, if any, should apply? Shanghao cites lagging US shelter/rent disinflation as a downward force on CPI (2024-08-20, 2026-09-08, 2026-09-29) without stating a numeric YoY cut-off. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null)."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -3543,6 +3547,54 @@ cards:
       en: "Banks and financial companies are the sector he views as riskier."
     open_questions:
     - Q49
+  us_shelter_yoy:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s8-us-shelter
+    measures: "Year-over-year % change of US CPI Shelter (FRED CUSR0000SAH1, BLS, monthly, seasonally adjusted). US CPI data, not Canadian. Needs FRED_API_KEY."
+    how_to_read: "Shelter is the largest single component of US CPI (~35% weight) and core CPI (~44%). Because BLS samples existing leases, CPI shelter lags private market asking-rent indexes by roughly 9-12 months."
+    his_view: "Shanghao breaks US inflation into services, shelter/rent, and imported goods, repeatedly emphasizing that shelter is a lagging series whose steady downward drift provides disinflationary pressure; he gives no numeric YoY alert."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - date: '2026-09-29'
+      file: 市场概述2026年9月29日
+      at: 00:16:20
+      zh: 往下压力是什么东西 一个是房租啊 就是那个shelter 这个东西呢是有lagging 所以shelter其实一直在往下跑 就是你美国整体房租一直在往下跑
+      en: "Downward pressure on inflation comes from shelter/rent, which is lagging and has been trending steadily lower across the US."
+    - date: '2026-09-08'
+      file: 市场概述2026年9月8日
+      at: 00:03:26
+      zh: 通胀三部分那个service 然后房租然后输入性的产品 那么现在通胀更多的是来自于第三部分
+      en: "Inflation has three parts — services, rent/shelter, and imported goods — with recent pressure coming more from goods."
+    - date: '2024-08-20'
+      file: 2024年8月20日
+      at: 00:21:37
+      zh: 第二方面是shelter 就是我的那个房租的比率上升 导致的这个通胀房租本身就lagging的
+      en: "Shelter/rent is inherently a lagging inflation component."
+    open_questions:
+    - Q50
+  us_rent_oer_yoy:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s8-us-shelter
+    measures: "Year-over-year % change of US CPI Rent of Primary Residence (FRED CUSR0000SEHA) and Owners' Equivalent Rent (FRED CUSR0000SEHC), monthly, SA. US data, not Canadian. Needs FRED_API_KEY."
+    how_to_read: "Splits CPI Shelter into actual tenant rents (Rent of Primary Residence) and implied homeowner rents (OER, the heavier weight in CPI). Both cool with a lag after market rents slow."
+    his_view: "Same Shanghao lagging-rent disinflation framework as US CPI Shelter; no numeric threshold."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - date: '2026-09-29'
+      file: 市场概述2026年9月29日
+      at: 00:16:20
+      zh: 一个是房租啊 就是那个shelter 这个东西呢是有lagging 所以shelter其实一直在往下跑
+      en: "US rent/shelter is lagging and steadily drifting lower."
+    open_questions:
+    - Q50
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

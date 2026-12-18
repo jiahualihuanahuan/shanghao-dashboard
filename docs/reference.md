@@ -34,7 +34,7 @@ docker compose up -d
 |---|---|---|
 | Liquidity & rates | T1 | US 10Y/30Y (live + Treasury), 10Y-2Y, **10Y term premium (FRED)**, **Brent vs 10Y (rebased)**, MOVE (rate-vol proxy), SOFR + p99 spread, TGA, Fed assets / RRP / NFCI (FRED) |
 | Credit & funding | T2 | HY / CCC / IG OAS (FRED), dollar index, CoreWeave as an AI-credit proxy |
-| Fed & labor | T3 | Fed funds, unemployment, payroll change, wages, CPI / core CPI YoY (all FRED) |
+| Fed & labor | T3 | Fed funds, unemployment, payroll change, wages, CPI / core CPI YoY, **US CPI Shelter / Rent / OER YoY** (all FRED; US data, not Canadian; Shanghao S8; alert TBD Q50) |
 | Positioning, flows & valuation | T4/T5 | VIX, VIX3M, term-structure ratio, SKEW, SPX gamma *estimate*, put/call OI, S&P drawdown, CFTC leveraged-fund / asset-manager positions, forward P/E (manual) |
 | AI & semiconductors | T6 | Semis basket, hyperscalers, software vs semis (rebased), capex figures (manual) |
 | Gold & real rates | T11 | Gold futures, **10Y TIPS real yield (FRED DFII10)**, gold vs real-yield rolling correlation, gold/silver ratio (concepts from the second creator, Not Shanghao); **GDX gold miners ETF and GDX / gold futures ratio** (second creator, Not Shanghao; level not comparable with his chart; alert TBD Q43; daily concept pick 2026-12-18) |

@@ -161,3 +161,11 @@ points:
     logic_zh: "Shanghao在2026年11月明确表示银行与金融是他最悲观、认为风险更高的板块，原因包括国会层面可能阻挡金融去监管及eSLR扩表改革，以及欧洲信用利差扩大对美系银行的溢出压力。"
     dashboard_en: "New tab T21 (US banks & financials; US data, not Canadian) tracks XLF, KRE, and the KRE/XLF relative ratio using free Yahoo Finance daily closes. No alerts are set (Q49)."
     dashboard_zh: "新增T21标签页（美国银行与金融板块；美国数据，非加拿大），通过免费Yahoo日频数据跟踪XLF、KRE及KRE/XLF相对比值。不设自动预警（Q49）。"
+  - id: us-shelter-rent
+    cards: [us_shelter_yoy, us_rent_oer_yoy]
+    title_en: "US shelter & rent inflation: CPI Shelter, Rent & OER (Shanghao, US data)"
+    title_zh: "美国住房与房租通胀：CPI Shelter、房租与OER（Shanghao，美国数据）"
+    logic_en: "Shanghao splits US CPI into services, shelter/rent, and imported goods, noting that shelter is inherently lagging and that falling US rents act as a steady downward drag on headline and core CPI."
+    logic_zh: "Shanghao将美国通胀拆分为服务、房租/住房（Shelter）与输入性商品三部分，反复强调房租具有明显滞后性，美国整体房租下行是压低CPI的持续力量。"
+    dashboard_en: "Appended to tab T3 (Fed & labor; US data, not Canadian): US CPI Shelter YoY % (CUSR0000SAH1) and Rent vs OER YoY % (CUSR0000SEHA, CUSR0000SEHC), all monthly via FRED (need FRED_API_KEY). No alerts are set (Q50)."
+    dashboard_zh: "追加至T3标签页（美联储与就业；美国数据，非加拿大）：美国CPI住房同比%（CUSR0000SAH1）及房租与业主等价租金（OER）同比%（CUSR0000SEHA、CUSR0000SEHC），均通过FRED获取（需FRED_API_KEY）。不设自动预警（Q50）。"

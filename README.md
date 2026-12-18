@@ -28,6 +28,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 17 | China property & local-debt restructuring (Shanghao, BIS quarterly) / 中国地产与化债（Shanghao，BIS季度） | [core-china-property-debt](docs/core-china-property-debt.md) |
 | 18 | Hong Kong, China ADRs & A-shares / National Team (Shanghao) / 港股、中概与A股/国家队（Shanghao） | [core-china-equities](docs/core-china-equities.md) |
 | 19 | US banks & financials: XLF & KRE (Shanghao, US data) / 美国银行与金融板块（Shanghao，美国数据） | [core-us-banks](docs/core-us-banks.md) |
+| 20 | US shelter & rent inflation: CPI Shelter, Rent & OER (Shanghao, US data) / 美国住房与房租通胀（Shanghao，美国数据） | [core-us-shelter-rent](docs/core-us-shelter-rent.md) |
 
 ## His thresholds at a glance / 阈值速览
 
