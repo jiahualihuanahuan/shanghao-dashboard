@@ -37,7 +37,7 @@ docker compose up -d
 | Fed & labor | T3 | Fed funds, unemployment, payroll change, wages, CPI / core CPI YoY (all FRED) |
 | Positioning, flows & valuation | T4/T5 | VIX, VIX3M, term-structure ratio, SKEW, SPX gamma *estimate*, put/call OI, S&P drawdown, CFTC leveraged-fund / asset-manager positions, forward P/E (manual) |
 | AI & semiconductors | T6 | Semis basket, hyperscalers, software vs semis (rebased), capex figures (manual) |
-| Gold & real rates | T11 | Gold futures, **10Y TIPS real yield (FRED DFII10)**, gold vs real-yield rolling correlation, gold/silver ratio (concepts from the second creator, Not Shanghao) |
+| Gold & real rates | T11 | Gold futures, **10Y TIPS real yield (FRED DFII10)**, gold vs real-yield rolling correlation, gold/silver ratio (concepts from the second creator, Not Shanghao); **GDX gold miners ETF and GDX / gold futures ratio** (second creator, Not Shanghao; level not comparable with his chart; alert TBD Q43; daily concept pick 2026-12-18) |
 | Europe & France spread | T12 | France 10Y, Germany 10Y (OECD monthly averages, FRED), France-Germany spread in bp (Shanghao's euro sovereign-stress gauge; daily concept pick 2026-12-16) |
 | Stocks vs bonds | T13 | Rolling 60-day correlation of S&P 500 daily returns with a 10Y bond-price proxy (−Δ10Y yield), S&P 500, US 10Y (ClearValue's 60/40 question, Not Shanghao; zero = reference marker, alert TBD Q26; daily concept pick 2026-12-17) |
 | Tariffs, energy, Japan & crypto | T7-T10 | Brent, ULSD-Brent crack, nat gas, USD/JPY, Nikkei, Japan 10Y, yen COT, Bitcoin, USD/CNY |

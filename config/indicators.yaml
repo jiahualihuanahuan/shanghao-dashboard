@@ -119,10 +119,10 @@ indicators:
     min_hits: 1
     keywords: ["crypto", "比特币", "bitcoin", "\\bBTC\\b", "稳定币", "stablecoin", "加密"]
   gold_metals:
-    title: Gold, silver, real yields, central-bank gold buying
+    title: Gold, silver, gold miners, real yields, central-bank gold buying
     topic: T11
     min_hits: 1
-    keywords: ["黄金", "白银", "金银比", "实际利率", "央行购金", "\\bgold\\b", "\\bsilver\\b", "real yield", "TIPS"]
+    keywords: ["黄金", "白银", "金银比", "实际利率", "央行购金", "金矿", "\bgold\b", "\\bsilver\\b", "real yield", "TIPS"]
   europe_france:
     title: Europe, France, euro-area sovereign spreads
     topic: T12

@@ -17,7 +17,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 6 | Positioning and gamma: crowded shorts = violent rebounds / 仓位与Gamma：空头拥挤=剧烈反弹 | [core-positioning-gamma](docs/core-positioning-gamma.md) |
 | 7 | Credit (CCC, HY) as the early warning; AI financing / 信用（CCC、高收益）预警；AI融资 | [core-credit-ai-debt](docs/core-credit-ai-debt.md) |
 | 8 | Methodology: liquidity first / 方法论：先看流动性 | [core-method](docs/core-method.md) |
-| 9 | Gold: real yields vs central banks; gold/silver ratio (second creator, not Shanghao) / 黄金：实际利率与央行购金；金银比（第二位创作者，非Shanghao） | [core-gold-real-rates](docs/core-gold-real-rates.md) |
+| 9 | Gold: real yields vs central banks; gold/silver ratio; gold miners vs gold (second creator, not Shanghao) / 黄金：实际利率与央行购金；金银比；金矿股与黄金（第二位创作者，非Shanghao） | [core-gold-real-rates](docs/core-gold-real-rates.md) |
 | 10 | Europe: France-Germany 10Y spread (OAT-Bund), Shanghao / 欧洲：法德10年期利差（Shanghao） | [core-europe-france-spread](docs/core-europe-france-spread.md) |
 | 11 | Stocks vs bonds: does 60/40 still diversify? (ClearValue, not Shanghao) / 股债关系：60/40还能分散风险吗？（ClearValue，非Shanghao） | [core-stock-bond](docs/core-stock-bond.md) |
 

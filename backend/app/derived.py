@@ -206,6 +206,14 @@ DERIVED = {
     "gold_real10y_corr60": ("Rolling 60-day correlation: gold daily % change vs 10Y real-yield daily change", "corr", 2, 6,
                             "Yahoo (unofficial) / FRED (calculated)", ["yh_gold", "fred_real10y"],
                             lambda s: rolling_corr(s.get("yh_gold") or [], s.get("fred_real10y") or [], pct_a=True)),
+    # Gold tab supplement (daily pick 2026-12-18, second creator, NOT Shanghao): gold-miner ETF price divided by the
+    # gold futures price, on GDX trading dates (gold forward-filled). The LEVEL depends on the instruments chosen
+    # (GDX/GC=F is about 0.02; the creator's chart read about 0.07 with a 38-year mean of about 0.17), so read the
+    # direction and the change, not the level, and never compare it with his numbers.
+    "gdx_gold_ratio": ("Gold miners / gold ratio (GDX price / gold futures price)", "x", 4, 4,
+                       "Yahoo (unofficial) GDX and GC=F (calculated)", ["yh_gdx", "yh_gold"],
+                       lambda s: _spread(s.get("yh_gdx") or [], s.get("yh_gold") or [],
+                                         lambda m, g: m / g if g else float("nan"))),
     # Stocks vs bonds tab (T13, ClearValue, NOT Shanghao): S&P 500 daily % return vs the negative daily change of the
     # US 10Y yield (bond-price proxy). Positive = stocks and bond prices move together (bonds not hedging).
     "stock_bond_corr60": ("Rolling 60-day correlation: S&P 500 daily return vs 10Y bond-price proxy (-change in 10Y yield)",

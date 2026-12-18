@@ -22,7 +22,7 @@ def _cfg():
 def test_gold_panel_exists_with_bilingual_title_and_all_cards():
     p = next(p for p in PANELS if p["id"] == "gold")
     assert "/" in p["title"] and any(ord(ch) > 0x4E00 for ch in p["title"])          # EN / 中文
-    assert [c["id"] for c in p["charts"]] == ["gold", "real10y", "gold_real_corr", "gs_ratio"]
+    assert [c["id"] for c in p["charts"]] == ["gold", "real10y", "gold_real_corr", "gs_ratio", "gdx", "gdx_gold"]  # gdx* added 2026-12-18
     for c in p["charts"]:
         assert any(ord(ch) > 0x4E00 for ch in c["title"]), c["id"]
 
