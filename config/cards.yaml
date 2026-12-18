@@ -222,6 +222,10 @@ open_questions:
     question: "US shelter & rent inflation (T3 supplement, Shanghao S8: FRED CUSR0000SAH1, CUSR0000SEHA, CUSR0000SEHC; US CPI data, not Canadian): what alert level, if any, should apply? Shanghao cites lagging US shelter/rent disinflation as a downward force on CPI (2024-08-20, 2026-09-08, 2026-09-29) without stating a numeric YoY cut-off. Alert TBD."
     status: open
     answer: "Open: alert left TBD (null)."
+  Q51:
+    question: "Oil × CPI danger zone tab (new, T22, second creator / Shepherd Capital Markets, Not Shanghao, M1): should an alert rule combine Brent YoY (+20% to +50%+) with US CPI YoY (3-5%+ vs <=4% sweet spot)? His 30-year study reports average 12m Nasdaq-100 drawdowns of -15% to -25% in small historical samples (n=13/7/13), framed as a risk switch rather than a trading trigger. US CPI is US data, not Canadian. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null); Shepherd's 20%/50% oil YoY and 4%/5% CPI levels shown as observations only."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -3595,6 +3599,98 @@ cards:
       en: "US rent/shelter is lagging and steadily drifting lower."
     open_questions:
     - Q50
+  oil_yoy_danger:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m1-oil-cpi
+    attribution: "Not Shanghao: Oil × CPI danger zone (M1) comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). Paired with US CPI (US data, not Canadian)."
+    measures: "Year-over-year % change of Brent crude spot price (derived from FRED DCOILBRENTEU, EIA via FRED). Needs FRED_API_KEY."
+    how_to_read: "Second creator (Not Shanghao): rising oil prices alone usually require 'doing nothing'; equity danger rises sharply only when large oil YoY spikes (+20% to +50%+) coincide with already-elevated US CPI (3-5%+)."
+    his_view: "Shanghao tracks oil via its bond-yield / rate-volatility channel (see oil_rates on T1), not via Shepherd's Oil × CPI equity matrix."
+    thresholds:
+    - name: "Second creator's +20% / +50% oil YoY study bands - observations, NOT alerts"
+      value: 20
+      unit: '%'
+      not_his: true
+      as_of: '2026-12-18'
+      note: "Context only from Shepherd's 30-year study. Alert level TBD (Q51)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: "30年数据揭秘：石油，通胀，美股之间真正的危险信号.srt"
+      at: 00:08:45
+      zh: 把你的CPI往上抬个1% 1.5%都是一个非常简单的 为什么要关注石油推涨CPI的这样的一种关系
+      en: "An oil spike can easily lift CPI by 1-1.5 percentage points — that is why the oil-to-CPI link matters."
+    - external: true
+      other_creator: true
+      file: "30年数据揭秘：石油，通胀，美股之间真正的危险信号.srt"
+      at: 00:13:07
+      zh: 当通胀是4到5% 或者说5%以上的时候 我们就会看到这个NASDAQ100指数的表现 有一个非常明显的下滑
+      en: "When inflation reaches 4-5% or above 5%, Nasdaq-100 forward performance drops sharply."
+    - date: '2026-09-08'
+      file: 市场概述2026年9月8日
+      at: 00:03:26
+      zh: 通胀三部分那个service 然后房租然后输入性的产品 那么现在通胀更多的是来自于第三部分
+      en: "Shanghao context only (distinct from Shepherd's Oil × CPI matrix): US inflation breaks into services, shelter, and imported goods/commodities."
+    open_questions:
+    - Q51
+  cpi_sweet_spot:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m1-oil-cpi
+    attribution: "Not Shanghao: US CPI sweet-spot framing (M1) comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US CPI data, not Canadian."
+    measures: "US CPI All Items YoY % (derived from FRED CPIAUCSL, BLS, monthly). US inflation data, not Canadian. Needs FRED_API_KEY."
+    how_to_read: "Second creator (Not Shanghao) calls US CPI at or below 4% the equity 'sweet spot', whereas 4-5%+ alongside surging oil historically marked weak 12-month Nasdaq-100 returns."
+    his_view: "Shanghao monitors US CPI on T3 (fed tab) for Fed reaction function; the 4% 'sweet spot' label is Shepherd's, not Shanghao's."
+    thresholds:
+    - name: "Second creator's 4% CPI 'sweet spot' ceiling - observation, NOT an alert"
+      value: 4.0
+      unit: '%'
+      not_his: true
+      as_of: '2026-12-18'
+      note: "Context only from Shepherd's 30-year study. Alert level TBD (Q51)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: "30年数据揭秘：石油，通胀，美股之间真正的危险信号.srt"
+      at: 00:14:46
+      zh: 所谓的这个甜点其实就是在于4% 以及以下的 这样的一些空间里面
+      en: "The equity sweet spot is when CPI stays at 4% and below."
+    - external: true
+      other_creator: true
+      file: "30年数据揭秘：石油，通胀，美股之间真正的危险信号.srt"
+      at: 00:13:10
+      zh: 当通胀是4到5% 或者说5%以上的时候 我们就会看到这个NASDAQ100指数的表现 有一个非常明显的下滑
+      en: "At 4-5% or above 5% CPI, Nasdaq-100 performance deteriorates noticeably."
+    open_questions:
+    - Q51
+  ndx_oil_cpi_ctx:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m1-oil-cpi
+    attribution: "Not Shanghao: Nasdaq-100 context card for the Oil × CPI danger zone study (second creator / Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US equity index."
+    measures: "Nasdaq-100 Index (^NDX), daily close via Yahoo Finance (unofficial)."
+    how_to_read: "Benchmark index tested in Shepherd's 30-year Oil × CPI study. Shown alongside Brent YoY and US CPI YoY for regime context."
+    his_view: "Context card for Shepherd's M1 study; no Shanghao rule attached here."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: idx
+    citations:
+    - external: true
+      other_creator: true
+      file: "30年数据揭秘：石油，通胀，美股之间真正的危险信号.srt"
+      at: 00:13:10
+      zh: 当通胀是4到5% 或者说5%以上的时候 我们就会看到这个NASDAQ100指数的表现 有一个非常明显的下滑
+      en: "Nasdaq-100 performance drops noticeably when inflation enters the 4-5%+ danger zone."
+    open_questions:
+    - Q51
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

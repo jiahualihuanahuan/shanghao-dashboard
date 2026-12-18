@@ -169,3 +169,12 @@ points:
     logic_zh: "Shanghao将美国通胀拆分为服务、房租/住房（Shelter）与输入性商品三部分，反复强调房租具有明显滞后性，美国整体房租下行是压低CPI的持续力量。"
     dashboard_en: "Appended to tab T3 (Fed & labor; US data, not Canadian): US CPI Shelter YoY % (CUSR0000SAH1) and Rent vs OER YoY % (CUSR0000SEHA, CUSR0000SEHC), all monthly via FRED (need FRED_API_KEY). No alerts are set (Q50)."
     dashboard_zh: "追加至T3标签页（美联储与就业；美国数据，非加拿大）：美国CPI住房同比%（CUSR0000SAH1）及房租与业主等价租金（OER）同比%（CUSR0000SEHA、CUSR0000SEHC），均通过FRED获取（需FRED_API_KEY）。不设自动预警（Q50）。"
+  - id: oil-cpi-danger
+    cards: [oil_yoy_danger, cpi_sweet_spot, ndx_oil_cpi_ctx]
+    include_other_creator: true
+    title_en: "Oil × CPI danger zone (second creator / Shepherd, not Shanghao)"
+    title_zh: "油价×CPI危险区（第二位创作者 / Shepherd，非Shanghao）"
+    logic_en: "Shepherd Capital Markets (Not Shanghao) argues that rising oil prices alone usually warrant doing nothing; the real equity risk switch is when oil surges +20% to +50%+ YoY while US CPI is already elevated (4-5%+), whereas CPI <=4% is the equity sweet spot."
+    logic_zh: "Shepherd Capital Markets（非Shanghao）认为油价单边上涨通常不需要操作，真正的风险开关是油价同比大涨20%–50%以上且美国CPI已处于高位（4–5%以上）；CPI<=4%则是股市甜点区。"
+    dashboard_en: "New tab T22 (Oil × CPI danger zone, Not Shanghao; US CPI, not Canadian) pairs derived Brent YoY % (FRED DCOILBRENTEU), US CPI YoY % (FRED CPIAUCSL), and Nasdaq-100 (^NDX). Observations only; no alerts set (Q51)."
+    dashboard_zh: "新增T22标签页（油价×CPI危险区，非Shanghao；美国CPI数据，非加拿大），并列展示布伦特原油同比%（FRED DCOILBRENTEU）、美国CPI同比%（FRED CPIAUCSL）与纳斯达克100（^NDX）。仅作观察参考，不设自动预警（Q51）。"

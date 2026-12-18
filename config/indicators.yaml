@@ -24,6 +24,7 @@ topics:
   T19: China property & local debt
   T20: Hong Kong, China ADRs & A-shares
   T21: US banks & financials
+  T22: Oil x CPI danger zone (Not Shanghao)
 
 indicators:
   rates_10y:
@@ -181,3 +182,8 @@ indicators:
     name: US banks & financials
     min_hits: 1
     keywords: ["银行股", "金融股", "区域银行", "金融去监管", "金融改革", "\\bXLF\\b", "\\bKRE\\b", "\\beSLR\\b"]
+  oil_cpi_regime:
+    topic: T22
+    name: Oil x CPI danger zone (Not Shanghao)
+    min_hits: 1
+    keywords: ["油价", "通胀", "石油", "甜点", "危险区", "\\bCPI\\b", "\\bNDX\\b"]

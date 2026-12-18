@@ -91,7 +91,7 @@ FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "f
                 "fred_debt_gdp", "fred_deficit_gdp", "fred_fed_interest", "fred_fed_receipts",
                 "fred_mortgage30", "fred_case_shiller", "fred_new_home_supply",
                 "fred_cn_home_prices", "fred_cn_private_credit_gdp", "fred_cn_corp_credit_gdp", "fred_cn_hh_credit_gdp",
-                "fred_cpi_shelter", "fred_cpi_rent", "fred_cpi_oer"}
+                "fred_cpi_shelter", "fred_cpi_rent", "fred_cpi_oer", "fred_brent", "fred_cpi"}
 FULL_START = "1990-01-01"
 SERIES = [(sid, lab, unit, st, dec, "FRED") for sid, (_f, lab, unit, st, dec) in FRED.items()]
 

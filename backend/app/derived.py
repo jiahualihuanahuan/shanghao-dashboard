@@ -204,6 +204,22 @@ def ytd_drawdown_pct(s: Series) -> Series:
 
 
 # id -> (label, unit, decimals, stale_days, source, deps(list of base ids), func(series_map)->Series)
+
+def yoy_pct_daily(level: Series) -> Series:
+    """Year-over-year % change of a DAILY series, matching each date against the latest close on or before
+    the same calendar date one year earlier (handles weekends/holidays without row-index drift)."""
+    import bisect
+    dates = [d for d, _ in level]
+    out = []
+    for d, v in level:
+        y, m, day = int(d[:4]) - 1, d[5:7], d[8:10]
+        target = f"{y:04d}-{m}-{day}"
+        i = bisect.bisect_right(dates, target) - 1
+        if i >= 0 and level[i][1]:
+            out.append((d, (v / level[i][1] - 1.0) * 100.0))
+    return out
+
+
 DERIVED = {
     "us10y": ("US 10Y yield (best of live/Treasury)", "%", 3, 4, "Yahoo (unofficial) / US Treasury",
               ["yh_tnx", "ust_10y"], lambda s: pick(s, "yh_tnx", "ust_10y")),
@@ -374,6 +390,13 @@ DERIVED = {
     "cpi_oer_yoy": ("US CPI Owners' equivalent rent (OER) YoY % (BLS via FRED CUSR0000SEHC)", "%", 2, 50,
                     "FRED / BLS (calculated)", ["fred_cpi_oer"],
                     lambda s: yoy_pct_monthly(s.get("fred_cpi_oer") or [])),
+    # Oil x CPI danger zone tab (T22, Shepherd M1, Not Shanghao): daily Brent YoY % & US CPI YoY %.
+    "brent_yoy_pct": ("Brent crude spot YoY % (FRED DCOILBRENTEU)", "%", 1, 7,
+                      "FRED / EIA (calculated)", ["fred_brent"],
+                      lambda s: yoy_pct_daily(s.get("fred_brent") or [])),
+    "us_cpi_yoy": ("US CPI All Items YoY % (FRED CPIAUCSL)", "%", 2, 50,
+                   "FRED / BLS (calculated)", ["fred_cpi"],
+                   lambda s: yoy_pct_monthly(s.get("fred_cpi") or [])),
 }
 
 

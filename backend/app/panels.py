@@ -258,6 +258,18 @@ PANELS = [
           ["kre_xlf_ratio"], "x", indicator="us_banks", days=365,
           note="Falls when US regional banks underperform broad financials (stress in smaller balance sheets or commercial-real-estate/funding exposure). No alert (Q49)."),
     ]),
+    dict(id="oil_cpi_danger", title="Oil × CPI danger zone (Not Shanghao) / 油价×CPI危险区（非Shanghao，美国CPI）",
+         topic="T22", charts=[
+        C("oil_yoy_danger", "Brent crude YoY % (needs FRED key) / 布伦特原油同比%（非Shanghao）",
+          ["brent_yoy_pct"], "%", indicator="oil_cpi_regime", days=1825,
+          note="Shepherd M1 (second creator, Not Shanghao). He flags oil YoY +20% to +50%+ combined with elevated US CPI (3-5%+) as a Nasdaq-100 risk-switch regime, not a standalone buy/sell rule. No alert (Q51)."),
+        C("cpi_sweet_spot", "US CPI YoY % — Shepherd's <4% sweet spot vs 4-5%+ danger zone (needs FRED key) / 美国CPI同比%（美国数据，非加拿大）",
+          ["us_cpi_yoy"], "%", indicator="oil_cpi_regime", days=1825,
+          note="US CPIAUCSL YoY % (US data, not Canadian). Second creator (Not Shanghao) calls CPI <=4% the equity sweet spot and 4-5%+ paired with oil spikes the danger zone. Observations only, no alert (Q51)."),
+        C("ndx_oil_cpi_ctx", "Nasdaq-100 (^NDX) — equity context for Oil × CPI regime / 纳斯达克100（油价×CPI研究标的）",
+          ["yh_ndx"], "idx", indicator="oil_cpi_regime", days=365,
+          note="Context benchmark for Shepherd's 30-year Oil × CPI study (Not Shanghao). Yahoo unofficial daily close. No alert (Q51)."),
+    ]),
     dict(id="macro", title="Tariffs, energy, Japan & crypto", topic="T7", charts=[
         C("brent", "Brent", ["brent"], "USD/bbl", indicator="energy"),
         C("crack", "ULSD-Brent crack", ["diesel_crack"], "USD/bbl", indicator="energy",
