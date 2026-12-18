@@ -411,6 +411,21 @@ DERIVED = {
                                                                    s.get("eia_crude_spr") or [])
                                        for r in [dict(s.get("eia_refinery_inputs") or []).get(d)]
                                        if r]),
+    # Uranium & copper miners tab (T24, Shepherd Not Shanghao).
+    "ccj_z200": ("CCJ Z-score vs its 200-day average", "z", 2, 5, "Yahoo (calculated)", ["yh_ccj"],
+                 lambda s: ma200_zscore(s.get("yh_ccj") or [])),
+    "ccj_drawdown_pct": ("CCJ drawdown from 52w high (%)", "%", 1, 4, "Yahoo (calculated)", ["yh_ccj"],
+                         lambda s: _drawdown(s.get("yh_ccj") or [])),
+    "uun_drawdown_pct": ("Sprott Physical Uranium Trust (U.UN) drawdown from 52w high (%)", "%", 1, 4,
+                         "Yahoo (calculated)", ["yh_uun"], lambda s: _drawdown(s.get("yh_uun") or [])),
+    "copper_drawdown_pct": ("Copper futures (HG=F) drawdown from 52w high (%)", "%", 1, 4,
+                            "Yahoo (calculated)", ["yh_copper"], lambda s: _drawdown(s.get("yh_copper") or [])),
+    "copx_drawdown_pct": ("Copper Miners ETF (COPX) drawdown from 52w high (%)", "%", 1, 4,
+                          "Yahoo (calculated)", ["yh_copx"], lambda s: _drawdown(s.get("yh_copx") or [])),
+    "ivn_copper_ratio": ("Ivanhoe Mines (IVN.TO, CAD) / Copper futures (HG=F, USD/lb) ratio", "x", 2, 4,
+                         "Yahoo (calculated)", ["yh_ivn", "yh_copper"],
+                         lambda s: _spread(s.get("yh_ivn") or [], s.get("yh_copper") or [],
+                                           lambda ivn, cu: ivn / cu if cu else float("nan"))),
 }
 
 

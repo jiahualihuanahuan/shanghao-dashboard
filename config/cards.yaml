@@ -230,6 +230,14 @@ open_questions:
     question: "US crude days of supply tab (new, T23, second creator / Shepherd Capital Markets, Not Shanghao, M2; US EIA data, not Canadian): what alert levels, if any, should apply to US commercial days of supply (stocks / refinery inputs, ~24 days), total days incl. SPR (~40 days), or SPR level? Shepherd's video unpacks a BofA '43 days' headline into commercial stocks (409.7 Mbbl / 17.1 Mbbl/d ≈ 24 days) plus SPR without setting a trigger. Alert TBD."
     status: open
     answer: "Open: alert left TBD (null)."
+  Q53:
+    question: "Uranium & copper miners tab (new, T24, second creator / Shepherd Capital Markets, Not Shanghao): what alert levels, if any, should apply to CCJ 200DMA Z-score and commodity-vs-miner drawdowns (U.UN vs CCJ, HG=F vs COPX)? Shepherd cites CCJ Z=-2.93 / -3.46 and drawdown gaps (-24% vs -57%; -19.4% vs -41%) as descriptive examples, not fixed triggers. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null)."
+  Q54:
+    question: "Uranium & copper miners tab (T24, second creator / Shepherd Capital Markets, Not Shanghao): should FCX's $29-$36 fair-value range (initial test ~$35, target avg ~$30) or IVN/copper ratio carry any alert? FCX's $29-$36 band is Shepherd's personal valuation estimate from one episode, not an automated rule. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null); Shepherd's $29-$36 band shown as observation only."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -3796,6 +3804,128 @@ cards:
       en: "Daily refinery crude inputs (~17.1 Mbbl/d) form the denominator for days of supply."
     open_questions:
     - Q52
+  ccj_z200:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m3-miners-metals
+    attribution: "Not Shanghao: CCJ 200DMA Z-score comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv)."
+    measures: "Z-score of Cameco (CCJ) daily close vs its trailing 200-trading-day mean: (close - MA200) / stdev200, derived from Yahoo Finance."
+    how_to_read: "Second creator (Not Shanghao) uses distance and Z-score vs the 200-day average to gauge extreme oversold conditions in miners before checking whether the thesis is still intact."
+    his_view: "Shanghao does not cover CCJ or uranium miners; his 2026-09-08 remark on commodities is cited only for context."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: z
+    citations:
+    - external: true
+      other_creator: true
+      file: "铀价全年没跌，CCJ却跌超30%：凭什么它还是铀矿龙头？.srt"
+      at: 00:00:35
+      zh: CCJ收盘在了88.06 它现在这个价格距离自己的200日均线是差了16%左右 也就是说它现在的Zscore是负的 接近3左右
+      en: "CCJ closed ~16% below its 200-day average with a Z-score near -3."
+    - date: '2026-09-08'
+      file: 市场概述2026年9月8日
+      at: 00:03:26
+      zh: 通胀三部分那个service 然后房租然后输入性的产品
+      en: "Shanghao context only: does not track individual uranium/copper miners."
+    open_questions:
+    - Q53
+  uranium_miner_dd:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m3-miners-metals
+    attribution: "Not Shanghao: physical uranium vs miner drawdown comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv)."
+    measures: "Rolling 52-week drawdown % from high for Sprott Physical Uranium Trust (U-UN.TO, TSX CAD) and Cameco (CCJ, USD), derived from Yahoo Finance."
+    how_to_read: "Second creator (Not Shanghao) compares commodity drawdowns against miner equity drawdowns to separate market-wide de-risking from a broken commodity thesis."
+    his_view: "Shepherd framework only; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: "面对市场巨震，如何判断投资逻辑是否还在？说说我的矿股.srt"
+      at: 00:00:41
+      zh: 实体的铀矿跌了24% 铀矿股比如说CCJ跌了57%
+      en: "Physical uranium fell ~24% while uranium miner CCJ fell ~57% over the same drawdown."
+    open_questions:
+    - Q53
+  copper_miner_dd:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m3-miners-metals
+    attribution: "Not Shanghao: copper vs copper-miner drawdown comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv)."
+    measures: "Rolling 52-week drawdown % from high for COMEX copper futures (HG=F) and Global X Copper Miners ETF (COPX), derived from Yahoo Finance."
+    how_to_read: "Second creator (Not Shanghao) highlights that copper miners amplify copper drawdowns during equity sell-offs, prompting his four-layer thesis check before rebalancing."
+    his_view: "Shepherd framework only; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: "面对市场巨震，如何判断投资逻辑是否还在？说说我的矿股.srt"
+      at: 00:00:51
+      zh: 铜矿股的ETF跌了41% 但是这个铜矿本身跌了只有19.4%
+      en: "Copper miners ETF fell 41% while copper itself fell 19.4%."
+    open_questions:
+    - Q53
+  ivn_copper_ratio:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m3-miners-metals
+    attribution: "Not Shanghao: IVN/copper ratio comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv)."
+    measures: "Ivanhoe Mines (IVN.TO, CAD) divided by COMEX copper futures (HG=F, USD/lb), derived from Yahoo Finance."
+    how_to_read: "Tracks Ivanhoe Mines' relative valuation/performance against copper itself. Because IVN.TO is priced in CAD and HG=F in USD/lb, compare against its own history rather than cross-instrument absolutes."
+    his_view: "Shepherd framework only; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: x
+    citations:
+    - external: true
+      other_creator: true
+      file: "面对市场巨震，如何判断投资逻辑是否还在？说说我的矿股.srt"
+      at: 00:01:01
+      zh: 铜矿股的一些头牌股票 比如说FCX跌了43% IVN跌了66%
+      en: "Leading copper miners such as FCX (-43%) and IVN (-66%) fell much harder than copper."
+    open_questions:
+    - Q54
+  fcx_fair_value:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m3-miners-metals
+    attribution: "Not Shanghao: FCX fair-value range comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv)."
+    measures: "Freeport-McMoRan (FCX, USD), daily close via Yahoo Finance (unofficial)."
+    how_to_read: "Second creator (Not Shanghao) combined Wall Street analyst estimates ($29-$32) and his own model ($33-$36) into a $29-$36 fair-value band, noting ~$30 or below as closer to the cheap end. Personal estimate only, NOT an automated buy signal."
+    his_view: "Shepherd single-stock valuation exercise; not Shanghao."
+    thresholds:
+    - name: "Second creator's $29-$36 fair-value band (lower bound $29) - personal estimate, NOT an alert"
+      value: 29
+      unit: USD
+      not_his: true
+      as_of: '2026-12-18'
+      note: "Shepherd's personal valuation range ($29-$36). Alert level TBD (Q54)."
+    - name: "Second creator's $29-$36 fair-value band (upper bound $36) - personal estimate, NOT an alert"
+      value: 36
+      unit: USD
+      not_his: true
+      as_of: '2026-12-18'
+      note: "Shepherd's personal valuation range ($29-$36). Alert level TBD (Q54)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: USD
+    citations:
+    - external: true
+      other_creator: true
+      file: "硬核分析FCX：合理估值范围与个人投资逻辑分享.srt"
+      at: 00:19:01
+      zh: 合理的估值范围差不多 就是29块钱到36块钱 差不多这样的一个区间 如果它能到30以下 或者说30左右 那就倾向于稍微便宜一些
+      en: "Estimates FCX's reasonable valuation range at roughly $29-$36, with ~$30 or below leaning cheaper."
+    open_questions:
+    - Q54
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

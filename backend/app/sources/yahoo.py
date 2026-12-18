@@ -53,6 +53,13 @@ SYMBOLS = {
     # US banks & financials tab (T21, Shanghao S7). US equities, not Canadian.
     "yh_xlf": ("XLF", "Financial Select Sector SPDR ETF (XLF)", "USD", 2),
     "yh_kre": ("KRE", "SPDR S&P Regional Banking ETF (KRE)", "USD", 2),
+    # Uranium & copper miners tab (T24, Shepherd Not Shanghao).
+    "yh_ccj": ("CCJ", "Cameco Corp. (CCJ, uranium miner)", "USD", 2),
+    "yh_uun": ("U-UN.TO", "Sprott Physical Uranium Trust (U.UN, TSX, CAD)", "CAD", 2),
+    "yh_copper": ("HG=F", "Copper futures (COMEX front, USD/lb)", "USD/lb", 3),
+    "yh_copx": ("COPX", "Global X Copper Miners ETF (COPX)", "USD", 2),
+    "yh_fcx": ("FCX", "Freeport-McMoRan (FCX, copper/gold miner)", "USD", 2),
+    "yh_ivn": ("IVN.TO", "Ivanhoe Mines (IVN.TO, TSX, CAD)", "CAD", 2),
 }
 SERIES = [(sid, f"{lab} [Yahoo, unofficial]", unit, 4, dec, "Yahoo Finance (unofficial)")
           for sid, (_sym, lab, unit, dec) in SYMBOLS.items()]

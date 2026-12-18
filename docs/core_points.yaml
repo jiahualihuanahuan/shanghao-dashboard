@@ -187,3 +187,12 @@ points:
     logic_zh: "Shepherd Capital Markets（非Shanghao）拆解“美国原油储备仅剩43天”的说法：将EIA周频商业原油库存（按炼厂日投入约24天）与战略石油储备（SPR）分开，指出总天数下降的主因是SPR释放而非商业库存枯竭。"
     dashboard_en: "New tab T23 (US crude days of supply, Not Shanghao; US EIA weekly data, not Canadian, no API key) fetches EIA WCESTUS1, WCSSTUS1, and WCRRIUS2 and computes commercial and total (incl. SPR) days of supply. No alerts are set (Q52)."
     dashboard_zh: "新增T23标签页（美国原油库存天数，非Shanghao；美国EIA周频数据，非加拿大，无需API Key），拉取EIA WCESTUS1、WCSSTUS1与WCRRIUS2并计算商业与含SPR总库存天数。不设自动预警（Q52）。"
+  - id: miners-metals
+    cards: [ccj_z200, uranium_miner_dd, copper_miner_dd, ivn_copper_ratio, fcx_fair_value]
+    include_other_creator: true
+    title_en: "Uranium & copper miners: 200DMA Z-score, drawdowns & FCX band (Shepherd, not Shanghao)"
+    title_zh: "铀矿与铜矿股：200日线Z-score、回撤背离与FCX估值带（Shepherd，非Shanghao）"
+    logic_en: "Shepherd Capital Markets (Not Shanghao) tracks miner oversold extremes via 200-day moving-average Z-scores (CCJ), compares commodity vs miner drawdowns (U.UN vs CCJ, copper vs COPX) to test whether equity sell-offs diverge from commodity fundamentals, tracks IVN/copper relative performance, and anchors FCX against his personal $29-$36 valuation band."
+    logic_zh: "Shepherd Capital Markets（非Shanghao）通过200日均线Z-score（CCJ）衡量矿股超卖程度，对比实物大宗与矿股回撤（U.UN vs CCJ、铜 vs COPX）以检验价格与基本面是否背离，跟踪IVN/铜相对比值，并以个人估算的29–36美元作为FCX估值参考带。"
+    dashboard_en: "New tab T24 (Uranium & copper miners, Not Shanghao) uses free Yahoo Finance daily closes (CCJ, U-UN.TO, HG=F, COPX, IVN.TO, FCX) and derived 200DMA Z-score, 52w drawdowns, and IVN/copper ratio. No alerts are set (Q53-Q54)."
+    dashboard_zh: "新增T24标签页（铀矿与铜矿股，非Shanghao），采用免费Yahoo日频数据（CCJ、U-UN.TO、HG=F、COPX、IVN.TO、FCX）计算200日线Z-score、52周回撤与IVN/铜比值。不设自动预警（Q53-Q54）。"

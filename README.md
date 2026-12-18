@@ -31,6 +31,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 20 | US shelter & rent inflation: CPI Shelter, Rent & OER (Shanghao, US data) / 美国住房与房租通胀（Shanghao，美国数据） | [core-us-shelter-rent](docs/core-us-shelter-rent.md) |
 | 21 | Oil × CPI danger zone (second creator, not Shanghao) / 油价×CPI危险区（非Shanghao） | [core-oil-cpi-danger](docs/core-oil-cpi-danger.md) |
 | 22 | US crude days of supply (second creator, not Shanghao, US EIA) / 美国原油库存天数（非Shanghao） | [core-us-crude-supply](docs/core-us-crude-supply.md) |
+| 23 | Uranium & copper miners: 200DMA Z-score, drawdowns & FCX band (second creator, not Shanghao) / 铀矿与铜矿股（非Shanghao） | [core-miners-metals](docs/core-miners-metals.md) |
 
 ## His thresholds at a glance / 阈值速览
 
