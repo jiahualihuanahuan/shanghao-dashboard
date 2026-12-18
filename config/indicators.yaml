@@ -23,6 +23,7 @@ topics:
   T18: Silver & oil as crash / inflation hedges (commodities vs equities)
   T19: China property & local debt
   T20: Hong Kong, China ADRs & A-shares
+  T21: US banks & financials
 
 indicators:
   rates_10y:
@@ -175,3 +176,8 @@ indicators:
     name: Hong Kong, China ADRs & A-shares
     min_hits: 1
     keywords: ["港股", "恒生", "中概", "A股", "沪深300", "国家队", "汇金", "上证", "\\bHSI\\b", "\\bKWEB\\b"]
+  us_banks:
+    topic: T21
+    name: US banks & financials
+    min_hits: 1
+    keywords: ["银行股", "金融股", "区域银行", "金融去监管", "金融改革", "\\bXLF\\b", "\\bKRE\\b", "\\beSLR\\b"]

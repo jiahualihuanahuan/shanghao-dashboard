@@ -214,6 +214,10 @@ open_questions:
     question: "A-shares & state-fund support (T20, Shanghao S5: 000001.SS, 510300.SS, ASHR): what alert levels, if any, should apply? Shanghao cites Central Huijin selling ~200bn RMB near the Oct 2024 top (2024-10-15) and later discusses structural changes in A-shares (2026-06-09), without numeric index rules. Daily state-fund ETF flow data is not available via a free API, so 510300.SS tracks price only. Alert TBD."
     status: open
     answer: "Open: alert left TBD (null)."
+  Q49:
+    question: "US banks & financials tab (new, T21, Shanghao S7: XLF, KRE, KRE/XLF; US equities, not Canadian): what alert levels, if any, should apply? Shanghao said he is most pessimistic on banks and financials due to political/regulatory gridlock on financial deregulation and eSLR (2026-11-10) and spillover from European credit spreads (2026-10-06), without stating price cut-offs. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null)."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -3467,6 +3471,78 @@ cards:
       en: "Notes potential fundamental changes in A-shares after a decade of flat performance."
     open_questions:
     - Q48
+  us_xlf:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s7-us-banks
+    measures: "Financial Select Sector SPDR Fund (XLF, USD), daily close via Yahoo Finance (unofficial). US equity sector ETF, not Canadian banks."
+    how_to_read: "Broad US financials benchmark (money-center banks, asset managers, insurers, payment networks). Sensitive to Treasury yield-curve slope, credit spreads, and bank-capital/deregulation policy (such as eSLR)."
+    his_view: "Shanghao said on 2026-11-10 that banks and financials are the sector he is most pessimistic on / views as riskiest, citing political roadblocks to financial deregulation and eSLR balance-sheet expansion; earlier (2026-10-06) he noted European credit-spread stress limits US bank upside. No numeric price rule."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: USD
+    citations:
+    - date: '2026-11-10'
+      file: 市场概述2026年11月10日
+      at: 00:23:08
+      zh: 我比较悲观的或者我觉得比较危险的是 银行 银行和金融的公司
+      en: "The sector he is most pessimistic on / views as riskier is banks and financial companies."
+    - date: '2026-11-10'
+      file: 市场概述2026年11月10日
+      at: 00:29:09
+      zh: 议会一定会block所有要做的金融改革和金融去监管改革 就不可能在议会里面过
+      en: "Congress would block financial reform and financial deregulation bills."
+    - date: '2026-10-06'
+      file: 市场概述2026年10月6日
+      at: 00:28:51
+      zh: 因为欧洲的credit spread 这个欧系的银行股票要开始跌 然后美系的银行能撑住的赔率是很小
+      en: "With widening European credit spreads hitting European banks, the odds of US banks holding up well are low."
+    open_questions:
+    - Q49
+  us_kre:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s7-us-banks
+    measures: "SPDR S&P Regional Banking ETF (KRE, USD), daily close via Yahoo Finance (unofficial). US regional banks, not Canadian."
+    how_to_read: "Equal-weighted US regional bank ETF. More exposed than XLF to deposit funding costs, commercial real estate (CRE) credit quality, and bank-regulation tightening."
+    his_view: "Same Shanghao regulatory and credit-spread caution on US banks (2026-11-10, 2026-10-06); no numeric KRE cut-off."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: USD
+    citations:
+    - date: '2026-11-10'
+      file: 市场概述2026年11月10日
+      at: 00:23:08
+      zh: 我比较悲观的或者我觉得比较危险的是 银行 银行和金融的公司
+      en: "Banks and financial companies are the sector he is most pessimistic on."
+    - date: '2026-11-10'
+      file: 市场概述2026年11月10日
+      at: 00:26:15
+      zh: 比方说ESLR是让那个银行可以扩表买更多债 可以买更多资产 ESLR你不搞的话
+      en: "Without eSLR reform, banks have less room to expand balance sheets to buy Treasuries and other assets."
+    open_questions:
+    - Q49
+  kre_xlf_ratio:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s7-us-banks
+    measures: "Ratio of KRE to XLF daily closes (derived from Yahoo Finance). US banks only, not Canadian."
+    how_to_read: "Measures US regional-bank relative strength against broad US financials. A falling ratio signals stress concentrated in regional balance sheets versus large diversified financials."
+    his_view: "Context metric paired with Shanghao's cautious view on US banks and financial regulation; no numeric ratio threshold."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: x
+    citations:
+    - date: '2026-11-10'
+      file: 市场概述2026年11月10日
+      at: 00:23:08
+      zh: 我比较悲观的或者我觉得比较危险的是 银行 银行和金融的公司
+      en: "Banks and financial companies are the sector he views as riskier."
+    open_questions:
+    - Q49
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

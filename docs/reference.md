@@ -47,6 +47,7 @@ docker compose up -d
 | Silver & oil: crash & inflation hedges? | T18 | Silver futures price (Yahoo SI=F), gold/oil ratio (GC=F / BZ=F, barrels of Brent per oz), silver & gold vs S&P 500 and Brent vs S&P 500 rolling 60-day correlation of daily % returns (ClearValue Round 5 C6, Not Shanghao; alerts TBD Q40-Q42; no API key; ~1y Yahoo history) |
 | China property & local debt | T19 | China real residential property prices & YoY (FRED/BIS QCNR628BIS), private/corporate(incl. LGFV)/household credit % of GDP (QCNPAM770A, QCNNAM770A, QCNHAM770A; quarterly, need FRED_API_KEY; Shanghao S3; alerts TBD Q45-Q46) |
 | Hong Kong, China ADRs & A-shares | T20 | Hang Seng (^HSI), Hang Seng TECH ETF (3033.HK), KWEB, Shanghai Composite (000001.SS), CSI 300 ETF (510300.SS, National Team proxy), ASHR (Yahoo unofficial; Shanghao S4 & S5; alerts TBD Q47-Q48) |
+| US banks & financials | T21 | XLF, KRE, KRE/XLF ratio (Yahoo unofficial; US equities, not Canadian; Shanghao S7; alert TBD Q49) |
 | Tariffs, energy, Japan & crypto | T7-T10 | Brent, ULSD-Brent crack, nat gas, USD/JPY, Nikkei, Japan 10Y, yen COT, Bitcoin, USD/CNY |
 | Shanghao stance | all | Curated summary (`config/stance.yaml`): latest stance, what would change his mind, levels he has cited, timeline of calls 2024-05 → 2026-11, his framework - every item linked to its episode |
 | Shanghao view | all | Per indicator: his latest dated statements with `youtu.be/<id>?t=<sec>` links (links to the video start for untimed transcripts) |

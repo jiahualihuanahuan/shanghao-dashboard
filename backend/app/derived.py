@@ -359,6 +359,11 @@ DERIVED = {
     "cn_home_prices_yoy": ("China real residential property prices YoY (BIS via FRED)", "%", 1, 300,
                            "FRED / BIS QCNR628BIS (calculated)", ["fred_cn_home_prices"],
                            lambda s: yoy_pct_monthly(s.get("fred_cn_home_prices") or [])),
+    # US banks & financials tab (T21, Shanghao S7): regional banks vs broad financials relative ratio.
+    "kre_xlf_ratio": ("KRE / XLF ratio (US regional banks vs broad financials)", "x", 3, 4,
+                      "Yahoo (unofficial, calculated)", ["yh_kre", "yh_xlf"],
+                      lambda s: _spread(s.get("yh_kre") or [], s.get("yh_xlf") or [],
+                                        lambda k, x: k / x if x else float("nan"))),
 }
 
 

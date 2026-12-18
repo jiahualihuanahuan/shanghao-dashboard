@@ -240,6 +240,18 @@ PANELS = [
           ["yh_ashr"], "USD", indicator="cn_equities", days=365,
           note="US-listed CSI 300 A-shares ETF in USD (reflects both A-share price and USD/CNY). No alert (Q48)."),
     ]),
+    dict(id="us_banks", title="US banks & financials: XLF & KRE / 美国银行与金融板块（美国数据，非加拿大）",
+         topic="T21", charts=[
+        C("us_xlf", "US Financial Select Sector ETF (XLF) / 美国金融板块ETF（XLF）",
+          ["yh_xlf"], "USD", indicator="us_banks", days=365,
+          note="Shanghao S7 (US equities, not Canadian). Shanghao flagged banks & financials as his most pessimistic sector on regulatory/deregulation risk (2026-11-10). No alert (Q49)."),
+        C("us_kre", "US Regional Banking ETF (KRE) / 美国区域银行ETF（KRE）",
+          ["yh_kre"], "USD", indicator="us_banks", days=365,
+          note="US regional banks proxy (more rate-, credit-, and regulation-sensitive than diversified financials). US data, not Canadian. No alert (Q49)."),
+        C("kre_xlf_ratio", "KRE / XLF ratio (regional banks vs broad financials) / 区域银行÷综合金融比值（KRE/XLF）",
+          ["kre_xlf_ratio"], "x", indicator="us_banks", days=365,
+          note="Falls when US regional banks underperform broad financials (stress in smaller balance sheets or commercial-real-estate/funding exposure). No alert (Q49)."),
+    ]),
     dict(id="macro", title="Tariffs, energy, Japan & crypto", topic="T7", charts=[
         C("brent", "Brent", ["brent"], "USD/bbl", indicator="energy"),
         C("crack", "ULSD-Brent crack", ["diesel_crack"], "USD/bbl", indicator="energy",

@@ -153,3 +153,11 @@ points:
     logic_zh: "Shanghao将港股与中概视为受政策驱动的战术性上行尾部风险交易，并关注中美股市之间的跨境资金轮动；对A股则重点跟踪中央汇金/国家队在关键位置的买卖行为，以及沪深300大盘与量化小盘的分化。"
     dashboard_en: "New tab T20 (Hong Kong, China ADRs & A-shares) tracks six free Yahoo Finance daily series: Hang Seng Index (^HSI), CSOP Hang Seng TECH ETF (3033.HK), KWEB, Shanghai Composite (000001.SS), CSI 300 ETF (510300.SS, National Team proxy), and ASHR. No alerts are set (Q47-Q48)."
     dashboard_zh: "新增T20标签页（港股、中概与A股/国家队），接入6个免费Yahoo日频标的：恒生指数（^HSI）、恒生科技ETF（3033.HK）、中概互联网ETF（KWEB）、上证指数（000001.SS）、沪深300ETF（510300.SS，国家队常用标的）与美股沪深300ETF（ASHR）。不设自动预警（Q47-Q48）。"
+  - id: us-banks
+    cards: [us_xlf, us_kre, kre_xlf_ratio]
+    title_en: "US banks & financials: XLF, KRE & regional/broad ratio (Shanghao, US data)"
+    title_zh: "美国银行与金融板块：XLF、KRE与区域/综合比值（Shanghao，美国数据）"
+    logic_en: "Shanghao identified US banks and financials as the sector he is most pessimistic on (Nov 2026), pointing to political/congressional roadblocks to financial deregulation and eSLR balance-sheet relief, alongside spillover risk from wider European credit spreads (Oct 2026)."
+    logic_zh: "Shanghao在2026年11月明确表示银行与金融是他最悲观、认为风险更高的板块，原因包括国会层面可能阻挡金融去监管及eSLR扩表改革，以及欧洲信用利差扩大对美系银行的溢出压力。"
+    dashboard_en: "New tab T21 (US banks & financials; US data, not Canadian) tracks XLF, KRE, and the KRE/XLF relative ratio using free Yahoo Finance daily closes. No alerts are set (Q49)."
+    dashboard_zh: "新增T21标签页（美国银行与金融板块；美国数据，非加拿大），通过免费Yahoo日频数据跟踪XLF、KRE及KRE/XLF相对比值。不设自动预警（Q49）。"

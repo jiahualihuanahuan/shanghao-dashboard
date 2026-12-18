@@ -50,6 +50,9 @@ SYMBOLS = {
     "yh_ssec": ("000001.SS", "Shanghai Composite Index (SSE)", "pts", 0),
     "yh_csi300_etf": ("510300.SS", "Huatai-PineBridge CSI 300 ETF (510300.SS)", "CNY", 3),
     "yh_ashr": ("ASHR", "Xtrackers Harvest CSI 300 China A-Shares ETF (ASHR)", "USD", 2),
+    # US banks & financials tab (T21, Shanghao S7). US equities, not Canadian.
+    "yh_xlf": ("XLF", "Financial Select Sector SPDR ETF (XLF)", "USD", 2),
+    "yh_kre": ("KRE", "SPDR S&P Regional Banking ETF (KRE)", "USD", 2),
 }
 SERIES = [(sid, f"{lab} [Yahoo, unofficial]", unit, 4, dec, "Yahoo Finance (unofficial)")
           for sid, (_sym, lab, unit, dec) in SYMBOLS.items()]
