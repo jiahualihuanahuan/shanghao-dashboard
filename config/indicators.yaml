@@ -28,6 +28,7 @@ topics:
   T23: US crude days of supply (Not Shanghao)
   T24: Uranium & copper miners (Not Shanghao)
   T25: Energy positioning & sector rotation (Not Shanghao)
+  T26: 200-day MA distance & Z-score (Not Shanghao)
 
 indicators:
   rates_10y:
@@ -205,3 +206,8 @@ indicators:
     name: Energy positioning & sector rotation (Not Shanghao)
     min_hits: 1
     keywords: ["油气", "相对强度", "板块轮动", "净多头", "\\bXEG\\b", "\\bXLE\\b", "\\bbeta\\b"]
+  ma200_commodities:
+    topic: T26
+    name: 200-day MA distance & Z-score (Not Shanghao)
+    min_hits: 1
+    keywords: ["200日均线", "200日的均线", "Zscore", "Z-score", "\\bZ score\\b", "超卖"]

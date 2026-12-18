@@ -243,6 +243,13 @@ def rolling_beta(asset: Series, bench: Series, window: int = CORR_WINDOW) -> Ser
     return out
 
 
+
+def ma200_distance_pct(s: Series, n: int = MA_WINDOW) -> Series:
+    """% distance of the close from its own n-day average: (close / MA_n - 1) * 100 (M5, Shepherd, Not Shanghao)."""
+    ma = dict(_ma200(s, n))
+    return [(d, (v / ma[d] - 1.0) * 100.0) for d, v in s if ma.get(d)]
+
+
 DERIVED = {
     "us10y": ("US 10Y yield (best of live/Treasury)", "%", 3, 4, "Yahoo (unofficial) / US Treasury",
               ["yh_tnx", "ust_10y"], lambda s: pick(s, "yh_tnx", "ust_10y")),
@@ -468,6 +475,33 @@ DERIVED = {
                    "Yahoo (calculated)", ["yh_gld", "yh_spy"],
                    lambda s: _spread(s.get("yh_gld") or [], s.get("yh_spy") or [],
                                      lambda a, b: a / b if b else float("nan"))),
+    # 200-day MA distance & Z-score for commodities/miners (T26, Shepherd M5, Not Shanghao). Extends spx_z200.
+    "gold_z200": ("Gold futures Z-score vs its 200-day average", "z", 2, 5, "Yahoo (calculated)", ["yh_gold"],
+                  lambda s: ma200_zscore(s.get("yh_gold") or [])),
+    "gold_dist200": ("Gold futures distance from its 200-day average (%)", "%", 1, 5, "Yahoo (calculated)", ["yh_gold"],
+                     lambda s: ma200_distance_pct(s.get("yh_gold") or [])),
+    "gdx_z200": ("GDX gold miners ETF Z-score vs its 200-day average", "z", 2, 5, "Yahoo (calculated)", ["yh_gdx"],
+                 lambda s: ma200_zscore(s.get("yh_gdx") or [])),
+    "gdx_dist200": ("GDX gold miners ETF distance from its 200-day average (%)", "%", 1, 5, "Yahoo (calculated)", ["yh_gdx"],
+                    lambda s: ma200_distance_pct(s.get("yh_gdx") or [])),
+    "ccj_dist200": ("CCJ distance from its 200-day average (%)", "%", 1, 5, "Yahoo (calculated)", ["yh_ccj"],
+                    lambda s: ma200_distance_pct(s.get("yh_ccj") or [])),
+    "uun_z200": ("Sprott Physical Uranium Trust (U.UN) Z-score vs its 200-day average", "z", 2, 5, "Yahoo (calculated)",
+                 ["yh_uun"], lambda s: ma200_zscore(s.get("yh_uun") or [])),
+    "uun_dist200": ("Sprott Physical Uranium Trust (U.UN) distance from its 200-day average (%)", "%", 1, 5,
+                    "Yahoo (calculated)", ["yh_uun"], lambda s: ma200_distance_pct(s.get("yh_uun") or [])),
+    "wti_z200": ("WTI crude futures Z-score vs its 200-day average", "z", 2, 5, "Yahoo (calculated)", ["yh_wti"],
+                 lambda s: ma200_zscore(s.get("yh_wti") or [])),
+    "wti_dist200": ("WTI crude futures distance from its 200-day average (%)", "%", 1, 5, "Yahoo (calculated)", ["yh_wti"],
+                    lambda s: ma200_distance_pct(s.get("yh_wti") or [])),
+    "xle_z200": ("US Energy ETF (XLE) Z-score vs its 200-day average", "z", 2, 5, "Yahoo (calculated)", ["yh_xle"],
+                 lambda s: ma200_zscore(s.get("yh_xle") or [])),
+    "xle_dist200": ("US Energy ETF (XLE) distance from its 200-day average (%)", "%", 1, 5, "Yahoo (calculated)", ["yh_xle"],
+                    lambda s: ma200_distance_pct(s.get("yh_xle") or [])),
+    "xeg_z200": ("Canada Energy ETF (XEG.TO) Z-score vs its 200-day average", "z", 2, 5, "Yahoo (calculated)", ["yh_xeg"],
+                 lambda s: ma200_zscore(s.get("yh_xeg") or [])),
+    "xeg_dist200": ("Canada Energy ETF (XEG.TO) distance from its 200-day average (%)", "%", 1, 5, "Yahoo (calculated)",
+                    ["yh_xeg"], lambda s: ma200_distance_pct(s.get("yh_xeg") or [])),
 }
 
 

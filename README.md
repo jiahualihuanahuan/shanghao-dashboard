@@ -33,6 +33,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 22 | US crude days of supply (second creator, not Shanghao, US EIA) / 美国原油库存天数（非Shanghao） | [core-us-crude-supply](docs/core-us-crude-supply.md) |
 | 23 | Uranium & copper miners: 200DMA Z-score, drawdowns & FCX band (second creator, not Shanghao) / 铀矿与铜矿股（非Shanghao） | [core-miners-metals](docs/core-miners-metals.md) |
 | 24 | Energy positioning, oil beta & sector rotation (second creator, not Shanghao) / 能源持仓、油价Beta与板块轮动（非Shanghao） | [core-energy-rotation](docs/core-energy-rotation.md) |
+| 25 | 200-day MA distance & Z-score: gold, miners, uranium, energy (second creator, not Shanghao) / 200日均线距离与Z-score（非Shanghao） | [core-ma200-commodities](docs/core-ma200-commodities.md) |
 
 ## His thresholds at a glance / 阈值速览
 

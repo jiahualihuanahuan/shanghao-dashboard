@@ -7,7 +7,10 @@ import time
 from datetime import datetime, timedelta, timezone
 from urllib.parse import quote
 
-URL = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=1y"
+# range=2y (was 1y until 2026-12-18): 200-day averages / Z-scores (M5) and 60/200-day averages of
+# relative-strength ratios (M6) need 200 trading days of warm-up, which left only ~50 output days
+# with 1y of history. Existing charts still show their configured "days" window.
+URL = "https://query1.finance.yahoo.com/v8/finance/chart/{sym}?interval=1d&range=2y"
 # series id -> (symbol, label, unit, decimals)
 SYMBOLS = {
     "yh_spx": ("^GSPC", "S&P 500", "idx", 0),

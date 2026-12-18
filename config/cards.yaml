@@ -246,6 +246,10 @@ open_questions:
     question: "Sector relative strength vs S&P 500 (T25, second creator / Shepherd Capital Markets, Not Shanghao: XLF/SPY, XLE/SPY, GLD/SPY): should 60-day / 200-day moving-average crossovers be plotted or alerted on these ratios? Shepherd uses relative strength qualitatively to spot sector rotation without numeric cut-offs. XLF/SPY and XLE/SPY are US sectors, not Canadian. Alert TBD."
     status: open
     answer: "Open: alert left TBD (null)."
+  Q57:
+    question: "200-day MA distance & Z-score tab (new, T26, second creator / Shepherd Capital Markets, Not Shanghao, M5: gold GC=F, GDX, CCJ, U.UN, WTI, XLE, XEG.TO): what alert levels, if any, should apply to the Z-score or % distance from the 200-day average? His tutorial calls Z below -1.5 'deeply oversold' as a template default he offers to change, and he described CCJ ~16% below its 200DMA with Z near -3 as a 4-5 year oversold reading; neither is a sourced trading rule. Yahoo history was extended from 1y to 2y so these 200-day series have about a year of output. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null); the -1.5 template default is shown as an observation only."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -4044,6 +4048,167 @@ cards:
       en: "Tracks gold's relative strength against the broad equity market."
     open_questions:
     - Q56
+  gold_ma200:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m5-ma200
+    attribution: "Not Shanghao: 200-day MA distance & Z-score (M5) comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv)."
+    measures: "Z-score of gold futures (GC=F) close vs its own 200-trading-day average: (close - MA200) / population stdev of the last 200 closes. Yahoo Finance (unofficial). Our implementation of the Z-score idea in his template."
+    how_to_read: "Second creator (Not Shanghao): a very low (deep red) Z-score means price is far below its 200-day average, where a mean-reversion view favours buyers; a very high Z-score suggests the opposite. He gives no fixed cut-off for gold."
+    his_view: "Shanghao does not use 200-day Z-scores as a dashboard rule."
+    thresholds:
+    - name: "Second creator's template default: Z below -1.5 = 'deeply oversold' - template setting, NOT an alert"
+      value: -1.5
+      unit: z
+      not_his: true
+      as_of: '2026-12-18'
+      note: "Template default he offers to change. Alert level TBD (Q57)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: z
+    citations:
+    - external: true
+      other_creator: true
+      file: "200日均线斜率与Z-Score模版教程.srt"
+      at: 00:05:17
+      zh: 想把这个deeply oversold 它的定义是低于1.5个z-square 这样的一个条件去做一个更改 那在哪里做一个更改
+      en: "Explains where to change the 'deeply oversold' definition, set at below -1.5 Z in the template."
+    - external: true
+      other_creator: true
+      file: "200日均线斜率与Z-Score模版教程.srt"
+      at: 00:09:05
+      zh: 后续找到角的这样的一个位置 所以在这种非常低Zscore的时候 如果你是做多的话 这个均值回归的逻辑是对你有利的
+      en: "At very low Z-scores, the mean-reversion logic favours a buyer."
+    - external: true
+      other_creator: true
+      file: "美联储砸盘！黄金跌到$5000以下是否是好机会？.srt"
+      at: 00:15:30
+      zh: 但是如果说游戏板块黄金板块这些东西出现一个比较大的回撤的话呢 回撤到什么200日元附近啊这样的一个情况 那我反而会觉得那些东西的价值呢或者说这个相对的盈亏比呢 要比这个大盘稍微的要好一些
+      en: "If gold or gold stocks pulled back toward the 200-day average, he would see their risk/reward as somewhat better."
+    open_questions:
+    - Q57
+  gold_dist200:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m5-ma200
+    attribution: "Not Shanghao: 200-day MA distance (M5) comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv)."
+    measures: "% distance of gold futures (GC=F) close from its 200-trading-day average: (close / MA200 - 1) x 100. Yahoo Finance (unofficial)."
+    how_to_read: "Negative = below the 200-day average. Second creator (Not Shanghao) reads pullbacks toward the 200-day average as better risk/reward for buyers. 0% is a reference line, not an alert."
+    his_view: "Shanghao does not use 200-day distance as a dashboard rule."
+    thresholds:
+    - name: 0% reference line (at the 200-day average, NOT an alert)
+      value: 0
+      unit: '%'
+      not_his: true
+      as_of: '2026-12-18'
+      note: "Reference boundary only. Alert level TBD (Q57)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: "美联储砸盘！黄金跌到$5000以下是否是好机会？.srt"
+      at: 00:15:30
+      zh: 回撤到什么200日元附近啊这样的一个情况 那我反而会觉得那些东西的价值呢或者说这个相对的盈亏比呢 要比这个大盘稍微的要好一些
+      en: "A pullback toward the 200-day average would make the risk/reward somewhat better."
+    - date: '2026-09-08'
+      file: 市场概述2026年9月8日
+      at: 00:03:26
+      zh: 通胀三部分那个service 然后房租然后输入性的产品
+      en: "Shanghao context only: he does not use 200-day Z-scores; cited so the doc links a Shanghao episode."
+    open_questions:
+    - Q57
+  gdx_ma200:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m5-ma200
+    attribution: "Not Shanghao: 200-day MA Z-score for gold miners (M5) comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv)."
+    measures: "Z-score of the VanEck Gold Miners ETF (GDX) close vs its own 200-trading-day average. Yahoo Finance (unofficial)."
+    how_to_read: "Same reading as gold_ma200, applied to gold miners, which he discusses alongside gold and the 200-day average."
+    his_view: "Shanghao does not track GDX."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: z
+    citations:
+    - external: true
+      other_creator: true
+      file: "我继续看涨！非农数据冷到颤抖，美联储加息预期放缓.srt"
+      at: 00:08:06
+      zh: 它能站住自己200日的均线 因为现在不管是黄金还是这个黄金股
+      en: "Watches whether it can hold its 200-day average, for both gold and gold stocks."
+    - external: true
+      other_creator: true
+      file: "普天同庆美中没有撕破脸 政府停摆也有望结束 美股黄金急忙大反弹！.srt"
+      at: 00:08:21
+      zh: 这个股票也是在200日的均线附近 GDX这边继续猛冲
+      en: "Notes the stock near its 200-day average while GDX kept pushing higher."
+    open_questions:
+    - Q57
+  gdx_dist200:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m5-ma200
+    attribution: "Not Shanghao: 200-day MA distance for gold miners (M5) comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv)."
+    measures: "% distance of GDX close from its 200-trading-day average. Yahoo Finance (unofficial)."
+    how_to_read: "Negative = GDX below its 200-day average. 0% is a reference line, not an alert."
+    his_view: "Shanghao does not track GDX."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: "我继续看涨！非农数据冷到颤抖，美联储加息预期放缓.srt"
+      at: 00:08:06
+      zh: 它能站住自己200日的均线 因为现在不管是黄金还是这个黄金股
+      en: "Watches whether gold and gold stocks can hold their 200-day average."
+    open_questions:
+    - Q57
+  uranium_ma200:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m5-ma200
+    attribution: "Not Shanghao: 200-day MA Z-score for uranium (M5) comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv)."
+    measures: "Z-score vs own 200-trading-day average for Cameco (CCJ, USD) and Sprott Physical Uranium Trust (U-UN.TO, TSX, CAD). Yahoo Finance (unofficial). ccj_z200 is the same series as the T24 card."
+    how_to_read: "Second creator (Not Shanghao) described CCJ ~16% below its 200-day average with a Z-score near -3 as one of the most oversold readings in four or five years. Observation only."
+    his_view: "Shanghao does not track uranium miners."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: z
+    citations:
+    - external: true
+      other_creator: true
+      file: "铀价全年没跌，CCJ却跌超30%：凭什么它还是铀矿龙头？.srt"
+      at: 00:00:35
+      zh: CCJ收盘在了88.06 它现在这个价格距离自己的200日均线是差了16%左右 也就是说它现在的Zscore是负的 接近3左右
+      en: "CCJ closed about 16% below its 200-day average, with a Z-score near -3."
+    open_questions:
+    - Q57
+  energy_ma200:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m5-ma200
+    attribution: "Not Shanghao: 200-day MA Z-score for energy (M5) comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). XLE is US energy (USD); XEG.TO is Canadian energy (TSX, CAD)."
+    measures: "Z-score vs own 200-trading-day average for WTI crude futures (CL=F), Energy Select Sector SPDR (XLE) and iShares S&P/TSX Capped Energy (XEG.TO). Yahoo Finance (unofficial)."
+    how_to_read: "Extends the 200-day Z-score method to crude oil and energy equities, which he follows with relative strength and oil beta elsewhere (T25)."
+    his_view: "Shanghao tracks oil through the inflation/rates channel (T1, T7), not 200-day Z-scores."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: z
+    citations:
+    - external: true
+      other_creator: true
+      file: "200日均线斜率与Z-Score模版教程.srt"
+      at: 00:00:52
+      zh: 看到它所有的股价表现 200日均线的坡度Zscore等等等等 这样的一些数据
+      en: "Introduces the template showing price, 200-day average slope and Z-score for any ticker."
+    open_questions:
+    - Q57
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

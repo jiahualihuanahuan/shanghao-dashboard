@@ -205,3 +205,12 @@ points:
     logic_zh: "Shepherd Capital Markets（非Shanghao）关注原油投机/CTA净多头堆积对波动率的放大效应，通过设定原油Beta=1来对加拿大油气ETF（XEG.TO）与美国能源（XLE）做压力测试，并用板块ETF÷SPY相对强弱观察金融、能源与黄金轮动。"
     dashboard_en: "New tab T25 (Energy positioning, oil beta & sector rotation, Not Shanghao) adds free CFTC Disaggregated weekly WTI Managed Money net contracts (cot_cl_mm_net), rolling 60d oil beta of XEG.TO (Canada) and XLE (US) vs WTI, and XLF/SPY, XLE/SPY, GLD/SPY relative-strength ratios. No alerts are set (Q55-Q56)."
     dashboard_zh: "新增T25标签页（能源持仓、油价Beta与板块轮动，非Shanghao），接入免费CFTC周频WTI原油基金净多头（cot_cl_mm_net）、加拿大XEG.TO与美国XLE对WTI的60日滚动Beta，以及XLF/SPY、XLE/SPY、GLD/SPY相对强弱比值。不设自动预警（Q55-Q56）。"
+  - id: ma200-commodities
+    cards: [gold_ma200, gold_dist200, gdx_ma200, gdx_dist200, uranium_ma200, energy_ma200]
+    include_other_creator: true
+    title_en: "200-day MA distance & Z-score: gold, miners, uranium, energy (Shepherd, not Shanghao)"
+    title_zh: "200日均线距离与Z-score：黄金、金矿、铀、能源（Shepherd，非Shanghao）"
+    logic_en: "Shepherd Capital Markets (Not Shanghao) uses the distance and Z-score of price versus its 200-day average to judge how stretched a market is; very low Z-scores favour buyers on a mean-reversion view. M5 extends the existing S&P 500 Z-score (spx_z200) to gold, gold miners, uranium and energy."
+    logic_zh: "Shepherd Capital Markets（非Shanghao）用价格距200日均线的距离与Z-score判断市场偏离程度；Z-score很低时，从均值回归角度看对买家有利。M5把已有的标普500 Z-score（spx_z200）扩展到黄金、金矿、铀与能源。"
+    dashboard_en: "New tab T26 (Not Shanghao) shows Z-score and % distance from the 200-day average for gold futures and GDX, Z-scores for CCJ and U.UN, and for WTI, XLE (US) and XEG.TO (Canada). Yahoo history extended to 2y for the 200-day warm-up. No alerts are set (Q57)."
+    dashboard_zh: "新增T26标签页（非Shanghao）：黄金期货与GDX的200日均线Z-score及距离%，CCJ与U.UN的Z-score，以及WTI、XLE（美国）与XEG.TO（加拿大）的Z-score。Yahoo历史延长至2年以满足200日预热。不设自动预警（Q57）。"
