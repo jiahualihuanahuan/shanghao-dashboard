@@ -355,6 +355,10 @@ DERIVED = {
                        "corr", 2, 5, "Yahoo (unofficial) futures/index (calculated)", ["yh_brent", "yh_spx"],
                        lambda s: rolling_corr(s.get("yh_brent") or [], s.get("yh_spx") or [], pct_a=True,
                                               pct_b=True)),
+    # China property & local-debt tab (T19, Shanghao S3): 4-quarter YoY % of BIS real residential property prices.
+    "cn_home_prices_yoy": ("China real residential property prices YoY (BIS via FRED)", "%", 1, 300,
+                           "FRED / BIS QCNR628BIS (calculated)", ["fred_cn_home_prices"],
+                           lambda s: yoy_pct_monthly(s.get("fred_cn_home_prices") or [])),
 }
 
 

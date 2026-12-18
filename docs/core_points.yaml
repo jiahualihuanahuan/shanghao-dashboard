@@ -137,3 +137,11 @@ points:
     logic_zh: "他的分析顺序：（1）流动性：国债供给、TGA、银行资产负债表、金融条件指数，尤其是利率波动率；（2）仓位与资金流；（3）估值；（4）美联储与就业数据；（5）AI周期（token需求与算力供给、资本开支、融资）；（6）信用、关税、能源、日元与加密。他用“状态”和因果链推理，而不是固定规则，并会承认低估了流动性。看板遵循这一点：每张卡片都写明他说了什么、何时说的；他没说过的阈值保持空白（“threshold TBD”）；来自其他来源的内容都有标注。"
     dashboard_en: "Liquidity gauges shown here include SOFR (our inference for his 'collateralized lending rate') and the dollar."
     dashboard_zh: "这里的流动性指标包括SOFR（我们对他所说“collateralized lending rate”的推断）和美元。"
+  - id: china-property-debt
+    cards: [cn_home_prices, cn_home_prices_yoy, cn_private_credit_gdp, cn_corp_credit_gdp, cn_hh_credit_gdp]
+    title_en: "China property & local-debt restructuring (Shanghao, BIS quarterly data)"
+    title_zh: "中国地产与化债（Shanghao，BIS季度数据）"
+    logic_en: "Shanghao links China's property downturn directly to local-government fiscal revenue and LGFV (城投) debt-servicing strain. He views local-debt restructuring (化债) as swapping local credit into central credit inside M2 — relieving liquidity drain without automatically creating M1 demand. BIS quarterly series via FRED provide free, consistent tracking of real home prices and private/corporate/household credit-to-GDP."
+    logic_zh: "Shanghao将中国房地产调整与地方政府财政收入及城投化债直接挂钩：他认为化债本质是在M2内部把地方政府信用置换为中央信用，可缓解抽血但未必自动转化为M1需求。通过FRED接入BIS季度数据，免费跟踪中国实际住宅价格及私人/企业（含城投）/居民信贷占GDP比例。"
+    dashboard_en: "New tab T19 (China property & local debt) plots five quarterly BIS-via-FRED series: real residential property prices (QCNR628BIS) plus derived 4-quarter YoY %, private non-financial credit % of GDP (QCNPAM770A), corporate credit incl. LGFVs % of GDP (QCNNAM770A), and household credit % of GDP (QCNHAM770A). All need FRED_API_KEY; no alerts are set (Q45-Q46)."
+    dashboard_zh: "新增T19标签页（中国地产与化债），展示5个经由FRED获取的BIS季度指标：实际住宅价格指数（QCNR628BIS）及其同比%、私人非金融信贷占GDP%（QCNPAM770A）、企业（含城投）信贷占GDP%（QCNNAM770A）与居民信贷占GDP%（QCNHAM770A）。均需FRED_API_KEY，不设自动预警（Q45-Q46）。"

@@ -72,13 +72,20 @@ FRED = {
     "fred_mortgage30": ("MORTGAGE30US", "US 30-year fixed mortgage rate average (Freddie Mac PMMS, weekly)", "%", 14, 2),
     "fred_case_shiller": ("CSUSHPINSA", "S&P Cotality Case-Shiller US national home price index (monthly, NSA)", "idx", 130, 1),
     "fred_new_home_supply": ("MSACSR", "US monthly supply of new houses for sale (Census/HUD, months)", "months", 100, 1),
+    # China property & local-debt restructuring tab (T19, Shanghao S3). BIS quarterly series via FRED (need FRED_API_KEY).
+    # BIS quarterly releases lag ~5-6 months; 300 days tolerates normal publication lag without false stale flags.
+    "fred_cn_home_prices": ("QCNR628BIS", "China real residential property prices (BIS, quarterly, 2010=100)", "idx", 300, 1),
+    "fred_cn_private_credit_gdp": ("QCNPAM770A", "China credit to private non-financial sector (% of GDP, BIS, quarterly)", "%", 300, 1),
+    "fred_cn_corp_credit_gdp": ("QCNNAM770A", "China credit to non-financial corporations incl. LGFVs (% of GDP, BIS, quarterly)", "%", 300, 1),
+    "fred_cn_hh_credit_gdp": ("QCNHAM770A", "China credit to households (% of GDP, BIS, quarterly)", "%", 300, 1),
 }
 # Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
 # everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.
 FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "fred_term_premium", "fred_unrate", "fred_payems", "fred_fr10y", "fred_de10y",
                 "fred_psavert", "fred_pce_nom", "fred_pce_real", "fred_cc_delinq",
                 "fred_debt_gdp", "fred_deficit_gdp", "fred_fed_interest", "fred_fed_receipts",
-                "fred_mortgage30", "fred_case_shiller", "fred_new_home_supply"}
+                "fred_mortgage30", "fred_case_shiller", "fred_new_home_supply",
+                "fred_cn_home_prices", "fred_cn_private_credit_gdp", "fred_cn_corp_credit_gdp", "fred_cn_hh_credit_gdp"}
 FULL_START = "1990-01-01"
 SERIES = [(sid, lab, unit, st, dec, "FRED") for sid, (_f, lab, unit, st, dec) in FRED.items()]
 

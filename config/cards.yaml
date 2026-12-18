@@ -198,6 +198,14 @@ open_questions:
     status: open
     answer: "Open."
 
+  Q45:
+    question: "China property & local debt tab (new, T19, Shanghao S3): what alert level, if any, for China real residential property prices (BIS QCNR628BIS via FRED, quarterly, 2010=100; Q2 2026: 84.4) and its YoY % change? Shanghao ties property stabilization to local-government revenue (2024-10-15, 2024-12-10) but gives no numeric dashboard threshold. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null)."
+  Q46:
+    question: "China property & local debt tab (T19, Shanghao S3): what alert level, if any, for BIS China credit-to-GDP ratios (private non-financial QCNPAM770A 202.1%, non-financial corporate incl. LGFVs QCNNAM770A 145.8%, household QCNHAM770A 56.2% in Q2 2026)? BIS quarterly data lag ~5-6 months and do not isolate off-budget LGFV debt from other corporate debt. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null)."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -3190,6 +3198,128 @@ cards:
     open_questions:
     - Q41
     - Q42
+  cn_home_prices:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s3-china-debt
+    measures: "BIS Real Residential Property Prices for China (FRED QCNR628BIS, quarterly, index 2010=100, CPI-deflated). Latest Q2 2026: 84.4. Needs FRED_API_KEY."
+    how_to_read: "Tracks inflation-adjusted Chinese home prices over time. Falling real home prices squeeze household wealth and local-government land-sale revenue. Quarterly BIS data lag ~5-6 months."
+    his_view: "Shanghao notes that supporting property is ultimately about stabilizing local-government fiscal revenue, and that the Dec 2024 Politburo language explicitly naming 'stabilizing stocks and property' (稳股市、稳楼市) was historically rare. He gives no numeric price-index cut-off."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: idx
+    citations:
+    - date: '2024-10-15'
+      file: 2024年10月15日
+      at: 00:10:27
+      zh: 现在所有的化债的态度对的是地方政府 救房地产为的也是救地方政府的这个收入
+      en: "All the debt-resolution policy is aimed at local governments; rescuing real estate is also to rescue local-government revenue."
+    - date: '2024-12-10'
+      file: 2024年12月10日
+      at: 00:04:15
+      zh: 他们讲了稳股市和楼市 这一波的两次的救市 是历史上比较少的 直接说出资产价格的
+      en: "They explicitly talked about stabilizing the stock and property markets — directly naming asset prices is historically rare."
+    open_questions:
+    - Q45
+  cn_home_prices_yoy:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s3-china-debt
+    measures: "4-quarter YoY % change of BIS China Real Residential Property Prices (derived from FRED QCNR628BIS). Needs FRED_API_KEY."
+    how_to_read: "Negative readings mean real Chinese home prices are still contracting year-over-year; a sustained move back toward 0% would indicate stabilization. Zero is a reference line, not an alert."
+    his_view: "Same Shanghao framing as the level card: property stabilization is tied to local-government finances and household balance sheets, with no numeric YoY threshold."
+    thresholds:
+    - name: 0% reference line (flat YoY, NOT an alert)
+      value: 0
+      unit: '%'
+      not_his: true
+      as_of: '2026-12-18'
+      note: "Reference boundary only. Alert level TBD (Q45)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - date: '2024-10-15'
+      file: 2024年10月15日
+      at: 00:10:27
+      zh: 现在所有的化债的态度对的是地方政府 救房地产为的也是救地方政府的这个收入
+      en: "Rescuing real estate is also to rescue local-government revenue."
+    - date: '2024-12-10'
+      file: 2024年12月10日
+      at: 00:04:15
+      zh: 他们讲了稳股市和楼市 这一波的两次的救市 是历史上比较少的 直接说出资产价格的
+      en: "Directly naming asset-price stabilization (stocks and property) is historically rare."
+    open_questions:
+    - Q45
+  cn_private_credit_gdp:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s3-china-debt
+    measures: "BIS Total Credit to the Private Non-Financial Sector in China as % of GDP (FRED QCNPAM770A, quarterly; Q2 2026: 202.1%). Needs FRED_API_KEY."
+    how_to_read: "Combines non-financial corporate credit (including SOEs and LGFVs) and household credit relative to nominal GDP. Captures overall private/quasi-public debt overhang and whether credit is growing faster than nominal output."
+    his_view: "Shanghao frames China's local-debt restructuring (化债) as swapping local-government credit for central-government credit inside M2 — relieving immediate liquidity drain without necessarily creating M1 demand."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - date: '2024-10-15'
+      file: 2024年10月15日
+      at: 00:10:16
+      zh: 财政部的态度就是 化债 化谁的债 地方政府的债 地方政府没有钱继续去搞基建或者是没有钱付公务员工资
+      en: "The Ministry of Finance's stance is debt resolution — local-government debt, because local governments lack funds for infrastructure or civil-servant payrolls."
+    - date: '2024-11-12'
+      file: 2024年11月12日
+      at: 00:29:45
+      zh: 本质上是看这个钱能不能从M2到M1去 现在你化债 你本身还在M2里面 也就是说我把这个地方政府的债的信用变成了国家政府信用了
+      en: "The core issue is whether money moves from M2 into M1; debt resolution stays inside M2, swapping local-government credit for central-government credit."
+    open_questions:
+    - Q46
+  cn_corp_credit_gdp:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s3-china-debt
+    measures: "BIS Credit to Non-Financial Corporations in China as % of GDP (FRED QCNNAM770A, quarterly; Q2 2026: 145.8%). Includes SOEs and LGFVs (城投). Needs FRED_API_KEY."
+    how_to_read: "Free proxy for China's corporate and LGFV debt burden. Caveat: BIS aggregates private firms, SOEs, and LGFVs together, so hidden local-government debt is not broken out separately."
+    his_view: "Shanghao highlights the cash-flow drain from local financing vehicles (城投债) when central monetization is absent, and views MoF debt swaps as backstopping local solvency."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - date: '2024-10-15'
+      file: 2024年10月15日
+      at: 00:07:18
+      zh: 在国家没有印钱的情况下 中国的地方政府一个月要抽走两万亿的这个地方城投债 整体的资金还是缺血的
+      en: "Without central money printing, local-government LGFV debt drains liquidity and leaves the broader system short of funding."
+    - date: '2024-11-12'
+      file: 2024年11月12日
+      at: 00:29:45
+      zh: 现在你化债 你本身还在M2里面 也就是说我把这个地方政府的债的信用变成了国家政府信用了
+      en: "Debt resolution stays inside M2, turning local-government debt credit into central-government credit."
+    open_questions:
+    - Q46
+  cn_hh_credit_gdp:
+    coverage: partial
+    new_card: true
+    added_in: shanghao-s3-china-debt
+    measures: "BIS Credit to Households and NPISHs in China as % of GDP (FRED QCNHAM770A, quarterly; Q2 2026: 56.2%). Needs FRED_API_KEY."
+    how_to_read: "Tracks Chinese household leverage (largely mortgages) relative to GDP. A plateau or decline alongside falling real home prices reflects household deleveraging."
+    his_view: "Shanghao connects China's property downturn to middle-class balance sheets and willingness to borrow, without stating a numeric household-debt cut-off."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - date: '2024-12-10'
+      file: 2024年12月10日
+      at: 00:07:01
+      zh: 这个楼市的租金回报率看上去更好看吗 然后老百姓就是中产阶级可以继续借钱炒股炒楼
+      en: "He questions whether property rental yields look attractive enough for middle-class households to resume borrowing for stocks or housing."
+    open_questions:
+    - Q46
+
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv
