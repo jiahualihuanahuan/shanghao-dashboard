@@ -223,3 +223,12 @@ points:
     logic_zh: "Shepherd Capital Markets（非Shanghao）用板块ETF除以标普500得到相对强度，再观察该线的60日与200日均线：60日上穿200日（金叉）表示板块转强，下穿（死叉）且反弹无力表示结构转弱。M6补充科技（XLK/SPY）并加入60/200日交叉指标。"
     dashboard_en: "Appended to tab T25 (Not Shanghao): XLK/SPY relative strength, and the 60d-vs-200d MA spread (%) of the XLF, XLE, GLD and XLK relative-strength ratios. 0 is a reference line; no alerts are set (Q56, Q58)."
     dashboard_zh: "追加至T25标签页（非Shanghao）：XLK/SPY相对强度，以及XLF、XLE、GLD、XLK相对强度比值的60日与200日均线差（%）。0为参考线，不设自动预警（Q56、Q58）。"
+  - id: canada-us-energy
+    cards: [xeg_xle_ratio]
+    include_other_creator: true
+    title_en: "Canada vs US energy price ratio (Shepherd, not Shanghao)"
+    title_zh: "加拿大 vs 美国能源价格比（Shepherd，非Shanghao）"
+    logic_en: "Shepherd Capital Markets (Not Shanghao) argues Canadian energy is valued below US energy (ETF P/E about 15.14 vs about 17-18). Jenny's Dec 17 list asks for the free Yahoo price ratio XEG vs XLE as a daily proxy; the P/E gap itself is periodic/manual."
+    logic_zh: "Shepherd Capital Markets（非Shanghao）认为加拿大能源估值低于美国能源（ETF市盈率约15.14对约17-18）。Jenny 12月17日清单要求用免费的Yahoo价格比 XEG 对 XLE 作为每日代理指标；市盈率差距本身为定期/手动数据。"
+    dashboard_en: "Appended to tab T25 (Not Shanghao): XEG.TO / XLE raw price ratio and the same ratio with XEG.TO converted to USD (ECB USD/CAD), because XEG.TO is priced in CAD and XLE in USD. No alerts are set (Q59)."
+    dashboard_zh: "追加至T25标签页（非Shanghao）：XEG.TO÷XLE 原始价格比，以及将XEG.TO按欧央行USD/CAD换算成美元后的价格比，因为XEG.TO以加元计价、XLE以美元计价。不设自动预警（Q59）。"

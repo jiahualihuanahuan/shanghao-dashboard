@@ -35,6 +35,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 24 | Energy positioning, oil beta & sector rotation (second creator, not Shanghao) / 能源持仓、油价Beta与板块轮动（非Shanghao） | [core-energy-rotation](docs/core-energy-rotation.md) |
 | 25 | 200-day MA distance & Z-score: gold, miners, uranium, energy (second creator, not Shanghao) / 200日均线距离与Z-score（非Shanghao） | [core-ma200-commodities](docs/core-ma200-commodities.md) |
 | 26 | Tech relative strength & 60/200-day cross (second creator, not Shanghao) / 科技相对强度与60/200日交叉（非Shanghao） | [core-rs-tech-cross](docs/core-rs-tech-cross.md) |
+| 27 | Canada vs US energy price ratio (second creator, not Shanghao) / 加拿大 vs 美国能源价格比（非Shanghao） | [core-canada-us-energy](docs/core-canada-us-energy.md) |
 
 ## His thresholds at a glance / 阈值速览
 

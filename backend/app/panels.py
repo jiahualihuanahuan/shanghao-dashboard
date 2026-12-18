@@ -326,6 +326,9 @@ PANELS = [
         C("rs_cross_60_200", "60/200-day cross of relative strength: 60d MA vs 200d MA spread (%) for financials, energy, gold, tech / 相对强度60/200日交叉：金融、能源、黄金、科技的60日与200日均线差%（非Shanghao）",
           ["xlf_spy_rs_cross", "xle_spy_rs_cross", "gld_spy_rs_cross", "xlk_spy_rs_cross"], "%", indicator="energy_rotation", days=365,
           note="Shepherd M6 (Not Shanghao): (MA60 / MA200 - 1) x 100 of each sector/SPY ratio. Above 0 = 60d average above 200d average (golden-cross state); crossing 0 marks the cross. 0 is a reference line, not an alert (Q58)."),
+        C("xeg_xle_ratio", "Canada vs US energy: XEG.TO / XLE price ratio (raw, and XEG.TO converted to USD) / 加拿大 vs 美国能源：XEG.TO÷XLE 价格比（原始，及XEG.TO换算成美元后，非Shanghao）",
+          ["xeg_xle_ratio", "xeg_xle_ratio_usd"], "x", indicator="energy_rotation", days=365,
+          note="Shepherd M9 (Not Shanghao): XEG.TO (Canada, CAD) divided by XLE (US, USD). The raw ratio includes CAD/USD moves; the second line converts XEG.TO to USD with ECB USD/CAD. Price ratio only - the P/E gap is periodic/manual and not shown. No alert (Q59)."),
     ]),
     dict(id="ma200_commodities", title="200-day MA distance & Z-score: gold, miners, uranium, energy (Not Shanghao) / 200日均线距离与Z-score：黄金、金矿、铀、能源（非Shanghao）",
          topic="T26", charts=[

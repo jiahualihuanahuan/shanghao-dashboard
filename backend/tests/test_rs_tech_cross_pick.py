@@ -42,8 +42,10 @@ def test_symbols_and_wiring():
 def test_panel_attribution_and_cards_valid():
     p = next(p for p in PANELS if p["id"] == "energy_rotation")
     ids = [c["id"] for c in p["charts"]]
-    assert ids[-2:] == list(NEW)
-    for c in p["charts"][-2:]:
+    # M6 charts are present and in order; later groups (M9+) may append after them.
+    i = ids.index(NEW[0])
+    assert ids[i:i + len(NEW)] == list(NEW)
+    for c in p["charts"][i:i + len(NEW)]:
         assert any("\u4e00" <= ch <= "\u9fff" for ch in c["title"]), c["id"]
     cfg = cards_mod.load_cards_file(CONFIG / "cards.yaml")
     all_ids = {c["id"] for q in PANELS for c in q["charts"]}

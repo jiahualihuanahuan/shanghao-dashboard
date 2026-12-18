@@ -254,6 +254,10 @@ open_questions:
     question: "60/200-day cross of relative strength (T25 supplement, second creator / Shepherd Capital Markets, Not Shanghao, M6: XLF, XLE, GLD, XLK vs SPY): should a golden cross (60d MA of the sector/SPY ratio crossing above its 200d MA) or death cross trigger an alert, and should the chart show the RS line with its two averages instead of (or in addition to) the MA spread? He describes crosses qualitatively (e.g. 60d MA crossing below 200d MA = structurally weaker) without numeric cut-offs. XLF, XLE and XLK are US sectors, not Canadian. Also answers the plotting part of Q56. Alert TBD."
     status: open
     answer: "Open: alert left TBD (null); 0 on the MA-spread chart is a reference line only."
+  Q59:
+    question: "Canada vs US energy price ratio (T25 supplement, second creator / Shepherd Capital Markets, Not Shanghao, M9: XEG.TO / XLE): the transcripts compare Canadian and US energy valuations (P/E about 15.14 vs 17-18) but do not discuss an XEG/XLE price ratio, so the ratio is Jenny's Dec 17 free-data proxy. Should the card lead with the raw ratio (CAD per USD, includes currency moves) or the USD-converted ratio? Should a rising/falling ratio, or any level, trigger an alert? The P/E gap stays periodic/manual and is not built. Alert TBD."
+    status: open
+    answer: "Open: both lines are shown; alert left TBD (null)."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -4284,6 +4288,38 @@ cards:
       en: "Shanghao context only: he does not track sector relative-strength crosses; cited so the doc links a Shanghao episode."
     open_questions:
     - Q58
+  xeg_xle_ratio:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m9-canada-us-energy
+    attribution: "Not Shanghao: the Canada vs US energy comparison comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). He compares valuations (P/E); the XEG.TO / XLE price ratio is the free-data proxy from Jenny's Dec 17 list. XEG.TO is Canadian (TSX, CAD); XLE is US (USD)."
+    measures: "Two daily lines from Yahoo Finance: XEG.TO / XLE (raw, CAD per USD) and XEG.TO / USD/CAD / XLE (XEG.TO converted to USD with ECB USD/CAD). A price ratio, not a P/E ratio."
+    how_to_read: "Second creator (Not Shanghao): Canadian energy valuations are lower than US energy (ETF P/E about 15.14 vs about 17-18). A rising price ratio means Canadian energy (XEG.TO) is outperforming US energy (XLE); the raw line also moves with CAD/USD, so compare it with the USD-converted line. The P/E gap itself is periodic/manual and not plotted."
+    his_view: "Shepherd Canada vs US energy valuation comparison; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: x
+    citations:
+    - external: true
+      other_creator: true
+      file: "在AI发展的大趋势中我却选择了能源板块分散我的风险.srt"
+      at: 00:22:31
+      zh: 你能看到它这边有一个ETF的PE ratio 是差不多15.14左右 现在整体美国的能源油气板块 PE ratio要比这个稍微高一些 在17 18附近
+      en: "The Canadian energy ETF P/E is about 15.14, while the US energy sector P/E is a bit higher, around 17-18."
+    - external: true
+      other_creator: true
+      file: "能源需求 vs 委内瑞拉增产： 我的加拿大油气组合压力测试.srt"
+      at: 00:05:48
+      zh: 加拿大这个估值相比于美国
+      en: "Canadian valuation compared with the US."
+    - date: '2026-09-08'
+      file: 市场概述2026年9月8日
+      at: 00:03:26
+      zh: 通胀三部分那个service 然后房租然后输入性的产品
+      en: "Shanghao context only: he does not compare Canadian and US energy; cited so the doc links a Shanghao episode."
+    open_questions:
+    - Q59
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

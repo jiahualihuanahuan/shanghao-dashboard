@@ -541,6 +541,18 @@ DERIVED = {
                          "Yahoo (calculated)", ["yh_xlk", "yh_spy"],
                          lambda s: ma_spread(_spread(s.get("yh_xlk") or [], s.get("yh_spy") or [],
                                                      lambda a, b: a / b if b else float("nan")))),
+    # Canada vs US energy price ratio (T25 supplement, Shepherd M9, Not Shanghao).
+    # XEG.TO trades in CAD, XLE in USD, so the raw price ratio mixes the CAD/USD exchange rate.
+    "xeg_xle_ratio": ("Canada vs US energy price ratio (XEG.TO / XLE, CAD per USD)", "x", 4, 5,
+                      "Yahoo (calculated)", ["yh_xeg", "yh_xle"],
+                      lambda s: _spread(s.get("yh_xeg") or [], s.get("yh_xle") or [],
+                                        lambda a, b: a / b if b else float("nan"))),
+    "xeg_xle_ratio_usd": ("Canada vs US energy price ratio, XEG.TO converted to USD (XEG.TO / USD/CAD / XLE)", "x", 4, 5,
+                          "Yahoo + ECB (calculated)", ["yh_xeg", "yh_xle", "fx_usdcad"],
+                          lambda s: _spread(_spread(s.get("yh_xeg") or [], s.get("fx_usdcad") or [],
+                                                    lambda a, fx: a / fx if fx else float("nan")),
+                                            s.get("yh_xle") or [],
+                                            lambda a, b: a / b if b else float("nan"))),
 }
 
 
