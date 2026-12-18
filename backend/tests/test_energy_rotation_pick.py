@@ -32,7 +32,7 @@ def test_cftc_disagg_wti_and_beta_calc():
 def test_panel_attribution_and_cards_valid():
     p = next(p for p in PANELS if p["id"] == "energy_rotation")
     assert p["topic"] == "T25"
-    assert [c["id"] for c in p["charts"]] == list(NEW)
+    assert [c["id"] for c in p["charts"]][:len(NEW)] == list(NEW)  # M6 appended rs_xlk_spy, rs_cross_60_200
     for c in p["charts"]:
         assert any("\u4e00" <= ch <= "\u9fff" for ch in c["title"]), c["id"]
     cfg = cards_mod.load_cards_file(CONFIG / "cards.yaml")

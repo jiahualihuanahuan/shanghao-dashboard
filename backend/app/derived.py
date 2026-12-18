@@ -250,6 +250,24 @@ def ma200_distance_pct(s: Series, n: int = MA_WINDOW) -> Series:
     return [(d, (v / ma[d] - 1.0) * 100.0) for d, v in s if ma.get(d)]
 
 
+
+RS_FAST = 60         # fast moving average (trading days) of a relative-strength ratio (M6)
+RS_SLOW = 200        # slow moving average (trading days) of a relative-strength ratio (M6)
+
+
+def ma_n(s: Series, n: int) -> Series:
+    """Simple n-observation moving average (same rolling-sum method as _ma200)."""
+    return _ma200(s, n)
+
+
+def ma_spread(s: Series, fast: int = RS_FAST, slow: int = RS_SLOW) -> Series:
+    """60/200-day cross gauge: fast MA minus slow MA of s, as % of the slow MA.
+    Positive = 60-day average above the 200-day average (after a golden cross); negative = below (after a death cross).
+    A sign change marks the cross. Used on sector / SPY relative-strength ratios (M6, Shepherd, Not Shanghao)."""
+    f, sl = dict(ma_n(s, fast)), dict(ma_n(s, slow))
+    return [(d, (f[d] / sl[d] - 1.0) * 100.0) for d, _ in s if d in f and sl.get(d)]
+
+
 DERIVED = {
     "us10y": ("US 10Y yield (best of live/Treasury)", "%", 3, 4, "Yahoo (unofficial) / US Treasury",
               ["yh_tnx", "ust_10y"], lambda s: pick(s, "yh_tnx", "ust_10y")),
@@ -502,6 +520,27 @@ DERIVED = {
                  lambda s: ma200_zscore(s.get("yh_xeg") or [])),
     "xeg_dist200": ("Canada Energy ETF (XEG.TO) distance from its 200-day average (%)", "%", 1, 5, "Yahoo (calculated)",
                     ["yh_xeg"], lambda s: ma200_distance_pct(s.get("yh_xeg") or [])),
+    # Sector relative strength & 60/200-day cross (T25 supplement, Shepherd M6, Not Shanghao).
+    "xlk_spy_rs": ("Tech relative strength vs S&P 500 (XLK / SPY)", "x", 4, 4,
+                   "Yahoo (calculated)", ["yh_xlk", "yh_spy"],
+                   lambda s: _spread(s.get("yh_xlk") or [], s.get("yh_spy") or [],
+                                     lambda a, b: a / b if b else float("nan"))),
+    "xlf_spy_rs_cross": ("Financials RS (XLF / SPY): 60d MA vs 200d MA spread (%)", "%", 2, 5,
+                         "Yahoo (calculated)", ["yh_xlf", "yh_spy"],
+                         lambda s: ma_spread(_spread(s.get("yh_xlf") or [], s.get("yh_spy") or [],
+                                                     lambda a, b: a / b if b else float("nan")))),
+    "xle_spy_rs_cross": ("Energy RS (XLE / SPY): 60d MA vs 200d MA spread (%)", "%", 2, 5,
+                         "Yahoo (calculated)", ["yh_xle", "yh_spy"],
+                         lambda s: ma_spread(_spread(s.get("yh_xle") or [], s.get("yh_spy") or [],
+                                                     lambda a, b: a / b if b else float("nan")))),
+    "gld_spy_rs_cross": ("Gold RS (GLD / SPY): 60d MA vs 200d MA spread (%)", "%", 2, 5,
+                         "Yahoo (calculated)", ["yh_gld", "yh_spy"],
+                         lambda s: ma_spread(_spread(s.get("yh_gld") or [], s.get("yh_spy") or [],
+                                                     lambda a, b: a / b if b else float("nan")))),
+    "xlk_spy_rs_cross": ("Tech RS (XLK / SPY): 60d MA vs 200d MA spread (%)", "%", 2, 5,
+                         "Yahoo (calculated)", ["yh_xlk", "yh_spy"],
+                         lambda s: ma_spread(_spread(s.get("yh_xlk") or [], s.get("yh_spy") or [],
+                                                     lambda a, b: a / b if b else float("nan")))),
 }
 
 

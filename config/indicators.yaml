@@ -205,7 +205,7 @@ indicators:
     topic: T25
     name: Energy positioning & sector rotation (Not Shanghao)
     min_hits: 1
-    keywords: ["油气", "相对强度", "板块轮动", "净多头", "\\bXEG\\b", "\\bXLE\\b", "\\bbeta\\b"]
+    keywords: ["油气", "相对强度", "板块轮动", "净多头", "\\bXEG\\b", "\\bXLE\\b", "\\bbeta\\b", "金叉", "死叉", "\\bXLK\\b"]
   ma200_commodities:
     topic: T26
     name: 200-day MA distance & Z-score (Not Shanghao)

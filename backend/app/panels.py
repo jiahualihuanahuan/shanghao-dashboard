@@ -320,6 +320,12 @@ PANELS = [
         C("rs_gld_spy", "Gold relative strength vs S&P 500 (GLD / SPY) / 黄金相对强弱（GLD÷SPY）",
           ["gld_spy_rs"], "x", indicator="energy_rotation", days=365,
           note="Shepherd (Not Shanghao): tracks whether gold is outperforming US broad equities. No alert (Q56)."),
+        C("rs_xlk_spy", "Tech relative strength vs S&P 500 (XLK / SPY) / 科技板块相对强弱（XLK÷SPY，美国）",
+          ["xlk_spy_rs"], "x", indicator="energy_rotation", days=365,
+          note="Shepherd M6 (Not Shanghao): tech sector ETF divided by SPY. US equities, not Canadian. No alert (Q56)."),
+        C("rs_cross_60_200", "60/200-day cross of relative strength: 60d MA vs 200d MA spread (%) for financials, energy, gold, tech / 相对强度60/200日交叉：金融、能源、黄金、科技的60日与200日均线差%（非Shanghao）",
+          ["xlf_spy_rs_cross", "xle_spy_rs_cross", "gld_spy_rs_cross", "xlk_spy_rs_cross"], "%", indicator="energy_rotation", days=365,
+          note="Shepherd M6 (Not Shanghao): (MA60 / MA200 - 1) x 100 of each sector/SPY ratio. Above 0 = 60d average above 200d average (golden-cross state); crossing 0 marks the cross. 0 is a reference line, not an alert (Q58)."),
     ]),
     dict(id="ma200_commodities", title="200-day MA distance & Z-score: gold, miners, uranium, energy (Not Shanghao) / 200日均线距离与Z-score：黄金、金矿、铀、能源（非Shanghao）",
          topic="T26", charts=[

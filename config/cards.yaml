@@ -250,6 +250,10 @@ open_questions:
     question: "200-day MA distance & Z-score tab (new, T26, second creator / Shepherd Capital Markets, Not Shanghao, M5: gold GC=F, GDX, CCJ, U.UN, WTI, XLE, XEG.TO): what alert levels, if any, should apply to the Z-score or % distance from the 200-day average? His tutorial calls Z below -1.5 'deeply oversold' as a template default he offers to change, and he described CCJ ~16% below its 200DMA with Z near -3 as a 4-5 year oversold reading; neither is a sourced trading rule. Yahoo history was extended from 1y to 2y so these 200-day series have about a year of output. Alert TBD."
     status: open
     answer: "Open: alert left TBD (null); the -1.5 template default is shown as an observation only."
+  Q58:
+    question: "60/200-day cross of relative strength (T25 supplement, second creator / Shepherd Capital Markets, Not Shanghao, M6: XLF, XLE, GLD, XLK vs SPY): should a golden cross (60d MA of the sector/SPY ratio crossing above its 200d MA) or death cross trigger an alert, and should the chart show the RS line with its two averages instead of (or in addition to) the MA spread? He describes crosses qualitatively (e.g. 60d MA crossing below 200d MA = structurally weaker) without numeric cut-offs. XLF, XLE and XLK are US sectors, not Canadian. Also answers the plotting part of Q56. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null); 0 on the MA-spread chart is a reference line only."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -4209,6 +4213,77 @@ cards:
       en: "Introduces the template showing price, 200-day average slope and Z-score for any ticker."
     open_questions:
     - Q57
+  rs_xlk_spy:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m6-tech-rs-cross
+    attribution: "Not Shanghao: sector relative strength comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US equities, not Canadian."
+    measures: "XLK / SPY daily close ratio (derived from Yahoo Finance). US technology sector vs S&P 500."
+    how_to_read: "Rising ratio means US tech is outperforming the S&P 500. Completes the M6 set (financials, energy, gold, tech vs S&P 500)."
+    his_view: "Shepherd relative-strength framework; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: x
+    citations:
+    - external: true
+      other_creator: true
+      file: "金融，能源，黄金同时转强：用相对强度提前看出板块轮动.srt"
+      at: 00:03:17
+      zh: 第一个最大的地方 就是整体科技股的上涨 第二个就是能源股的上涨
+      en: "Names the overall rise in tech stocks as the largest contributor, followed by energy."
+    - external: true
+      other_creator: true
+      file: "相对强度模版的制作与理解.srt"
+      at: 00:02:26
+      zh: 我比如说我不想看这个NASDAQ100除以标普500的 我想换成这个罗素2000IWM除以标普500
+      en: "His relative-strength template divides an index or sector (e.g. Nasdaq-100) by the S&P 500."
+    open_questions:
+    - Q56
+  rs_cross_60_200:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m6-tech-rs-cross
+    attribution: "Not Shanghao: the 60/200-day cross of relative strength comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). XLF, XLE and XLK are US sectors, not Canadian."
+    measures: "For each sector/SPY relative-strength ratio (XLF, XLE, GLD, XLK divided by SPY): (60-day MA / 200-day MA - 1) x 100. Derived from Yahoo Finance."
+    how_to_read: "Second creator (Not Shanghao): when the 60-day average of a relative-strength line crosses above its 200-day average (golden cross) the sector is turning stronger; a cross below (death cross) that fails to recover signals structural weakening. Above 0 = 60d average above 200d average. Zero is a reference line, not an alert."
+    his_view: "Shepherd relative-strength framework; not Shanghao."
+    thresholds:
+    - name: 0 reference line (60d MA equals 200d MA; crossing it marks a golden/death cross, NOT an alert)
+      value: 0
+      unit: '%'
+      not_his: true
+      as_of: '2026-12-18'
+      note: "Reference boundary only. Alert TBD (Q58)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: "相对强度模版的制作与理解.srt"
+      at: 00:09:11
+      zh: 在横盘高位派发一段时间之后 他的60日均线下穿了200日均线 并且在后期往上反弹的时候没能hold得住
+      en: "After a high-level distribution phase, its 60-day average crossed below the 200-day average and later rebounds failed to hold."
+    - external: true
+      other_creator: true
+      file: "相对强度模版的制作与理解.srt"
+      at: 00:09:45
+      zh: 那就是在鼠标这边的这个地方出现了这个黄金的交叉 60日的均线上穿了200日的均线
+      en: "A golden cross appeared where the 60-day average crossed above the 200-day average."
+    - external: true
+      other_creator: true
+      file: "金融，能源，黄金同时转强：用相对强度提前看出板块轮动.srt"
+      at: 00:10:05
+      zh: 相对比例的这个线 在突破了自己60日均线之后 现在是拿下了自己200日的均线
+      en: "The relative-strength line broke above its 60-day average and then took out its 200-day average."
+    - date: '2026-09-08'
+      file: 市场概述2026年9月8日
+      at: 00:03:26
+      zh: 通胀三部分那个service 然后房租然后输入性的产品
+      en: "Shanghao context only: he does not track sector relative-strength crosses; cited so the doc links a Shanghao episode."
+    open_questions:
+    - Q58
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

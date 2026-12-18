@@ -214,3 +214,12 @@ points:
     logic_zh: "Shepherd Capital Markets（非Shanghao）用价格距200日均线的距离与Z-score判断市场偏离程度；Z-score很低时，从均值回归角度看对买家有利。M5把已有的标普500 Z-score（spx_z200）扩展到黄金、金矿、铀与能源。"
     dashboard_en: "New tab T26 (Not Shanghao) shows Z-score and % distance from the 200-day average for gold futures and GDX, Z-scores for CCJ and U.UN, and for WTI, XLE (US) and XEG.TO (Canada). Yahoo history extended to 2y for the 200-day warm-up. No alerts are set (Q57)."
     dashboard_zh: "新增T26标签页（非Shanghao）：黄金期货与GDX的200日均线Z-score及距离%，CCJ与U.UN的Z-score，以及WTI、XLE（美国）与XEG.TO（加拿大）的Z-score。Yahoo历史延长至2年以满足200日预热。不设自动预警（Q57）。"
+  - id: rs-tech-cross
+    cards: [rs_xlk_spy, rs_cross_60_200]
+    include_other_creator: true
+    title_en: "Tech relative strength & 60/200-day cross (Shepherd, not Shanghao)"
+    title_zh: "科技相对强度与60/200日交叉（Shepherd，非Shanghao）"
+    logic_en: "Shepherd Capital Markets (Not Shanghao) divides a sector ETF by the S&P 500 to get relative strength, then watches the 60-day and 200-day averages of that line: a 60/200 golden cross marks a sector turning stronger, a death cross that fails to recover marks structural weakening. M6 completes the set with tech (XLK/SPY) and adds the 60/200 cross gauge."
+    logic_zh: "Shepherd Capital Markets（非Shanghao）用板块ETF除以标普500得到相对强度，再观察该线的60日与200日均线：60日上穿200日（金叉）表示板块转强，下穿（死叉）且反弹无力表示结构转弱。M6补充科技（XLK/SPY）并加入60/200日交叉指标。"
+    dashboard_en: "Appended to tab T25 (Not Shanghao): XLK/SPY relative strength, and the 60d-vs-200d MA spread (%) of the XLF, XLE, GLD and XLK relative-strength ratios. 0 is a reference line; no alerts are set (Q56, Q58)."
+    dashboard_zh: "追加至T25标签页（非Shanghao）：XLK/SPY相对强度，以及XLF、XLE、GLD、XLK相对强度比值的60日与200日均线差（%）。0为参考线，不设自动预警（Q56、Q58）。"

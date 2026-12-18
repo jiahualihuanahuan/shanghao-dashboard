@@ -68,6 +68,8 @@ SYMBOLS = {
     "yh_xle": ("XLE", "Energy Select Sector SPDR ETF (XLE, US, USD)", "USD", 2),
     "yh_gld": ("GLD", "SPDR Gold Shares ETF (GLD, USD)", "USD", 2),
     "yh_spy": ("SPY", "SPDR S&P 500 ETF Trust (SPY, USD)", "USD", 2),
+    # Tech relative strength vs S&P 500 (M6, Shepherd, Not Shanghao). US sector ETF.
+    "yh_xlk": ("XLK", "Technology Select Sector SPDR ETF (XLK, US, USD)", "USD", 2),
 }
 SERIES = [(sid, f"{lab} [Yahoo, unofficial]", unit, 4, dec, "Yahoo Finance (unofficial)")
           for sid, (_sym, lab, unit, dec) in SYMBOLS.items()]
