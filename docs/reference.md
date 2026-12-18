@@ -49,6 +49,7 @@ docker compose up -d
 | Hong Kong, China ADRs & A-shares | T20 | Hang Seng (^HSI), Hang Seng TECH ETF (3033.HK), KWEB, Shanghai Composite (000001.SS), CSI 300 ETF (510300.SS, National Team proxy), ASHR (Yahoo unofficial; Shanghao S4 & S5; alerts TBD Q47-Q48) |
 | US banks & financials | T21 | XLF, KRE, KRE/XLF ratio (Yahoo unofficial; US equities, not Canadian; Shanghao S7; alert TBD Q49) |
 | Oil × CPI danger zone | T22 | Brent spot YoY % (FRED DCOILBRENTEU), US CPI YoY % (FRED CPIAUCSL; US data, not Canadian), Nasdaq-100 (^NDX) (Shepherd M1, Not Shanghao; alert TBD Q51) |
+| US crude days of supply | T23 | Commercial & total (incl. SPR) crude days of supply, commercial stocks (WCESTUS1), SPR (WCSSTUS1), refinery inputs (WCRRIUS2) (US EIA weekly, no key; US data, not Canadian; Shepherd M2, Not Shanghao; alert TBD Q52) |
 | Tariffs, energy, Japan & crypto | T7-T10 | Brent, ULSD-Brent crack, nat gas, USD/JPY, Nikkei, Japan 10Y, yen COT, Bitcoin, USD/CNY |
 | Shanghao stance | all | Curated summary (`config/stance.yaml`): latest stance, what would change his mind, levels he has cited, timeline of calls 2024-05 → 2026-11, his framework - every item linked to its episode |
 | Shanghao view | all | Per indicator: his latest dated statements with `youtu.be/<id>?t=<sec>` links (links to the video start for untimed transcripts) |

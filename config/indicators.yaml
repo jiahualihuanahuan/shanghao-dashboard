@@ -25,6 +25,7 @@ topics:
   T20: Hong Kong, China ADRs & A-shares
   T21: US banks & financials
   T22: Oil x CPI danger zone (Not Shanghao)
+  T23: US crude days of supply (Not Shanghao)
 
 indicators:
   rates_10y:
@@ -187,3 +188,8 @@ indicators:
     name: Oil x CPI danger zone (Not Shanghao)
     min_hits: 1
     keywords: ["油价", "通胀", "石油", "甜点", "危险区", "\\bCPI\\b", "\\bNDX\\b"]
+  us_crude_supply:
+    topic: T23
+    name: US crude days of supply (Not Shanghao)
+    min_hits: 1
+    keywords: ["原油库存", "商业库存", "炼厂", "战储", "战略石油储备", "\\bSPR\\b", "\\bEIA\\b"]

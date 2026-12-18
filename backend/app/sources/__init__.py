@@ -1,5 +1,5 @@
 """Per-source adapters. Every adapter is stdlib-only and takes an injectable `get(url)->bytes`."""
-from . import cboe, cftc, fred, fx_crypto, nyfed, treasury, yahoo
+from . import cboe, cftc, eia, fred, fx_crypto, nyfed, treasury, yahoo
 
 # group -> (fetch callable, default interval minutes, series list, needs_key_env)
 GROUPS = {
@@ -18,6 +18,7 @@ GROUPS = {
                key=None, label="Frankfurter / ECB FX"),
     "coingecko": dict(fetch=fx_crypto.fetch_cg, interval=10, series=[s for s in fx_crypto.SERIES if s[0] == "cg_btc"],
                       key=None, label="CoinGecko"),
+    "eia": dict(fetch=eia.fetch, interval=360, series=eia.SERIES, key=None, label="US EIA Petroleum (weekly)"),
     "fred": dict(fetch=fred.fetch, interval=180, series=fred.SERIES, key="FRED_API_KEY", label="FRED"),
 }
 

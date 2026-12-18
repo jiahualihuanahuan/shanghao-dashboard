@@ -178,3 +178,12 @@ points:
     logic_zh: "Shepherd Capital Markets（非Shanghao）认为油价单边上涨通常不需要操作，真正的风险开关是油价同比大涨20%–50%以上且美国CPI已处于高位（4–5%以上）；CPI<=4%则是股市甜点区。"
     dashboard_en: "New tab T22 (Oil × CPI danger zone, Not Shanghao; US CPI, not Canadian) pairs derived Brent YoY % (FRED DCOILBRENTEU), US CPI YoY % (FRED CPIAUCSL), and Nasdaq-100 (^NDX). Observations only; no alerts set (Q51)."
     dashboard_zh: "新增T22标签页（油价×CPI危险区，非Shanghao；美国CPI数据，非加拿大），并列展示布伦特原油同比%（FRED DCOILBRENTEU）、美国CPI同比%（FRED CPIAUCSL）与纳斯达克100（^NDX）。仅作观察参考，不设自动预警（Q51）。"
+  - id: us-crude-supply
+    cards: [us_crude_days, us_crude_stocks, us_spr_stocks, us_refinery_inputs]
+    include_other_creator: true
+    title_en: "US crude days of supply: commercial stocks, SPR & refinery inputs (Shepherd, not Shanghao)"
+    title_zh: "美国原油库存天数：商业库存、战储与炼厂投入（Shepherd，非Shanghao）"
+    logic_en: "Shepherd Capital Markets (Not Shanghao) unpacks headlines claiming the US has only ~43 days of crude left by separating weekly EIA commercial crude stocks (~24 days of refinery inputs) from the Strategic Petroleum Reserve (SPR), whose drawdown drove most of the decline."
+    logic_zh: "Shepherd Capital Markets（非Shanghao）拆解“美国原油储备仅剩43天”的说法：将EIA周频商业原油库存（按炼厂日投入约24天）与战略石油储备（SPR）分开，指出总天数下降的主因是SPR释放而非商业库存枯竭。"
+    dashboard_en: "New tab T23 (US crude days of supply, Not Shanghao; US EIA weekly data, not Canadian, no API key) fetches EIA WCESTUS1, WCSSTUS1, and WCRRIUS2 and computes commercial and total (incl. SPR) days of supply. No alerts are set (Q52)."
+    dashboard_zh: "新增T23标签页（美国原油库存天数，非Shanghao；美国EIA周频数据，非加拿大，无需API Key），拉取EIA WCESTUS1、WCSSTUS1与WCRRIUS2并计算商业与含SPR总库存天数。不设自动预警（Q52）。"

@@ -226,6 +226,10 @@ open_questions:
     question: "Oil × CPI danger zone tab (new, T22, second creator / Shepherd Capital Markets, Not Shanghao, M1): should an alert rule combine Brent YoY (+20% to +50%+) with US CPI YoY (3-5%+ vs <=4% sweet spot)? His 30-year study reports average 12m Nasdaq-100 drawdowns of -15% to -25% in small historical samples (n=13/7/13), framed as a risk switch rather than a trading trigger. US CPI is US data, not Canadian. Alert TBD."
     status: open
     answer: "Open: alert left TBD (null); Shepherd's 20%/50% oil YoY and 4%/5% CPI levels shown as observations only."
+  Q52:
+    question: "US crude days of supply tab (new, T23, second creator / Shepherd Capital Markets, Not Shanghao, M2; US EIA data, not Canadian): what alert levels, if any, should apply to US commercial days of supply (stocks / refinery inputs, ~24 days), total days incl. SPR (~40 days), or SPR level? Shepherd's video unpacks a BofA '43 days' headline into commercial stocks (409.7 Mbbl / 17.1 Mbbl/d ≈ 24 days) plus SPR without setting a trigger. Alert TBD."
+    status: open
+    answer: "Open: alert left TBD (null)."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -3691,6 +3695,107 @@ cards:
       en: "Nasdaq-100 performance drops noticeably when inflation enters the 4-5%+ danger zone."
     open_questions:
     - Q51
+  us_crude_days:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m2-crude-supply
+    attribution: "Not Shanghao: US crude days of supply (M2) comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US EIA weekly data, not Canadian."
+    measures: "US commercial crude days of supply (EIA WCESTUS1 / WCRRIUS2) and total crude days of supply incl. SPR ((WCESTUS1 + WCSSTUS1) / WCRRIUS2), weekly, no API key. US data, not Canadian."
+    how_to_read: "Second creator (Not Shanghao) breaks down the viral BofA 'only 43 days of US oil left' chart: commercial inventory divided by daily refinery inputs (~17.1 Mbbl/d) is ~24 days, while the rest is the Strategic Petroleum Reserve (SPR), whose drawdown drove most of the multi-year drop."
+    his_view: "Shanghao follows Brent/diesel crack and energy supply shocks (see T7), not EIA weekly days-of-supply accounting; Shanghao's energy remark is cited below as context only."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: days
+    citations:
+    - external: true
+      other_creator: true
+      file: "不会吧？美国真的惨到只剩下43天的原油储备了吗.srt"
+      at: 00:00:02
+      zh: 一篇美国银行的研究报告说 美国的这个原油储备只剩下43天了 真的是这么惨这么紧张的一个情况吗
+      en: "Questions a Bank of America report claiming US crude reserves are down to 43 days."
+    - external: true
+      other_creator: true
+      file: "不会吧？美国真的惨到只剩下43天的原油储备了吗.srt"
+      at: 00:04:58
+      zh: Commercial类的现在是409.7个Million Barrels 大概是低于它五年平均的6%左右
+      en: "Commercial crude inventories were 409.7 million barrels, roughly 6% below their 5-year average."
+    - external: true
+      other_creator: true
+      file: "不会吧？美国真的惨到只剩下43天的原油储备了吗.srt"
+      at: 00:06:36
+      zh: 每一天平均放进去多少桶的原油呢 17.1个million桶的原油进去这个refinery里面
+      en: "Refinery crude inputs average ~17.1 million barrels per day (409.7 / 17.1 ≈ 24 commercial days)."
+    - date: '2026-09-08'
+      file: 市场概述2026年9月8日
+      at: 00:03:26
+      zh: 通胀三部分那个service 然后房租然后输入性的产品
+      en: "Shanghao context only: tracks energy/commodities primarily through the inflation and rates channel."
+    open_questions:
+    - Q52
+  us_crude_stocks:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m2-crude-supply
+    attribution: "Not Shanghao: US commercial crude stocks (M2) from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US EIA data, not Canadian."
+    measures: "EIA weekly US ending stocks of crude oil excluding SPR (WCESTUS1, converted to million barrels). Free, no API key. US data, not Canadian."
+    how_to_read: "Tracks commercial crude buffer held by US refiners and storage hubs (including Cushing). Compare against seasonal 5-year norms rather than a fixed static number."
+    his_view: "Context component of Shepherd's M2 decomposition; no Shanghao rule."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: Mbbl
+    citations:
+    - external: true
+      other_creator: true
+      file: "不会吧？美国真的惨到只剩下43天的原油储备了吗.srt"
+      at: 00:04:58
+      zh: 409.7个Million Barrels 这个409.7个Million 大概是低于它五年平均的6%左右
+      en: "Commercial stocks of 409.7 Mbbl were ~6% below the 5-year average."
+    open_questions:
+    - Q52
+  us_spr_stocks:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m2-crude-supply
+    attribution: "Not Shanghao: US SPR stocks (M2) from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US EIA data, not Canadian."
+    measures: "EIA weekly US ending stocks of crude oil in the Strategic Petroleum Reserve (WCSSTUS1, converted to million barrels). Free, no API key. US data, not Canadian."
+    how_to_read: "Separates government emergency reserves from commercial stocks. Shepherd points out that SPR releases account for the bulk of the drop in total US crude days of supply."
+    his_view: "Context component of Shepherd's M2 decomposition; no Shanghao rule."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: Mbbl
+    citations:
+    - external: true
+      other_creator: true
+      file: "不会吧？美国真的惨到只剩下43天的原油储备了吗.srt"
+      at: 00:01:35
+      zh: 这个原油呢 它还包括这个SPR 有一种呢是这个SPR 另外一种呢就是这个commercial的储备
+      en: "Separates total US crude reserves into Strategic Petroleum Reserve (SPR) and commercial stocks."
+    open_questions:
+    - Q52
+  us_refinery_inputs:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m2-crude-supply
+    attribution: "Not Shanghao: US refinery crude inputs (M2) from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US EIA data, not Canadian."
+    measures: "EIA weekly US refiner and blender net input of crude oil (WCRRIUS2, converted to million barrels/day). Free, no API key. US data, not Canadian."
+    how_to_read: "Denominator of crude days of supply. Seasonal refinery maintenance dips lower daily inputs and mechanically raise days-of-supply readings."
+    his_view: "Context component of Shepherd's M2 decomposition; no Shanghao rule."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: Mbbl/d
+    citations:
+    - external: true
+      other_creator: true
+      file: "不会吧？美国真的惨到只剩下43天的原油储备了吗.srt"
+      at: 00:06:36
+      zh: 每一天平均放进去多少桶的原油呢 17.1个million桶的原油进去这个refinery里面
+      en: "Daily refinery crude inputs (~17.1 Mbbl/d) form the denominator for days of supply."
+    open_questions:
+    - Q52
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

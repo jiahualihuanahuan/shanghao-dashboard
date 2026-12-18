@@ -397,6 +397,20 @@ DERIVED = {
     "us_cpi_yoy": ("US CPI All Items YoY % (FRED CPIAUCSL)", "%", 2, 50,
                    "FRED / BLS (calculated)", ["fred_cpi"],
                    lambda s: yoy_pct_monthly(s.get("fred_cpi") or [])),
+    # US crude days of supply tab (T23, Shepherd M2, Not Shanghao; US EIA weekly data, not Canadian).
+    # Commercial stocks (Mbbl) divided by refinery crude inputs (Mbbl/d) = commercial days of supply.
+    "us_crude_days_commercial": ("US commercial crude days of supply (commercial stocks / refinery inputs)", "days", 1, 14,
+                                 "US EIA (calculated)", ["eia_crude_commercial", "eia_refinery_inputs"],
+                                 lambda s: _spread(s.get("eia_crude_commercial") or [],
+                                                   s.get("eia_refinery_inputs") or [],
+                                                   lambda c, r: c / r if r else float("nan"))),
+    "us_crude_days_total": ("US total crude days of supply incl. SPR ((commercial + SPR) / refinery inputs)", "days", 1, 14,
+                            "US EIA (calculated)", ["eia_crude_commercial", "eia_crude_spr", "eia_refinery_inputs"],
+                            lambda s: [(d, (c + sp) / r)
+                                       for d, c, sp in ffill_align(s.get("eia_crude_commercial") or [],
+                                                                   s.get("eia_crude_spr") or [])
+                                       for r in [dict(s.get("eia_refinery_inputs") or []).get(d)]
+                                       if r]),
 }
 
 
