@@ -232,3 +232,12 @@ points:
     logic_zh: "Shepherd Capital Markets（非Shanghao）认为加拿大能源估值低于美国能源（ETF市盈率约15.14对约17-18）。Jenny 12月17日清单要求用免费的Yahoo价格比 XEG 对 XLE 作为每日代理指标；市盈率差距本身为定期/手动数据。"
     dashboard_en: "Appended to tab T25 (Not Shanghao): XEG.TO / XLE raw price ratio and the same ratio with XEG.TO converted to USD (ECB USD/CAD), because XEG.TO is priced in CAD and XLE in USD. No alerts are set (Q59)."
     dashboard_zh: "追加至T25标签页（非Shanghao）：XEG.TO÷XLE 原始价格比，以及将XEG.TO按欧央行USD/CAD换算成美元后的价格比，因为XEG.TO以加元计价、XLE以美元计价。不设自动预警（Q59）。"
+  - id: canada-oil-beta
+    cards: [canada_oil_beta]
+    include_other_creator: true
+    title_en: "Portfolio oil beta: Canadian holdings (Shepherd, not Shanghao)"
+    title_zh: "组合油价Beta：加拿大持仓（Shepherd，非Shanghao）"
+    logic_en: "Shepherd Capital Markets (Not Shanghao) stress-tests his Canadian oil & gas ETF account with each holding's beta to crude: NRG 1.1, XEG 1.4, ZEO 1.2, ZUT 0.2, PPLN 0.6, U.UN 0 in his table. M11 extends the existing XEG/XLE oil-beta chart to ZEO, ZUT, PPLN and U.UN."
+    logic_zh: "Shepherd Capital Markets（非Shanghao）用各持仓对原油的Beta对其加拿大油气ETF账户做压力测试：其表中NRG 1.1、XEG 1.4、ZEO 1.2、ZUT 0.2、PPLN 0.6、U.UN 0。M11将原有XEG/XLE油价Beta扩展到ZEO、ZUT、PPLN和U.UN。"
+    dashboard_en: "Appended to tab T25 (Not Shanghao): rolling 60-day beta vs WTI for XEG.TO, ZEO.TO, ZUT.TO, PPLN.TO and U.UN (all TSX, CAD). NRG is not plotted because no free Yahoo symbol was found. No alerts are set (Q60)."
+    dashboard_zh: "追加至T25标签页（非Shanghao）：XEG.TO、ZEO.TO、ZUT.TO、PPLN.TO和U.UN（均为TSX，加元）对WTI的60日滚动Beta。NRG因未找到免费Yahoo代码而未绘制。不设自动预警（Q60）。"

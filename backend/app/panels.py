@@ -329,6 +329,9 @@ PANELS = [
         C("xeg_xle_ratio", "Canada vs US energy: XEG.TO / XLE price ratio (raw, and XEG.TO converted to USD) / 加拿大 vs 美国能源：XEG.TO÷XLE 价格比（原始，及XEG.TO换算成美元后，非Shanghao）",
           ["xeg_xle_ratio", "xeg_xle_ratio_usd"], "x", indicator="energy_rotation", days=365,
           note="Shepherd M9 (Not Shanghao): XEG.TO (Canada, CAD) divided by XLE (US, USD). The raw ratio includes CAD/USD moves; the second line converts XEG.TO to USD with ECB USD/CAD. Price ratio only - the P/E gap is periodic/manual and not shown. No alert (Q59)."),
+        C("canada_oil_beta", "Rolling 60d oil beta vs WTI: Canadian holdings XEG.TO, ZEO.TO, ZUT.TO, PPLN.TO, U.UN / 加拿大持仓60日油价Beta：XEG、ZEO、ZUT、PPLN、U.UN（对WTI，非Shanghao）",
+          ["xeg_oil_beta60", "zeo_oil_beta60", "zut_oil_beta60", "ppln_oil_beta60", "uun_oil_beta60"], "beta", indicator="energy_rotation", days=365,
+          note="Shepherd M11 (Not Shanghao): oil beta of the Canadian energy portfolio holdings he lists (XEG ~1.4, ZEO ~1.1, PPLN 0.6, ZUT 0.2, U.UN 0 in his table; NRG ~1.2 not plotted, no free Yahoo symbol found). All TSX, CAD. A rolling 60-day beta differs from his table's beta. No alert (Q60)."),
     ]),
     dict(id="ma200_commodities", title="200-day MA distance & Z-score: gold, miners, uranium, energy (Not Shanghao) / 200日均线距离与Z-score：黄金、金矿、铀、能源（非Shanghao）",
          topic="T26", charts=[

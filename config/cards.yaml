@@ -258,6 +258,10 @@ open_questions:
     question: "Canada vs US energy price ratio (T25 supplement, second creator / Shepherd Capital Markets, Not Shanghao, M9: XEG.TO / XLE): the transcripts compare Canadian and US energy valuations (P/E about 15.14 vs 17-18) but do not discuss an XEG/XLE price ratio, so the ratio is Jenny's Dec 17 free-data proxy. Should the card lead with the raw ratio (CAD per USD, includes currency moves) or the USD-converted ratio? Should a rising/falling ratio, or any level, trigger an alert? The P/E gap stays periodic/manual and is not built. Alert TBD."
     status: open
     answer: "Open: both lines are shown; alert left TBD (null)."
+  Q60:
+    question: "Portfolio oil beta, Canadian holdings (T25 supplement, second creator / Shepherd Capital Markets, Not Shanghao, M11: XEG, ZEO, ZUT, PPLN, U.UN vs WTI): his table gives XEG ~1.4, ZEO ~1.1, PPLN 0.6, ZUT 0.2, U.UN 0, but not the window or method behind those betas; a rolling 60-trading-day beta of daily returns gives noticeably lower recent values. Which window should be used, and should a portfolio-level weighted beta (needs his target weights) be added? NRG (~1.2 in his table) is not plotted because no free Yahoo symbol was found (NRG.TO returns 404). Alert TBD."
+    status: open
+    answer: "Open: 60-day window kept to match the existing energy_oil_beta card; alert left TBD (null)."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -4320,6 +4324,44 @@ cards:
       en: "Shanghao context only: he does not compare Canadian and US energy; cited so the doc links a Shanghao episode."
     open_questions:
     - Q59
+  canada_oil_beta:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-m11-canada-oil-beta
+    attribution: "Not Shanghao: portfolio oil-beta stress-testing comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). All five holdings are Canadian listings (TSX, CAD)."
+    measures: "Rolling 60-trading-day OLS beta of daily % returns of XEG.TO, ZEO.TO, ZUT.TO, PPLN.TO and U.UN (Yahoo U-UN.TO) against WTI crude futures (CL=F), derived from Yahoo Finance. Canadian data (TSX, CAD); WTI is USD."
+    how_to_read: "Second creator (Not Shanghao) sets oil beta = 1 and reads each holding's beta to oil to stress-test his Canadian oil & gas ETF account: in his table NRG 1.1, XEG 1.4, ZEO 1.2, ZUT 0.2, PPLN 0.6, U.UN 0. Higher beta = the holding moves more when crude moves. The rolling 60-day beta here is a current estimate and can differ from his table. NRG is not plotted (no free Yahoo symbol found)."
+    his_view: "Shepherd portfolio stress-test framework; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: beta
+    citations:
+    - external: true
+      other_creator: true
+      file: "能源需求 vs 委内瑞拉增产： 我的加拿大油气组合压力测试.srt"
+      at: 00:17:58
+      zh: 最有关系的是这上面的三个NRG XEG ZEO 都有一个1.1 1.4 1.2的跟石油的这个beta
+      en: "The most related are NRG, XEG and ZEO, with oil betas of 1.1, 1.4 and 1.2."
+    - external: true
+      other_creator: true
+      file: "能源需求 vs 委内瑞拉增产： 我的加拿大油气组合压力测试.srt"
+      at: 00:19:19
+      zh: 你像ZUT beta 0.2 PPLN beta 0.6
+      en: "ZUT has a beta of 0.2, PPLN 0.6."
+    - external: true
+      other_creator: true
+      file: "能源需求 vs 委内瑞拉增产： 我的加拿大油气组合压力测试.srt"
+      at: 00:19:24
+      zh: UUN这个Uranium的这个东西 Beta是0 根本就基本上没有什么数据上的关系
+      en: "U.UN, the uranium trust, has a beta of 0, basically no relationship in the data."
+    - date: '2026-09-08'
+      file: 市场概述2026年9月8日
+      at: 00:03:26
+      zh: 通胀三部分那个service 然后房租然后输入性的产品
+      en: "Shanghao context only: he does not discuss oil beta of Canadian energy ETFs; cited so the doc links a Shanghao episode."
+    open_questions:
+    - Q60
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

@@ -553,6 +553,19 @@ DERIVED = {
                                                     lambda a, fx: a / fx if fx else float("nan")),
                                             s.get("yh_xle") or [],
                                             lambda a, b: a / b if b else float("nan"))),
+    # Portfolio oil beta, remaining Canadian ETFs (T25 supplement, Shepherd M11, Not Shanghao). U.UN = yh_uun (U-UN.TO).
+    "zeo_oil_beta60": ("BMO Equal Weight Oil & Gas (ZEO.TO) rolling 60d beta vs WTI crude (CL=F)", "beta", 2, 5,
+                       "Yahoo (calculated)", ["yh_zeo", "yh_wti"],
+                       lambda s: rolling_beta(s.get("yh_zeo") or [], s.get("yh_wti") or [])),
+    "zut_oil_beta60": ("BMO Equal Weight Utilities (ZUT.TO) rolling 60d beta vs WTI crude (CL=F)", "beta", 2, 5,
+                       "Yahoo (calculated)", ["yh_zut", "yh_wti"],
+                       lambda s: rolling_beta(s.get("yh_zut") or [], s.get("yh_wti") or [])),
+    "ppln_oil_beta60": ("Canadian Pipelines (PPLN.TO) rolling 60d beta vs WTI crude (CL=F)", "beta", 2, 5,
+                        "Yahoo (calculated)", ["yh_ppln", "yh_wti"],
+                        lambda s: rolling_beta(s.get("yh_ppln") or [], s.get("yh_wti") or [])),
+    "uun_oil_beta60": ("Sprott Physical Uranium Trust (U.UN, U-UN.TO) rolling 60d beta vs WTI crude (CL=F)", "beta", 2, 5,
+                       "Yahoo (calculated)", ["yh_uun", "yh_wti"],
+                       lambda s: rolling_beta(s.get("yh_uun") or [], s.get("yh_wti") or [])),
 }
 
 

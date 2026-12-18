@@ -70,6 +70,10 @@ SYMBOLS = {
     "yh_spy": ("SPY", "SPDR S&P 500 ETF Trust (SPY, USD)", "USD", 2),
     # Tech relative strength vs S&P 500 (M6, Shepherd, Not Shanghao). US sector ETF.
     "yh_xlk": ("XLK", "Technology Select Sector SPDR ETF (XLK, US, USD)", "USD", 2),
+    # Portfolio oil beta for the remaining Canadian holdings (M11, Shepherd, Not Shanghao). All TSX, CAD.
+    "yh_zeo": ("ZEO.TO", "BMO Equal Weight Oil & Gas Index ETF (ZEO.TO, Canada, CAD)", "CAD", 2),
+    "yh_zut": ("ZUT.TO", "BMO Equal Weight Utilities Index ETF (ZUT.TO, Canada, CAD)", "CAD", 2),
+    "yh_ppln": ("PPLN.TO", "Global X Equal Weight Canadian Pipelines Index ETF (PPLN.TO, Canada, CAD)", "CAD", 2),
 }
 SERIES = [(sid, f"{lab} [Yahoo, unofficial]", unit, 4, dec, "Yahoo Finance (unofficial)")
           for sid, (_sym, lab, unit, dec) in SYMBOLS.items()]
