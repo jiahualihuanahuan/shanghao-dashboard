@@ -30,6 +30,7 @@ topics:
   T25: Energy positioning & sector rotation (Not Shanghao)
   T26: 200-day MA distance & Z-score (Not Shanghao)
   T27: Volume vs 21-day average (Not Shanghao)
+  T28: US labor slack & Fed rate-path pricing (ClearValue, Not Shanghao)
 
 indicators:
   rates_10y:
@@ -217,3 +218,8 @@ indicators:
     name: Volume vs 21-day average (Not Shanghao)
     min_hits: 1
     keywords: ["换手率", "成交量", "21天换手率", "\\bGDX\\b"]
+  us_labor_fed_path:
+    topic: T28
+    name: US labor slack & Fed rate-path pricing (ClearValue, Not Shanghao)
+    min_hits: 1
+    keywords: ["劳动参与率", "广义失业率", "就业人口比", "加息预期", "降息预期", "\\bU-6\\b", "\\bU6\\b", "\\bCIVPART\\b", "\\bEPOP\\b", "\\bDGS2\\b", "\\bFedWatch\\b"]

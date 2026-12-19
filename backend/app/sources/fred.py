@@ -83,6 +83,14 @@ FRED = {
     "fred_cpi_shelter": ("CUSR0000SAH1", "US CPI: Shelter (BLS, monthly, SA)", "idx", 50, 1),
     "fred_cpi_rent": ("CUSR0000SEHA", "US CPI: Rent of primary residence (BLS, monthly, SA)", "idx", 50, 1),
     "fred_cpi_oer": ("CUSR0000SEHC", "US CPI: Owners' equivalent rent of residences (BLS, monthly, SA)", "idx", 50, 1),
+    # US labor slack & market rate-path pricing tab (T28, ClearValue, NOT Shanghao; US data, not Canadian).
+    # All need FRED_API_KEY like the other FRED cards:
+    #  - CIVPART / LNS12300060 / U6RATE: monthly BLS CPS series (same 50-day stale threshold as UNRATE).
+    #  - DGS2: daily Fed H.15 2-Year Treasury constant-maturity yield (same 6-day stale threshold as DGS10 / DFF).
+    "fred_civpart": ("CIVPART", "US civilian labor force participation rate (BLS, monthly, SA)", "%", 50, 1),
+    "fred_prime_epop": ("LNS12300060", "US prime-age (25-54) employment-population ratio (BLS, monthly, SA)", "%", 50, 1),
+    "fred_u6rate": ("U6RATE", "US broad underemployment rate U-6 (BLS, monthly, SA)", "%", 50, 1),
+    "fred_dgs2": ("DGS2", "US 2-Year Treasury constant-maturity yield (Fed H.15, daily)", "%", 6, 2),
 }
 # Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
 # everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.
@@ -91,7 +99,8 @@ FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "f
                 "fred_debt_gdp", "fred_deficit_gdp", "fred_fed_interest", "fred_fed_receipts",
                 "fred_mortgage30", "fred_case_shiller", "fred_new_home_supply",
                 "fred_cn_home_prices", "fred_cn_private_credit_gdp", "fred_cn_corp_credit_gdp", "fred_cn_hh_credit_gdp",
-                "fred_cpi_shelter", "fred_cpi_rent", "fred_cpi_oer", "fred_brent", "fred_cpi"}
+                "fred_cpi_shelter", "fred_cpi_rent", "fred_cpi_oer", "fred_brent", "fred_cpi",
+                "fred_civpart", "fred_prime_epop", "fred_u6rate"}
 FULL_START = "1990-01-01"
 SERIES = [(sid, lab, unit, st, dec, "FRED") for sid, (_f, lab, unit, st, dec) in FRED.items()]
 

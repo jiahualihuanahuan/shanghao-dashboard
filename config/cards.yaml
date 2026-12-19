@@ -266,6 +266,14 @@ open_questions:
     question: "Volume vs 21-day average (new, T27, second creator / Shepherd Capital Markets, Not Shanghao, M7): the charts show daily VOLUME divided by its 21-day average volume as a free proxy for turnover vs its 21-day average. Turnover = volume / float shares; free Yahoo history has no float, so absolute turnover % (his readings such as NVDA 0.71 vs 0.76, or '2.5%') cannot be shown. Is the volume ratio acceptable as a substitute, given it matches the turnover ratio only while float shares are unchanged? Should GDX itself be plotted even though he says ETF turnover is not accurate? Should a spike above 1.0, or any level, trigger an alert? US listings. Alert TBD."
     status: open
     answer: "Open: volume ratio shown and labelled as volume, not turnover; alert left TBD (null)."
+  Q62:
+    question: "US labor slack behind headline unemployment (new, T28, ClearValue, Not Shanghao; US BLS data, not Canadian): ClearValue (2026-12-08) warns that headline U-3 (UNRATE) can fall even while payrolls lose jobs when discouraged workers leave the labor force. T28 adds CIVPART (labor force participation), LNS12300060 (prime-age 25-54 EPOP, removing baby-boomer retirement drift), U6RATE (broad underemployment), and the U-6 minus U-3 slack wedge. ClearValue sets no numeric alert cut-off for CIVPART, prime-age EPOP, U-6, or U-6 minus U-3. Should any level or 3-month change trigger an alert? Alert TBD."
+    status: open
+    answer: "Open: CIVPART, prime-age 25-54 EPOP, U-6, and U-6 minus U-3 wedge are plotted on T28 (US data, not Canadian); alert left TBD (null)."
+  Q63:
+    question: "US market rate-path pricing vs Fed policy rate (new, T28, ClearValue, Not Shanghao; US Fed H.15 data, not Canadian): ClearValue (2026-12-11) tracks market odds of further Fed hikes vs a Fed pivot using CME FedWatch (paid/JS-gated). T28 uses the free daily 2Y Treasury minus Effective Fed Funds spread (DGS2 - DFF) as the institutional bond-market proxy: >0 prices net hikes ahead, <0 prices net cuts / pivot. 0.00 pp is shown as a structural sign-flip reference line, not an alert. Should crossing 0.00 pp (or a specific negative/positive bps spread) trigger an alert? Alert TBD."
+    status: open
+    answer: "Open: DGS2 - DFF spread plotted on T28 with 0.00 pp as a reference line (not an alert); alert left TBD (null)."
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -4398,6 +4406,150 @@ cards:
       en: "Divide its trading volume by its float shares to get the turnover."
     open_questions:
     - Q61
+  us_lfpr_epop:
+    coverage: partial
+    new_card: true
+    added_in: daily-2026-12-19-clearvalue
+    attribution: "ClearValue · Not Shanghao: US labor slack behind headline unemployment comes from the ClearValue channel (English personal-finance and investing videos, Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4). US BLS data, not Canadian."
+    measures: "US civilian labor force participation rate (FRED CIVPART, BLS monthly SA, age 16+) and US prime-age employment-population ratio (FRED LNS12300060, BLS monthly SA, age 25-54). Latest: CIVPART 61.8% (down from 61.9% in Oct 2026) and prime-age EPOP 80.7% for Nov 2026 (released 2026-12-04). Needs FRED_API_KEY like the other FRED cards."
+    how_to_read: "ClearValue (Not Shanghao): when discouraged job seekers stop looking for work, they leave the labor force and are no longer counted as unemployed, so headline U-3 (UNRATE) can fall even while payrolls lose jobs. Watching CIVPART checks whether a drop in UNRATE is driven by labor-force exits. Industry best practice pairs CIVPART with prime-age (25-54) EPOP (LNS12300060), which strips out structural baby-boomer retirement drift and directly measures the share of working-age adults who actually hold a job. US only: Canada's Labour Force Survey (StatCan) uses a different population scope and age-15+ definition."
+    his_view: "ClearValue labor-slack framework; not Shanghao. Shanghao discusses headline US unemployment and payroll revisions, not CIVPART or prime-age EPOP as dashboard rules."
+    thresholds:
+    - name: "Alert level TBD (no sourced cut-off)"
+      value: null
+      unit: "%"
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Jobs Report： The Fed is About to Make a Bad Situation Worse.srt (ClearValue)"
+      at: "00:01:53"
+      en: "even though they overcompensate, the jobs added in September and October by 78,000 jobs, and we lost jobs in November, the unemployment rates fell from 4.1% to 4.0%. ... If you give up, like you can't find a job, then you are no longer considered part of the workforce. And if you're no longer considered part of the workforce, then you are technically no longer unemployed."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Jobs Report： The Fed is About to Make a Bad Situation Worse.srt (ClearValue)"
+      at: "00:02:57"
+      en: "Why is the labor market clouding the picture for the Federal Reserve? It's because the most important data point for the Federal Reserve is the rate of unemployment. ... So despite the fact that the labor market is deteriorating, the Federal Reserve, they look at the rate of unemployment and they say, wow, the unemployment rate is falling."
+    - external: true
+      file: "FRED CIVPART, Labor Force Participation Rate (BLS)"
+      url: https://fred.stlouisfed.org/series/CIVPART
+      en: "Civilian labor force as a percentage of the civilian noninstitutional population age 16 and older (Nov 2026: 61.8%, seasonally adjusted)."
+    - external: true
+      file: "FRED LNS12300060, Employment-Population Ratio - 25-54 Yrs (BLS)"
+      url: https://fred.stlouisfed.org/series/LNS12300060
+      en: "Employed share of the US prime-age (25-54) population, removing baby-boomer retirement drift (Nov 2026: 80.7%, seasonally adjusted)."
+    open_questions:
+    - Q62
+  us_u6_underemp:
+    coverage: partial
+    new_card: true
+    added_in: daily-2026-12-19-clearvalue
+    attribution: "ClearValue · Not Shanghao: US broad underemployment U-6 vs headline U-3 comes from ClearValue's Dec 2026 jobs-report analysis (Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4) paired with BLS alternative measures of labor underutilization. US BLS data, not Canadian."
+    measures: "US broad underemployment rate U-6 (FRED U6RATE, BLS monthly SA) plotted alongside headline unemployment rate U-3 (FRED UNRATE, BLS monthly SA). U-6 includes total unemployed plus all persons marginally attached to the labor force (including discouraged workers) plus total employed part-time for economic reasons. Latest: U-6 7.5% vs U-3 4.0% for Nov 2026 (released 2026-12-04). Needs FRED_API_KEY."
+    how_to_read: "ClearValue (Not Shanghao): headline U-3 excludes people who want a job but stopped actively searching, so it can understate labor-market stress when workers drop out or get cut to part-time hours. BLS U-6 captures both discouraged/marginally attached workers and involuntary part-time workers. When U-6 rises or stays sticky while U-3 ticks down, hidden labor slack is building. US only, not Canadian."
+    his_view: "ClearValue labor-slack framework; not Shanghao."
+    thresholds:
+    - name: "Alert level TBD (no sourced cut-off)"
+      value: null
+      unit: "%"
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Jobs Report： The Fed is About to Make a Bad Situation Worse.srt (ClearValue)"
+      at: "00:01:53"
+      en: "How does the unemployment rates go down when the labor market is losing jobs? ... If you give up, like you can't find a job, then you are no longer considered part of the workforce."
+    - external: true
+      file: "BLS Alternative Measures of Labor Underutilization (U-1 through U-6)"
+      url: https://www.bls.gov/lau/stalt.htm
+      en: "U-6 is total unemployed, plus all marginally attached workers, plus total employed part time for economic reasons, as a percent of the civilian labor force plus all marginally attached workers."
+    - external: true
+      file: "FRED U6RATE, Total Unemployed Plus Marginally Attached and Part Time for Economic Reasons (BLS)"
+      url: https://fred.stlouisfed.org/series/U6RATE
+      en: "US broad labor underutilization rate U-6, monthly seasonally adjusted (Nov 2026: 7.5%)."
+    open_questions:
+    - Q62
+  us_u6_u3_wedge:
+    coverage: partial
+    new_card: true
+    added_in: daily-2026-12-19-clearvalue
+    attribution: "ClearValue · Not Shanghao: derived complement to ClearValue's Dec 2026 jobs-report analysis (Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4). US BLS data, not Canadian."
+    measures: "U-6 minus U-3 spread in percentage points (FRED U6RATE minus UNRATE, monthly SA). Latest: +3.5 pp for Nov 2026 (7.5% minus 4.0%). Needs FRED_API_KEY."
+    how_to_read: "Isolates the non-U-3 slack component: discouraged workers, other marginally attached workers, and involuntary part-time workers. A widening wedge means underemployment and labor-force dropouts are growing faster than headline U-3 reveals — directly testing ClearValue's concern that headline U-3 can mask a weakening US jobs market. US only, not Canadian."
+    his_view: "ClearValue labor-slack framework; not Shanghao."
+    thresholds:
+    - name: "Alert level TBD (no sourced cut-off)"
+      value: null
+      unit: pp
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Jobs Report： The Fed is About to Make a Bad Situation Worse.srt (ClearValue)"
+      at: "00:02:57"
+      en: "despite the fact that the labor market is deteriorating, the Federal Reserve, they look at the rate of unemployment and they say, wow, the unemployment rate is falling. The labor market is solid."
+    - external: true
+      file: "BLS Measures of Labor Underutilization from the Current Population Survey"
+      url: https://www.bls.gov/osmr/research-papers/2009/ec090020.htm
+      en: "Compares headline U-3 with broader CPS underutilization measures including discouraged workers and involuntary part-time employment."
+    - external: true
+      file: "FRED U6RATE (BLS)"
+      url: https://fred.stlouisfed.org/series/U6RATE
+      en: "Monthly BLS U-6 series used alongside UNRATE (U-3) to compute the U-6 minus U-3 labor slack wedge (Nov 2026: 7.5% - 4.0% = +3.5 pp)."
+    open_questions:
+    - Q62
+  us_2y_ff_spread:
+    coverage: partial
+    new_card: true
+    added_in: daily-2026-12-19-clearvalue
+    attribution: "ClearValue · Not Shanghao: US market rate-path pricing vs Fed policy rate comes from ClearValue's Dec 2026 Fed-rate videos (Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4), implemented with free daily Fed H.15 data instead of CME FedWatch. US data, not Canadian."
+    measures: "US 2-Year Treasury constant-maturity yield minus Effective Federal Funds Rate in percentage points (FRED DGS2 minus DFF, daily, Fed H.15). Latest: +0.67 pp (+67 bps) on 2026-12-17 (DGS2 4.81% minus DFF 4.14%). Needs FRED_API_KEY."
+    how_to_read: "ClearValue (Not Shanghao) compares current Fed funds against market rate-path odds (via CME FedWatch) to judge whether markets expect more hikes or an approaching Fed pivot / peak rates. Because CME FedWatch has no free stable JSON feed, institutional macro practice uses DGS2 minus Effective Fed Funds (DFF) as the free daily market-implied policy-path proxy: above 0.00 pp = bond market prices net hikes over the next 2 years (currently +0.67 pp, aligned with ~2-3 more 25bp hikes); below 0.00 pp = bond market prices net rate cuts / Fed pivot ahead. Caveat: DGS2 also includes a small term premium, so tiny moves around zero are not pure rate odds. US Fed policy only, not Bank of Canada."
+    his_view: "ClearValue Fed-path / pivot framework; not Shanghao. Shanghao tracks US 10Y, 2s10s, and Fed policy directly, not the 2Y-minus-Fed-Funds spread as a dashboard rule."
+    thresholds:
+    - name: "0.00 pp reference line (above = bond market pricing net hikes; below = net cuts / pivot; NOT an alert)"
+      value: 0.0
+      unit: pp
+      not_his: true
+      as_of: "2026-12-19"
+      note: "Structural sign-flip reference only. Alert level TBD (Q63)."
+    - name: "Alert level TBD (no sourced cut-off)"
+      value: null
+      unit: pp
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Fed Warns of Higher Interest Rates in 2027.srt (ClearValue)"
+      at: "00:04:37"
+      en: "Now according to market odds, there is now a 73.5% chance that the Federal Reserve raises interest rates by 0.25%, which would take us up to 4.5% at that January meeting."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Fed Warns of Higher Interest Rates in 2027.srt (ClearValue)"
+      at: "00:07:08"
+      en: "So if you really think about it, the market expectation is that the Federal Reserve will be able to get interest rates to about 4.5% to 4.75%. ... So the market expectation is actually aligning with what the Federal Reserve is projecting."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Fed Warns of Higher Interest Rates in 2027.srt (ClearValue)"
+      at: "00:08:34"
+      en: "I just want to conclude by saying that it is my belief that we are near the peak interest rates in this hiking cycle."
+    - external: true
+      file: "FRED DGS2, Market Yield on US Treasury Securities at 2-Year Constant Maturity (Fed H.15)"
+      url: https://fred.stlouisfed.org/series/DGS2
+      en: "Daily 2-Year US Treasury constant-maturity yield from Federal Reserve H.15 (2026-12-17: 4.81%)."
+    - external: true
+      file: "FRED DFF, Federal Funds Effective Rate (Fed H.15)"
+      url: https://fred.stlouisfed.org/series/DFF
+      en: "Daily effective federal funds rate from Federal Reserve H.15 (2026-12-17: 4.14%)."
+    - external: true
+      file: "Why the 2-Year Treasury Yield Moves Before the Fed Does (AJM Venture Group, Dec 2026)"
+      url: https://ajmventuregroup.com/insights/how-markets-connect/two-year-yield-and-the-fed/
+      en: "The gap between the 2-year Treasury yield and the effective federal funds rate is a daily read on market expectations: well above signals expected hikes, well below signals expected cuts."
+    open_questions:
+    - Q63
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

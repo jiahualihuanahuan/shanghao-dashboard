@@ -598,6 +598,15 @@ DERIVED = {
                   "Yahoo (calculated)", ["yv_fnv"], lambda s: vol_vs_avg(s.get("yv_fnv") or [])),
     "paas_vol21": ("Pan American Silver volume / its 21-day average volume (volume proxy, not turnover)", "x", 2, 5,
                    "Yahoo (calculated)", ["yv_paas"], lambda s: vol_vs_avg(s.get("yv_paas") or [])),
+    # US labor slack & market rate-path pricing (T28, ClearValue, NOT Shanghao; US data, not Canadian).
+    "u6_u3_wedge": ("US broad-vs-headline labor slack wedge: U-6 minus U-3 (BLS via FRED)", "pp", 1, 50,
+                    "FRED / BLS (calculated)", ["fred_u6rate", "fred_unrate"],
+                    lambda s: _spread(s.get("fred_u6rate") or [], s.get("fred_unrate") or [],
+                                      lambda u6, u3: u6 - u3)),
+    "dgs2_ff_spread": ("US 2Y Treasury minus Effective Fed Funds spread (Fed H.15 via FRED)", "pp", 2, 6,
+                       "FRED / Fed H.15 (calculated)", ["fred_dgs2", "fred_fedfunds"],
+                       lambda s: _spread(s.get("fred_dgs2") or [], s.get("fred_fedfunds") or [],
+                                         lambda y2, ff: y2 - ff)),
 }
 
 
