@@ -115,7 +115,7 @@ PANELS = [
           "x", indicator="gold_metals", days=365,
           note="Daily concept pick 2026-12-18, second creator (Not Shanghao). Rising = miners outperforming gold. The level depends on the instruments (about 0.02 here vs about 0.07 on his chart), so compare direction, not level. Alert TBD (Q43)."),
     ]),
-    dict(id="europe", title="Europe & France spread / 欧洲与法德利差", topic="T12", charts=[
+    dict(id="europe", title="Europe: sovereign spreads, Euro & Europe vs US / 欧洲：主权债利差、欧元与欧股相对强弱", topic="T12", charts=[
         C("fr10y", "France 10Y yield, monthly average (needs FRED key) / 法国10年期国债收益率（月均）", ["fred_fr10y"], "%",
           indicator="europe_france", days=1500,
           note="OECD monthly average via FRED: hides daily peaks (Oct 2026 daily high about 5.14%, Reuters)."),
@@ -124,6 +124,15 @@ PANELS = [
         C("fr_de_spread", "France-Germany 10Y spread (OAT-Bund), monthly average, bp / 法德10年期利差（月均，基点）",
           ["fr_de_spread_bp"], "bp", indicator="europe_france", days=1500,
           note="Shanghao's euro sovereign-stress gauge. Monthly average, so below the daily peak (about 174 bp on 2026-10-22). Alert TBD (Q25)."),
+        C("it_de_spread", "Italy-Germany 10Y spread (BTP-Bund) vs France-Germany, monthly avg, bp (needs FRED key) / 意德10年期利差（BTP-Bund）对比法德利差（月均，基点）",
+          ["it_de_spread_bp", "fr_de_spread_bp"], "bp", indicator="europe_france", days=1500,
+          note="Daily concept pick 2026-12-20 (Shanghao): tests whether higher Bund yields from German fiscal expansion spill into Eurozone periphery debt (2025-03-18, 2025-09-02). Alert TBD (Q64)."),
+        C("eurusd", "EUR/USD spot exchange rate / 欧元兑美元即期汇率（EUR/USD）",
+          ["yh_eurusd"], "USD/EUR", indicator="europe_france", days=730,
+          note="Daily concept pick 2026-12-20 (Shanghao): euro transmission leg for USD-denominated capital flows ('all final accounting is in USD', 2025-03-18). Alert TBD (Q65)."),
+        C("eu_us_rs", "Europe & Germany vs S&P 500 relative strength in USD (FEZ/SPY & EWG/SPY, rebased 100) / 欧洲与德国相对标普500强弱（美元计价，基期=100）",
+          ["fez_spy_rs", "ewg_spy_rs"], "100=start", transform="rebase", indicator="europe_france", days=730,
+          note="Daily concept pick 2026-12-20 (Shanghao): tests his 2025-03-18 view that Europe's fiscal-stimulus equity rally is a tactical spike, not a durable trend over the US in USD terms. Alert TBD (Q65)."),
     ]),
     dict(id="stock_bond", title="Stocks vs bonds: is 60/40 still diversified? / 股债关系：60/40还分散吗？", topic="T13",
          charts=[

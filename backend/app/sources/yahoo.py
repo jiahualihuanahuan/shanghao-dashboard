@@ -74,6 +74,10 @@ SYMBOLS = {
     "yh_zeo": ("ZEO.TO", "BMO Equal Weight Oil & Gas Index ETF (ZEO.TO, Canada, CAD)", "CAD", 2),
     "yh_zut": ("ZUT.TO", "BMO Equal Weight Utilities Index ETF (ZUT.TO, Canada, CAD)", "CAD", 2),
     "yh_ppln": ("PPLN.TO", "Global X Equal Weight Canadian Pipelines Index ETF (PPLN.TO, Canada, CAD)", "CAD", 2),
+    # Europe fiscal-spillover & USD-account equity relative strength (T12 supplement, Shanghao, daily pick 2026-12-20).
+    "yh_eurusd": ("EURUSD=X", "EUR/USD spot exchange rate", "USD/EUR", 4),
+    "yh_fez": ("FEZ", "SPDR EURO STOXX 50 ETF (FEZ, USD)", "USD", 2),
+    "yh_ewg": ("EWG", "iShares MSCI Germany ETF (EWG, USD)", "USD", 2),
 }
 # Daily trading VOLUME (M7, Shepherd, Not Shanghao). Stored as separate series yv_<name>.
 # Volume is NOT turnover: turnover = volume / float shares, and free Yahoo history has no float.

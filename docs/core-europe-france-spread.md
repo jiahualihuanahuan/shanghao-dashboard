@@ -1,19 +1,19 @@
-# Europe: the France-Germany 10Y spread (OAT-Bund) as a sovereign-stress gauge
-# 欧洲：法德10年期利差（OAT-Bund）作为主权压力指标
+# Europe: sovereign spreads (OAT-Bund & BTP-Bund), EUR/USD & Europe vs US equities
+# 欧洲：主权债利差（法德/意德）、欧元兑美元与欧股相对美股强弱
 
 [← README](../README.md)
 
 ## Key logic / 核心逻辑
 
-Daily concept pick 2026-12-16, from Shanghao's own episodes (Europe and the euro were a gap in the dashboard). He watches the spread of French government bonds over German Bunds: on 2026-10-06 it went from about 80 bp to 139 bp, 'very, very bad', raising French banks' funding costs and spilling into European and US financials; on 2026-10-27 the French 10Y was above 5% for the first time since 2002 and the spread reached 168 bp; on 2026-10-13 he called the European government spread one of the bigger 'small mines' set off by rate volatility; on 2026-11-10 he said French bonds were at a dangerous level and the ECB could use the TPI but would not. These are levels he observed, not rules. Data: OECD monthly-average 10Y yields (FRED), so the chart hides daily peaks (about 174 bp on 2026-10-22, Reuters).
+Daily concept picks 2026-12-16 & 2026-12-20, from Shanghao's own episodes. Part 1 (2026-12-16): he watches the France-Germany 10Y spread (OAT-Bund) as a sovereign-stress gauge — on 2026-10-06 it jumped from ~80 bp to 139 bp ('very, very bad'), spilling into French/European/US financials; on 2026-10-27 French 10Y topped 5% (first time since 2002) and the spread hit 168 bp; on 2026-11-10 he said the ECB could activate TPI but would not. Part 2 (2026-12-20): on 2025-03-18 and 2025-09-02 he argued that German fiscal expansion lifts Bund yields and squeezes peripheral Eurozone sovereigns (e.g. Italy BTP-Bund) because the ECB cannot monetize member debt like the Fed; meanwhile, equity markets' first-wave rally on German stimulus is an upside spike rather than a durable trend over the US once measured in USD ('all final accounting is in USD'). Observed levels only — no invented rules.
 
-每日概念精选（2026-12-16），来自 Shanghao 本人的节目（欧洲与欧元此前是看板的空白）。他关注法国国债相对德国国债的利差：2026-10-06 利差从约80个基点升到139个基点，他称为“很恶劣”，推高法国银行融资成本并蔓延到欧洲和美国金融股；2026-10-27 法国10年期收益率自2002年以来首次超过5%，利差到168；2026-10-13 他把欧洲国债利差称为利率波动引爆的较大“小雷”之一；2026-11-10 他说法国国债已到危险地步，欧洲央行可以用TPI但不会用。这些是他观察到的点位，不是规则。数据为OECD月均10年期收益率（FRED），因此图表看不到日内高点（2026-10-22约174个基点，路透）。
+每日概念精选（2026-12-16 与 2026-12-20），来自 Shanghao 本人的节目。第一部分（2026-12-16）：他关注法德10年期利差（OAT-Bund）作为主权压力指标——2026-10-06 从约80个基点升至139个基点（“很恶劣”），传导至欧美金融股；2026-10-27 法国10年期收益率2002年以来首次破5%、利差至168；2026-11-10 称欧央行可用TPI但不会用。第二部分（2026-12-20）：2025-03-18 与 2025-09-02 他指出德国财政扩张推高德债收益率，在欧央行无法像美联储无限购债的约束下会挤压欧洲边缘国家债务（以意德 BTP-Bund 利差对照法德利差）；同时，欧股对德国财政刺激的第一波反应更像脉冲而非长期趋势，且全球资金最终按美元核算（跟踪 EUR/USD 及美元计价的 FEZ/SPY、EWG/SPY 相对强弱）。均为观察点位，不杜撰规则。
 
 ## On the dashboard / 看板上的处理
 
-New Europe & France spread tab (T12): France 10Y, Germany 10Y, spread in bp with percentile bands. No alert: TBD, open question Q25. Needs FRED_API_KEY.
+Europe tab (T12): France 10Y, Germany 10Y, OAT-Bund spread (bp + percentile bands), Italy BTP-Bund vs OAT-Bund spread (bp + percentile bands, FRED_API_KEY), EUR/USD spot (Yahoo), and Europe/Germany vs S&P 500 relative strength in USD (FEZ/SPY & EWG/SPY, rebased 100, Yahoo). No alerts: TBD (open questions Q25, Q64, Q65).
 
-新增“欧洲与法德利差”标签页（T12）：法国10年期、德国10年期、利差（基点，含分位带）。不设预警：待定，见待决问题Q25。需要FRED_API_KEY。
+欧洲标签页（T12）：法国10年期、德国10年期、法德利差（基点+分位带）、意德 BTP-Bund 对比法德利差（基点+分位带，需 FRED_API_KEY）、EUR/USD 即期汇率（Yahoo）、欧洲与德国相对标普500强弱（FEZ/SPY 与 EWG/SPY 美元计价基期=100，Yahoo）。不设预警：待定（待决问题 Q25、Q64、Q65）。
 
 ## His thresholds / 他的阈值
 
@@ -25,6 +25,9 @@ New Europe & France spread tab (T12): France 10Y, Germany 10Y, spread in bp with
 | fr_de_spread | >= 139 bp | Level he observed after the jump (139 bp, 'very, very bad'; observation, not a rule) | 2026-10-06 |
 | fr_de_spread | >= 168 bp | Level he observed (168 bp, 'not fully stopped bleeding'; observation, not a rule) | 2026-10-27 |
 | fr_de_spread | TBD (not stated / 未明确) | Alert level TBD (no rule from him, no official line) | - |
+| it_de_spread | TBD (not stated / 未明确) | Alert level TBD (no numeric rule from Shanghao; ECB TPI sets no official line) | - |
+| eurusd | TBD (not stated / 未明确) | Alert level TBD (no numeric EUR/USD rule from Shanghao) | - |
+| eu_us_rs | TBD (not stated / 未明确) | Alert level TBD (no numeric relative-strength rule from Shanghao) | - |
 
 ## Citations / 出处
 
@@ -65,6 +68,33 @@ Auto-transcribed (Whisper) speech; wording may be garbled and timestamps are app
 - **2024-06-25** · 2024年6月25日 · 00:17:38 · [video / 视频](https://youtu.be/PMjOt-vsuqI?t=1058)
   - 中文: “那么法国大选导致法国奥茨奥茨就是法国的国债 法国的国债利率上了20个点”
   - EN: “The French election pushed French government bond (OAT) yields up 20 bp.”
+
+### it_de_spread
+
+- **2025-03-18** · 市场概述  2025年3月18日 · 00:25:07 · [video / 视频](https://youtu.be/lAT8hx3BUtw?t=1507)
+  - 中文: “对于边缘的国家……他们的赤字是一塌糊涂的，就你把德国的借债利息上升了，然后欧洲央行又不可以像买美债一样去买他们”
+  - EN: “For peripheral European countries, their deficits are a mess; once German borrowing yields rise, the ECB cannot buy their bonds the way the Fed buys US Treasuries.”
+- **2025-09-02** · 市场概述2025年9月2日（crypto） · 00:22:15 · [video / 视频](https://youtu.be/jMm60vvKZiI?t=1335)
+  - 中文: “当德国和法国大规模要去消费，他们的国债的收益率变高，就是spread开始扩展……对那些欧洲边缘国家的影响是负面的，就是你欧洲如果以后出问题，是要出在这些边缘国家的债务的问题上面”
+  - EN: “When Germany and France spend heavily, government bond yields rise and spreads widen; that is negative for peripheral European countries, and if Europe runs into trouble later it will be in peripheral sovereign debt.”
+- **2026-10-13** · 市场概述2026年10月13日 · 00:14:29 · [video / 视频](https://youtu.be/xfiZFQJW3gk?t=869)
+  - 中文: “但法国 德国 西班牙 这三个兄弟 对吧 他的那个credit spread 就他们三个 就是solvent credit spread都没有回来”
+  - EN: “France, Germany and Spain — their sovereign credit spreads have not come back.”
+
+### eurusd
+
+- **2025-03-18** · 市场概述  2025年3月18日 · 00:23:31 · [video / 视频](https://youtu.be/lAT8hx3BUtw?t=1411)
+  - 中文: “但是要知道所有最后的核算都是美元核算……一旦去杠杆的话，流动性一定是回到美国去的”
+  - EN: “All final accounting is in US dollars; once deleveraging hits, liquidity inevitably flows back to the United States.”
+- **2025-09-02** · 市场概述2025年9月2日（crypto） · 00:19:43 · [video / 视频](https://youtu.be/jMm60vvKZiI?t=1183)
+  - 中文: “因为这财政政策在扩张的时候，它的货币政策就不一定会扩张很快，所以包括欧洲央行，它觉得现在interest rate happy with it，它不太寻求进一步的降息”
+  - EN: “When fiscal policy expands, monetary policy does not necessarily ease fast; the ECB is comfortable with current interest rates and is not seeking further cuts.”
+
+### eu_us_rs
+
+- **2025-03-18** · 市场概述  2025年3月18日 · 00:23:59 · [video / 视频](https://youtu.be/lAT8hx3BUtw?t=1439)
+  - 中文: “很多人说东升西降了……第一波反应市场特别是股票市场第一波反应往往是不对的，也就是说第一波反应欧洲的反应是说利好，然后德国重新军备，然后重新基建……它是一个tail risk，是往上的spike，不是趋势”
+  - EN: “Many claim a secular shift away from the US, but the equity market's first-wave reaction to German rearmament and infrastructure is often wrong — it is an upside tail-risk spike, not a durable trend.”
 
 ---
 Not investment advice. Generated by tools/gen_core_docs.py from config/cards.yaml / 非投资建议，由 tools/gen_core_docs.py 根据 config/cards.yaml 生成。

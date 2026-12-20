@@ -99,7 +99,7 @@ def test_open_questions_resolved_with_answers_and_q18_open():
     cfg = cards_mod.load_cards_file(CONFIG / "cards.yaml")
     oq = cfg["open_questions"]
     assert {f"Q{i}" for i in range(1, 21)} <= set(oq)
-    assert all(v["status"] == "resolved" and v["answer"] for k, v in oq.items() if k not in ("Q18", "Q21", "Q22", "Q23", "Q24", "Q25", "Q26", "Q27", "Q28", "Q29", "Q30", "Q31", "Q32", "Q33", "Q34", "Q35", "Q36", "Q37", "Q38", "Q39", "Q40", "Q41", "Q42", "Q43", "Q44", "Q45", "Q46", "Q47", "Q48", "Q49", "Q50", "Q51", "Q52", "Q53", "Q54", "Q55", "Q56", "Q57", "Q58", "Q59", "Q60", "Q61", "Q62", "Q63"))
+    assert all(v["status"] == "resolved" and v["answer"] for k, v in oq.items() if k not in ("Q18", "Q21", "Q22", "Q23", "Q24", "Q25", "Q26", "Q27", "Q28", "Q29", "Q30", "Q31", "Q32", "Q33", "Q34", "Q35", "Q36", "Q37", "Q38", "Q39", "Q40", "Q41", "Q42", "Q43", "Q44", "Q45", "Q46", "Q47", "Q48", "Q49", "Q50", "Q51", "Q52", "Q53", "Q54", "Q55", "Q56", "Q57", "Q58", "Q59", "Q60", "Q61", "Q62", "Q63", "Q64", "Q65"))
     assert oq["Q18"]["status"] == "open"
 
 

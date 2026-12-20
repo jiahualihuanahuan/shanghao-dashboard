@@ -142,7 +142,7 @@ indicators:
     title: Europe, France, euro-area sovereign spreads
     topic: T12
     min_hits: 1
-    keywords: ["法国国债", "法债", "德债", "欧洲国债", "government spread", "Solven", "sovereign spread", "法国大选", "TPI", "欧元区"]
+    keywords: ["法国国债", "法债", "德债", "欧洲国债", "government spread", "Solven", "sovereign spread", "法国大选", "TPI", "欧元区", "德国", "欧元", "欧央行", "\\bECB\\b", "\\bBTP\\b", "欧洲边缘", "欧债", "欧洲股市"]
   stock_bond:
     title: Stocks vs bonds, 60/40 diversification, stock-bond correlation
     topic: T13

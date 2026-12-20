@@ -274,6 +274,15 @@ open_questions:
     question: "US market rate-path pricing vs Fed policy rate (new, T28, ClearValue, Not Shanghao; US Fed H.15 data, not Canadian): ClearValue (2026-12-11) tracks market odds of further Fed hikes vs a Fed pivot using CME FedWatch (paid/JS-gated). T28 uses the free daily 2Y Treasury minus Effective Fed Funds spread (DGS2 - DFF) as the institutional bond-market proxy: >0 prices net hikes ahead, <0 prices net cuts / pivot. 0.00 pp is shown as a structural sign-flip reference line, not an alert. Should crossing 0.00 pp (or a specific negative/positive bps spread) trigger an alert? Alert TBD."
     status: open
     answer: "Open: DGS2 - DFF spread plotted on T28 with 0.00 pp as a reference line (not an alert); alert left TBD (null)."
+  Q64:
+    question: "Eurozone periphery sovereign spread (T12 supplement, Shanghao, daily pick 2026-12-20): Italy-Germany 10Y spread (BTP-Bund, OECD monthly avg via FRED IRLTLT01ITM156N - IRLTLT01DEM156N) is plotted alongside France-Germany (OAT-Bund) to test Shanghao's warning (2025-03-18, 2025-09-02) that higher Bund yields from German fiscal expansion squeeze peripheral Eurozone debt where the ECB cannot monetize like the Fed. Neither Shanghao nor the ECB TPI sets a numeric fragmentation threshold. Should BTP-Bund carry a numeric alert level, or only percentile bands? And should Spain (Bonos-Bund) be added once a live feed is verified? Alert TBD."
+    status: open
+    answer: "Open: BTP-Bund alert level and whether to add Spain Bonos-Bund are TBD."
+  Q65:
+    question: "EUR/USD and Europe-vs-US equity relative strength in USD (T12 supplement, Shanghao, daily pick 2026-12-20): EURUSD=X and FEZ/SPY + EWG/SPY (USD-denominated ETFs, rebased to 100) test Shanghao's 2025-03-18 thesis that European fiscal-stimulus rallies are tactical spikes rather than durable trends over the US in USD accounting ('all final accounting is in USD'). Neither card has an alert level from Shanghao. Should EUR/USD (e.g. parity 1.00) or FEZ/SPY / EWG/SPY carry any alert, and do you prefer USD-denominated ETFs (FEZ/SPY, EWG/SPY) over local-currency indices (^STOXX50E / ^GDAXI)? Alert TBD."
+    status: open
+    answer: "Open: EUR/USD and Europe-vs-US relative-strength alert thresholds and USD vs local-currency index preference are TBD."
+
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -2200,6 +2209,115 @@ cards:
       - 90
     open_questions:
     - Q25
+  it_de_spread:
+    coverage: covered
+    new_card: true
+    added_in: daily-concept-pick-2026-12-20
+    attribution: "Shanghao's view: he warns that German fiscal expansion lifts Bund yields and squeezes peripheral Eurozone sovereigns because the ECB cannot monetize member-state debt like the Fed (2025-03-18, 2025-09-02, 2026-10-13)."
+    measures: "Italy 10Y (BTP) minus Germany 10Y (Bund) yield spread, in basis points, plotted alongside France-Germany (OAT-Bund), both from OECD monthly-average 10Y yields via FRED (IRLTLT01ITM156N, IRLTLT01FRM156N, IRLTLT01DEM156N). Needs FRED_API_KEY. MONTHLY AVERAGE: latest Italy print is Oct 2026 (Italy 4.68%, Germany 3.42%, BTP-Bund about +126 bp vs OAT-Bund about +149 bp in Oct 2026)."
+    how_to_read: "Comparing BTP-Bund against OAT-Bund separates France-specific political risk from broader Eurozone periphery contagion. Both share the euro and the ECB, so widening in both spreads signals systemic euro-area sovereign stress rather than a single-country budget fight. Monthly averages smooth daily peaks, and the ECB's Transmission Protection Instrument (TPI) sets no numeric spread trigger (Bocconi IEP; SUERF; ECB)."
+    his_view: "On 2025-03-18 he explained that unlike the Fed, the ECB faces fiscal-treaty constraints and cannot freely buy every member's bonds; when German fiscal expansion pushes Bund yields higher, peripheral European countries with weaker deficits get squeezed. On 2025-09-02 he reiterated that if Europe runs into trouble later, it will come from peripheral sovereign debt as core yields and spreads rise. On 2026-10-13 he grouped European sovereign credit spreads (France, Germany, Spain) together as a shared stress watch. He gives no numeric threshold for Italy."
+    direction: "Widening BTP-Bund alongside OAT-Bund = broader Eurozone periphery sovereign stress (bearish for euro liquidity and European financials); narrowing = easing fragmentation risk."
+    thresholds:
+    - name: "Alert level TBD (no numeric rule from Shanghao; ECB TPI sets no official line)"
+      value: null
+      unit: bp
+    citations:
+    - date: '2025-03-18'
+      file: 市场概述  2025年3月18日
+      at: 00:25:07
+      zh: 对于边缘的国家……他们的赤字是一塌糊涂的，就你把德国的借债利息上升了，然后欧洲央行又不可以像买美债一样去买他们
+      en: For peripheral European countries, their deficits are a mess; once German borrowing yields rise, the ECB cannot buy their bonds the way the Fed buys US Treasuries.
+    - date: '2025-09-02'
+      file: 市场概述2025年9月2日（crypto）
+      at: 00:22:15
+      zh: 当德国和法国大规模要去消费，他们的国债的收益率变高，就是spread开始扩展……对那些欧洲边缘国家的影响是负面的，就是你欧洲如果以后出问题，是要出在这些边缘国家的债务的问题上面
+      en: When Germany and France spend heavily, government bond yields rise and spreads widen; that is negative for peripheral European countries, and if Europe runs into trouble later it will be in peripheral sovereign debt.
+    - date: '2026-10-13'
+      file: 市场概述2026年10月13日
+      at: 00:14:29
+      zh: 但法国 德国 西班牙 这三个兄弟 对吧 他的那个credit spread 就他们三个 就是solvent credit spread都没有回来
+      en: France, Germany and Spain — their sovereign credit spreads have not come back.
+    - external: true
+      file: ECB press release, The Transmission Protection Instrument (2022-07-21)
+      url: https://www.ecb.europa.eu/press/pr/date/2022/html/ecb.pr220721~973e6e7273.en.html
+      en: The TPI can be activated to counter unwarranted, disorderly sovereign-market dynamics threatening monetary-policy transmission, with no numeric spread threshold published.
+    - external: true
+      file: 'Bocconi IEP, "The ECB and the TPI: How to Measure the Fragmentation Risk in the Eurozone Sovereign Bond Market"'
+      url: https://iep.unibocconi.eu/publications/ecb-and-tpi-how-measure-fragmentation-risk-eurozone-sovereign-bond-market
+      en: Institutional framework measuring Eurozone sovereign fragmentation via peripheral 10Y spreads over German Bunds (especially BTP-Bund) relative to fundamentals.
+    - external: true
+      file: SUERF Policy Brief, "Identifying financial fragmentation in the euro area"
+      url: https://www.suerf.org/publications/suerf-policy-notes-and-briefs/identifying-financial-fragmentation-in-the-euro-area/
+      en: Tracks 10Y sovereign spreads over Bunds across euro-area issuers to distinguish country-specific fiscal repricing from systemic fragmentation.
+    bands:
+      series: it_de_spread_bp
+      percentiles:
+      - 50
+      - 75
+      - 90
+    open_questions:
+    - Q64
+  eurusd:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-20
+    attribution: "Shanghao's macro framework: currency transmission leg for his Europe-vs-US capital-flow view ('all final accounting is in USD; on deleveraging, liquidity returns to the US', 2025-03-18)."
+    measures: "EUR/USD spot exchange rate (USD per 1 EUR), daily close from Yahoo Finance (EURUSD=X, free, no API key). Latest verified: 1.0669 on 2026-12-19."
+    how_to_read: "Higher EUR/USD = stronger euro / weaker US dollar; lower EUR/USD = weaker euro / capital flowing back to USD. Read alongside the sovereign spreads and Europe-vs-US equity ratio: local-currency European stock gains can be amplified or erased in USD accounts by EUR/USD moves (AInvest, Dec 2026)."
+    his_view: "On 2025-03-18 he argued that global capital flows out of the US into Europe and China during US negative sentiment are ultimately accounted for in US dollars, and during deleveraging liquidity returns to the US. On 2025-09-02 he noted that German fiscal expansion keeps the ECB 'happy with' current rates rather than cutting aggressively. He gives no numeric EUR/USD target or alert."
+    direction: "Falling EUR/USD during widening European sovereign spreads = dollar funding pull / risk-off back to USD; rising EUR/USD supports USD-denominated European asset returns."
+    thresholds:
+    - name: "Alert level TBD (no numeric EUR/USD rule from Shanghao)"
+      value: null
+      unit: USD/EUR
+    citations:
+    - date: '2025-03-18'
+      file: 市场概述  2025年3月18日
+      at: 00:23:31
+      zh: 但是要知道所有最后的核算都是美元核算……一旦去杠杆的话，流动性一定是回到美国去的
+      en: All final accounting is in US dollars; once deleveraging hits, liquidity inevitably flows back to the United States.
+    - date: '2025-09-02'
+      file: 市场概述2025年9月2日（crypto）
+      at: 00:19:43
+      zh: 因为这财政政策在扩张的时候，它的货币政策就不一定会扩张很快，所以包括欧洲央行，它觉得现在interest rate happy with it，它不太寻求进一步的降息
+      en: When fiscal policy expands, monetary policy does not necessarily ease fast; the ECB is comfortable with current interest rates and is not seeking further cuts.
+    - external: true
+      file: AInvest, "Europe Is Beating America in 2026. Your Dollar Account May Not Have Noticed." (2026-12)
+      url: https://www.ainvest.com/news/europe-is-beating-america-in-2026-your-dollar-account-may-not-have-noticed-2612/
+      en: Highlights why USD-based investors must evaluate European equity outperformance after EUR/USD currency translation rather than in local euro terms alone.
+    open_questions:
+    - Q65
+  eu_us_rs:
+    coverage: covered
+    new_card: true
+    added_in: daily-concept-pick-2026-12-20
+    attribution: "Shanghao's view: directly tests his 2025-03-18 thesis that European equity rallies on German fiscal/defense stimulus are a tactical upside spike rather than a secular trend outperforming the US."
+    measures: "Relative strength of Euro STOXX 50 (FEZ) and MSCI Germany (EWG) divided by the S&P 500 (SPY), both in USD-denominated US-listed ETFs (Yahoo Finance daily, free, no API key), rebased to 100 at the start of the 2-year window. Latest verified (2026-12-18): FEZ $62.10, EWG $39.36, SPY $727.39."
+    how_to_read: "Above 100 and rising = Europe or Germany outperforming the S&P 500 in USD terms (capturing both local equity returns and EUR/USD). Falling = US leadership reasserting itself. Using USD-denominated ETFs (FEZ/SPY, EWG/SPY) matches institutional cross-border benchmarking and Shanghao's 'USD accounting' rule without FX-mismatch distortion."
+    his_view: "On 2025-03-18 he called the 'East/Europe rising, West/US falling' narrative an upside tail-risk spike rather than a structural trend: equity markets' first-wave reaction to German rearmament and infrastructure spending is often wrong, because Europe lacks the Fed's balance-sheet backstop and remains exposed to US demand and deleveraging. He gives no numeric ratio threshold."
+    direction: "Rising FEZ/SPY & EWG/SPY = Europe outperforming US in USD (challenging his spike-fade view); rolling over = US re-asserting leadership as his thesis expects."
+    thresholds:
+    - name: "Alert level TBD (no numeric relative-strength rule from Shanghao)"
+      value: null
+      unit: 100=start
+    citations:
+    - date: '2025-03-18'
+      file: 市场概述  2025年3月18日
+      at: 00:23:59
+      zh: 很多人说东升西降了……第一波反应市场特别是股票市场第一波反应往往是不对的，也就是说第一波反应欧洲的反应是说利好，然后德国重新军备，然后重新基建……它是一个tail risk，是往上的spike，不是趋势
+      en: Many claim a secular shift away from the US, but the equity market's first-wave reaction to German rearmament and infrastructure is often wrong — it is an upside tail-risk spike, not a durable trend.
+    - external: true
+      file: The Times, "Why Europe's stocks have outperformed the Americans" (2026-11-17)
+      url: https://www.thetimes.com/business/economics/article/european-stocks-outperform-americans-tkclqdt9k
+      en: Documents European equity outperformance vs the S&P 500 in 2025-2026 driven by sector mix (banks, energy) and fiscal expectations, providing an empirical check on the Europe-vs-US rotation debate.
+    - external: true
+      file: AInvest, "Europe Is Beating America in 2026. Your Dollar Account May Not Have Noticed." (2026-12)
+      url: https://www.ainvest.com/news/europe-is-beating-america-in-2026-your-dollar-account-may-not-have-noticed-2612/
+      en: Explains why USD-denominated ETF ratios (like FEZ/SPY and EWG/SPY) are the clean gauge for dollar-based investors comparing Europe vs US equities.
+    open_questions:
+    - Q65
+
   stock_bond_corr:
     coverage: partial
     new_card: true

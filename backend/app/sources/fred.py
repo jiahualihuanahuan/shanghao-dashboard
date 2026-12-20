@@ -36,6 +36,9 @@ FRED = {
     # daily concept pick 2026-12-16, Shanghao's France-Germany spread). Monthly averages hide daily peaks.
     "fred_fr10y": ("IRLTLT01FRM156N", "France 10Y govt yield (OECD, monthly avg)", "%", 75, 2),
     "fred_de10y": ("IRLTLT01DEM156N", "Germany 10Y govt yield (OECD, monthly avg)", "%", 75, 2),
+    # Italy 10Y BTP yield (OECD monthly avg): added 2026-12-20 (daily concept pick, Shanghao T12 supplement)
+    # to track Eurozone periphery sovereign-spread contagion (BTP-Bund alongside OAT-Bund).
+    "fred_it10y": ("IRLTLT01ITM156N", "Italy 10Y govt yield (OECD, monthly avg)", "%", 75, 2),
     # US consumer health tab (T14, ClearValue Round 1 C4, ClearValue, NOT Shanghao). All need FRED_API_KEY like the
     # other FRED series. Dates are period STARTS, so "latest age" includes the publication lag:
     #  - PSAVERT / PCE / PCEC96: monthly, BEA "Personal Income and Outlays", released ~4 weeks after month end, so a
@@ -94,7 +97,7 @@ FRED = {
 }
 # Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
 # everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.
-FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "fred_term_premium", "fred_unrate", "fred_payems", "fred_fr10y", "fred_de10y",
+FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "fred_term_premium", "fred_unrate", "fred_payems", "fred_fr10y", "fred_de10y", "fred_it10y",
                 "fred_psavert", "fred_pce_nom", "fred_pce_real", "fred_cc_delinq",
                 "fred_debt_gdp", "fred_deficit_gdp", "fred_fed_interest", "fred_fed_receipts",
                 "fred_mortgage30", "fred_case_shiller", "fred_new_home_supply",

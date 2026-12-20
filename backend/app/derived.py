@@ -607,6 +607,19 @@ DERIVED = {
                        "FRED / Fed H.15 (calculated)", ["fred_dgs2", "fred_fedfunds"],
                        lambda s: _spread(s.get("fred_dgs2") or [], s.get("fred_fedfunds") or [],
                                          lambda y2, ff: y2 - ff)),
+    # Europe fiscal-spillover & core-vs-periphery supplement (T12, Shanghao, daily pick 2026-12-20).
+    "it_de_spread_bp": ("Italy minus Germany 10Y yield spread (BTP-Bund, monthly avg)", "bp", 0, 75,
+                        "FRED / OECD (calculated)", ["fred_it10y", "fred_de10y"],
+                        lambda s: _spread(s.get("fred_it10y") or [], s.get("fred_de10y") or [],
+                                          lambda it, de: (it - de) * 100.0)),
+    "fez_spy_rs": ("Euro STOXX 50 vs S&P 500 relative strength in USD (FEZ / SPY)", "x", 4, 4,
+                   "Yahoo (calculated)", ["yh_fez", "yh_spy"],
+                   lambda s: _spread(s.get("yh_fez") or [], s.get("yh_spy") or [],
+                                     lambda a, b: a / b if b else float("nan"))),
+    "ewg_spy_rs": ("Germany vs S&P 500 relative strength in USD (EWG / SPY)", "x", 4, 4,
+                   "Yahoo (calculated)", ["yh_ewg", "yh_spy"],
+                   lambda s: _spread(s.get("yh_ewg") or [], s.get("yh_spy") or [],
+                                     lambda a, b: a / b if b else float("nan"))),
 }
 
 
