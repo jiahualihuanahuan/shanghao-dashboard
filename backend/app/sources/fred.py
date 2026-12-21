@@ -94,6 +94,9 @@ FRED = {
     "fred_prime_epop": ("LNS12300060", "US prime-age (25-54) employment-population ratio (BLS, monthly, SA)", "%", 50, 1),
     "fred_u6rate": ("U6RATE", "US broad underemployment rate U-6 (BLS, monthly, SA)", "%", 50, 1),
     "fred_dgs2": ("DGS2", "US 2-Year Treasury constant-maturity yield (Fed H.15, daily)", "%", 6, 2),
+    # Private credit bank-contagion proxy (T29, Shepherd Capital Markets, Not Shanghao; US data, not Canadian).
+    # Federal Reserve H.8 monthly NSA series (2015-present); 60-day stale threshold tolerates normal monthly release lag.
+    "fred_bank_ndfi_loans": ("LNFACBM027NBOG", "US commercial bank loans to nondepository financial institutions (Fed H.8, monthly, NSA)", "$bn", 60, 1),
 }
 # Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
 # everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.
@@ -103,7 +106,8 @@ FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "f
                 "fred_mortgage30", "fred_case_shiller", "fred_new_home_supply",
                 "fred_cn_home_prices", "fred_cn_private_credit_gdp", "fred_cn_corp_credit_gdp", "fred_cn_hh_credit_gdp",
                 "fred_cpi_shelter", "fred_cpi_rent", "fred_cpi_oer", "fred_brent", "fred_cpi",
-                "fred_civpart", "fred_prime_epop", "fred_u6rate"}
+                "fred_civpart", "fred_prime_epop", "fred_u6rate",
+                "fred_bank_ndfi_loans"}
 FULL_START = "1990-01-01"
 SERIES = [(sid, lab, unit, st, dec, "FRED") for sid, (_f, lab, unit, st, dec) in FRED.items()]
 

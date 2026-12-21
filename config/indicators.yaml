@@ -31,6 +31,7 @@ topics:
   T26: 200-day MA distance & Z-score (Not Shanghao)
   T27: Volume vs 21-day average (Not Shanghao)
   T28: US labor slack & Fed rate-path pricing (ClearValue, Not Shanghao)
+  T29: Private credit & BDC stress (Not Shanghao)
 
 indicators:
   rates_10y:
@@ -223,3 +224,8 @@ indicators:
     name: US labor slack & Fed rate-path pricing (ClearValue, Not Shanghao)
     min_hits: 1
     keywords: ["劳动参与率", "广义失业率", "就业人口比", "加息预期", "降息预期", "\\bU-6\\b", "\\bU6\\b", "\\bCIVPART\\b", "\\bEPOP\\b", "\\bDGS2\\b", "\\bFedWatch\\b"]
+  private_credit:
+    topic: T29
+    name: Private credit & BDC stress (Not Shanghao)
+    min_hits: 1
+    keywords: ["私人信贷", "私募信贷", "私募基金", "不透明", "赎回", "\\bBDC\\b", "\\bBIZD\\b", "\\bBlue Owl\\b", "\\bKKR\\b", "\\bApollo\\b", "\\bNDFI\\b"]

@@ -78,6 +78,16 @@ SYMBOLS = {
     "yh_eurusd": ("EURUSD=X", "EUR/USD spot exchange rate", "USD/EUR", 4),
     "yh_fez": ("FEZ", "SPDR EURO STOXX 50 ETF (FEZ, USD)", "USD", 2),
     "yh_ewg": ("EWG", "iShares MSCI Germany ETF (EWG, USD)", "USD", 2),
+    # Private credit & BDC stress tab (T29, Shepherd Capital Markets, Not Shanghao; US listings, USD).
+    "yh_bizd": ("BIZD", "VanEck BDC Income ETF (BIZD, USD)", "USD", 2),
+    "yh_arcc": ("ARCC", "Ares Capital Corp BDC (ARCC, USD)", "USD", 2),
+    "yh_obdc": ("OBDC", "Blue Owl Capital Corp BDC (OBDC, USD)", "USD", 2),
+    "yh_hyg": ("HYG", "iShares iBoxx High Yield Corporate Bond ETF (HYG, USD)", "USD", 2),
+    "yh_owl": ("OWL", "Blue Owl Capital Inc (OWL, USD)", "USD", 2),
+    "yh_bx": ("BX", "Blackstone Inc (BX, USD)", "USD", 2),
+    "yh_apo": ("APO", "Apollo Global Management Inc (APO, USD)", "USD", 2),
+    "yh_kkr": ("KKR", "KKR & Co Inc (KKR, USD)", "USD", 2),
+    "yh_cg": ("CG", "Carlyle Group Inc (CG, USD)", "USD", 2),
 }
 # Daily trading VOLUME (M7, Shepherd, Not Shanghao). Stored as separate series yv_<name>.
 # Volume is NOT turnover: turnover = volume / float shares, and free Yahoo history has no float.

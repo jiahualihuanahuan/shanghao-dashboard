@@ -282,6 +282,14 @@ open_questions:
     question: "EUR/USD and Europe-vs-US equity relative strength in USD (T12 supplement, Shanghao, daily pick 2026-12-20): EURUSD=X and FEZ/SPY + EWG/SPY (USD-denominated ETFs, rebased to 100) test Shanghao's 2025-03-18 thesis that European fiscal-stimulus rallies are tactical spikes rather than durable trends over the US in USD accounting ('all final accounting is in USD'). Neither card has an alert level from Shanghao. Should EUR/USD (e.g. parity 1.00) or FEZ/SPY / EWG/SPY carry any alert, and do you prefer USD-denominated ETFs (FEZ/SPY, EWG/SPY) over local-currency indices (^STOXX50E / ^GDAXI)? Alert TBD."
     status: open
     answer: "Open: EUR/USD and Europe-vs-US relative-strength alert thresholds and USD vs local-currency index preference are TBD."
+  Q66:
+    question: "Private credit public-market proxies — listed BDC drawdowns (BIZD, ARCC, OBDC), BDC vs HY/equity relative strength (BIZD/HYG, BIZD/SPY), and alternative asset manager drawdowns (OWL, BX, APO, KKR, CG) (new, T29, second creator / Shepherd Capital Markets, Not Shanghao; US listings, USD): Shepherd treats private credit stress as an observation/risk-watch lens rather than an automatic short signal and notes ~35%-50% peak-to-trough declines in major private-market managers without setting a numeric alert cut-off. Should any BDC drawdown, BIZD/HYG relative decline, or alt-manager drawdown trigger an alert? Alert TBD."
+    status: open
+    answer: "Open: listed BDC drawdowns, BIZD/HYG & BIZD/SPY relative strength, and five alt-manager drawdowns shown without alerts (null)."
+  Q67:
+    question: "US commercial bank loans to nondepository financial institutions / NDFIs (new, T29, second creator / Shepherd Capital Markets, Not Shanghao; US Federal Reserve H.8 via FRED LNFACBM027NBOG, not Canadian): tracks big-bank indirect lending to nonbanks (private credit funds/BDCs plus mortgage, finance and securitization vehicles — broader than private credit alone). Latest Nov 2026 $2,138.6bn. Shepherd cites an earlier Fed exposure figure (~$1.57tn) descriptively without a numeric threshold. Should a level or YoY growth rate trigger an alert? Alert TBD."
+    status: open
+    answer: "Open: FRED LNFACBM027NBOG shown in $bn without an alert (null)."
 
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
@@ -4668,6 +4676,114 @@ cards:
       en: "The gap between the 2-year Treasury yield and the effective federal funds rate is a daily read on market expectations: well above signals expected hikes, well below signals expected cuts."
     open_questions:
     - Q63
+  pc_bdc_dd:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-private-credit-2026-12-21
+    attribution: "Not Shanghao: private credit / BDC risk monitoring comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US listings (USD), not Canadian."
+    measures: "Rolling 52-week (252 trading day) drawdown % from peak for VanEck BDC Income ETF (BIZD), Ares Capital (ARCC), and Blue Owl Capital Corp (OBDC), from Yahoo Finance daily closes. US data."
+    how_to_read: "Second creator (Not Shanghao) highlights that non-traded private-credit BDCs hold 5-10 year illiquid middle-market loans valued mark-to-model, so retail redemption spikes (e.g., Blue Owl OBDC II) can force asset sales while reported NAVs lag. Industry best practice (Boston Fed CPP2606, Aug 2026; Reuters, Mar 2026) monitors publicly traded BDCs because they mark to market daily and trade at discounts to NAV when credit or liquidity fears build. Latest 52w drawdowns (2026-12-18): BIZD -18.6% ($11.88), ARCC -14.6% ($17.92), OBDC -18.0% ($10.46). No alert set (Q66)."
+    his_view: "Shepherd private credit risk framework; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: "当前美国市场最大的隐藏风险 - Private Credit私人信贷.srt"
+      at: 00:08:54
+      zh: 它第一层问题也是最大的一层问题 就是它的这种不透明性……叫做mark to model……我们的这个估值模型说它值多少钱 那就是值多少钱
+      en: "Its first and biggest problem is opacity — mark-to-model valuation rather than mark-to-market, so the model dictates what the asset is worth."
+    - external: true
+      other_creator: true
+      file: "当前美国市场最大的隐藏风险 - Private Credit私人信贷.srt"
+      at: 00:15:31
+      zh: 最有名的就是这个Blue Owl Capital 他们把自己的这个OBDC2 这个基金是一个面向散户的基金 因为看到了一个200%在赎回上面的暴增 他们就需要被迫卖出600个million左右的资产
+      en: "Most notably Blue Owl Capital's retail-facing OBDC II fund saw a 200% jump in redemptions and had to sell roughly $600m of assets to meet requests."
+    open_questions:
+    - Q66
+  pc_bdc_vs_hy:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-private-credit-2026-12-21
+    attribution: "Not Shanghao: private credit vs public credit relative-strength lens builds on Shepherd Capital Markets (Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv) and institutional cross-market credit monitoring (MSCI 2026; Boston Fed CPP2606). US ETFs (USD), not Canadian."
+    measures: "Relative strength of VanEck BDC Income ETF vs iShares US High Yield Corporate Bond ETF (BIZD / HYG) and vs S&P 500 (BIZD / SPY), rebased to 100 at the start of the 1-year window (Yahoo Finance daily closes)."
+    how_to_read: "Falling BIZD/HYG means listed private-credit vehicles are underperforming public high-yield corporate bonds — signaling private-credit-specific liquidity, redemption, or NAV-discount pressure even when public HY credit spreads (T2) look calm. Falling BIZD/SPY confirms underperformance vs broad US equities. Over the 1Y window ending 2026-12-18: BIZD/HYG fell to 86.6 (-13.4%) and BIZD/SPY to 75.8 (-24.2%). 100 is the window-start reference, not an alert (Q66)."
+    his_view: "Shepherd private credit risk framework; not Shanghao."
+    thresholds:
+    - name: 100 reference line (start of window; NOT an alert)
+      value: 100
+      unit: '100=start'
+      not_his: true
+      as_of: '2026-12-21'
+      note: "Rebased start-of-window reference only. Alert TBD (Q66)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '100=start'
+    citations:
+    - external: true
+      other_creator: true
+      file: "当前美国市场最大的隐藏风险 - Private Credit私人信贷.srt"
+      at: 00:11:46
+      zh: 第三个点呢 他因为这种不透明性 所以他如果投的有一些东西 已经破产的话呢 其实我们是不能明显的看得到的……headline default rate 差不多是2.4%左右 但是很多人觉得这个数字太低了
+      en: "Third, because of opacity, troubled borrowers are not immediately visible; the headline default rate is around 2.4%, which many view as understated."
+    open_questions:
+    - Q66
+  pc_alt_managers_dd:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-private-credit-2026-12-21
+    attribution: "Not Shanghao: tracking major alternative asset managers for private-credit stress comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US listings (USD), not Canadian."
+    measures: "Rolling 52-week (252 trading day) drawdown % from peak for the five major private-credit / private-equity managers Shepherd tracks: Blue Owl (OWL), Blackstone (BX), Apollo (APO), KKR (KKR), and Carlyle (CG), from Yahoo Finance daily closes."
+    how_to_read: "Second creator (Not Shanghao) contrasts a geopolitical 'volatility event' (which can cool quickly) with a private-credit 'credit event' (slower to reverse and deeper), watching synchronized steep drawdowns across OWL, BX, APO, KKR, and CG as an early market signal. He stresses structural/legal differences from 2008 and frames this as a risk-watch lens, not an automatic short trigger. Latest 52w drawdowns (2026-12-18): OWL -42.8% ($9.17), CG -43.6% ($37.27), KKR -32.1% ($92.24), BX -30.5% ($113.67), APO -25.3% ($114.12). No alert set (Q66)."
+    his_view: "Shepherd private credit risk framework; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: "要跌？债券恐慌指数暴涨21%！系统性危机？私募基金巨头高点回落50%！.srt"
+      at: 00:14:25
+      zh: 但是我们如果看private equity private credit里面的这些情况 这个就属于credit event了 属于一个信贷的这样的一个事件 这种事件的逆转程度 或者说逆转的速度 它完全要比这种战争引起的volatility event 要慢的多 要来的深的多
+      en: "Stress in private equity and private credit is a credit event — it reverses much more slowly and cuts deeper than a war-driven volatility event."
+    - external: true
+      other_creator: true
+      file: "要跌？债券恐慌指数暴涨21%！系统性危机？私募基金巨头高点回落50%！.srt"
+      at: 00:14:49
+      zh: 在这种各种各样的掩护下 像什么KKR 像什么Apollo Carlyle Blue Isle Capital 全是一个走势
+      en: "Beneath headline distractions, KKR, Apollo, Carlyle, and Blue Owl Capital are all moving in the same downward pattern."
+    open_questions:
+    - Q66
+  us_bank_ndfi_loans:
+    coverage: partial
+    new_card: true
+    added_in: shepherd-private-credit-2026-12-21
+    attribution: "Not Shanghao: bank-to-private-credit contagion watch comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US Federal Reserve H.8 data via FRED (LNFACBM027NBOG), not Canadian; needs FRED_API_KEY."
+    measures: "US commercial bank loans to nondepository financial institutions (NDFIs), monthly NSA, billions of USD (Federal Reserve H.8 release via FRED LNFACBM027NBOG, 2015-present)."
+    how_to_read: "Second creator (Not Shanghao) highlights bank credit lines and lending to private credit funds as the key transmission channel into the regulated banking system (citing Federal Reserve data and Jamie Dimon's 'cockroach' warning). Note on scope: Fed H.8 NDFI loans cover all nonbank financial intermediaries (private credit funds/BDCs plus mortgage companies, finance companies, and securitization vehicles), so it is broader than private credit alone; see also the Federal Reserve's Oct 2026 FEDS Note integrating private credit into the US Financial Accounts. Latest Nov 2026: $2,138.6bn (updated 2026-12-18). No alert set (Q67)."
+    his_view: "Shepherd private credit risk framework; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '$bn'
+    citations:
+    - external: true
+      other_creator: true
+      file: "当前美国市场最大的隐藏风险 - Private Credit私人信贷.srt"
+      at: 00:18:19
+      zh: 美联储出的这个报告里面有讲 现在大银行 对于这些private credit的投资 能高达1.57个trillion这么高……大银行表面说我不做这个生意 但是背后呢 又把这些钱给这些private credit
+      en: "A Federal Reserve report shows big banks have ~$1.57 trillion in exposure to private credit — stepping back on the surface while indirectly funding private credit behind the scenes."
+    - external: true
+      other_creator: true
+      file: "当前美国市场最大的隐藏风险 - Private Credit私人信贷.srt"
+      at: 00:23:58
+      zh: 那这个事情就以一个观察的角度去看 就可以了 不要把它当做一个我明天我就要去做空了 这样的一个基本面的理由 因为在这个里面的时间变数呢 还是一个非常大的变数
+      en: "Treat this as an observation lens rather than a reason to short tomorrow — timing is highly uncertain and structurally it differs from 2008."
+    open_questions:
+    - Q67
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv
