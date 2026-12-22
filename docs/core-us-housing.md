@@ -11,9 +11,9 @@ ClearValue 第三轮（C3），来自 ClearValue（英文个人理财与投资�
 
 ## On the dashboard / 看板上的处理
 
-New 'US housing & mortgage' tab (T16), labelled as US data, not Canadian: the 30-year fixed mortgage rate (FRED MORTGAGE30US, weekly); the mortgage-to-10Y spread (MORTGAGE30US minus DGS10, weekly; each PMMS Thursday uses the same-day 10Y or the prior trading day on holidays); Case-Shiller national home price YoY % (FRED CSUSHPINSA, monthly, about 2-month lag); and months' supply of new houses (FRED MSACSR, monthly). All need FRED_API_KEY. Latest: 30-year rate 7.23% and spread about 2.30 pp (2026-12-10), Case-Shiller about +2.1% YoY (Sep 2026), new-house supply 8.0 months (Oct 2026). No alerts: no sourced cut-off, so alerts are TBD (Q34-Q36). ClearValue's 6.6%, 7.28%, 7% and 1-2% figures are shown only as his cited observations.
+US housing & mortgage tab (T16, ClearValue · not Shanghao; labelled US data, not Canadian): 30-year fixed mortgage rate (FRED MORTGAGE30US, weekly; 7.15% on 2026-12-17); mortgage-to-10Y spread (MORTGAGE30US minus DGS10, weekly); Case-Shiller national home price YoY % (FRED CSUSHPINSA, monthly, ~2-month lag, +2.1% YoY Sep 2026); months' supply of new houses (FRED MSACSR, monthly, 8.0 months Oct 2026); plus the 2026-12-22 housing-freeze & builder-pipeline supplement: Realtor.com median days on market (FRED MEDDAYONMARUS, 67 days Nov 2026 vs 64 Nov 2025), derived share of active listings with price cuts (PRIREDCOUUS / ACTLISCOUUS × 100, 29.8% Nov 2026; 33.5% Oct 2026), Census/HUD housing starts & building permits (FRED HOUST & PERMIT, both 1,191k SAAR Nov 2026; EXHOSLUSM495S is omitted because NAR limits FRED to 13 months), and US homebuilder ETFs 52-week drawdown (Yahoo ITB -26.7% and XHB -21.8% on 2026-12-21, no API key required). FRED cards need FRED_API_KEY. No alerts: no sourced cut-off, so alerts are TBD (Q34-Q36, Q68-Q69). ClearValue's cited figures (6.6%, 7.28%, 7%, 1-2%, 120 days / 13.1% NAR discount) are shown only as observations.
 
-新增“美国房地产与房贷”标签页（T16），标明为美国数据、非加拿大：30年期固定房贷利率（FRED MORTGAGE30US，周度）；房贷与10年期国债利差（MORTGAGE30US 减 DGS10，周度；每个PMMS周四取当日10年期收益率，遇债市假日则取前一交易日）；Case-Shiller全国房价指数同比（FRED CSUSHPINSA，月度，滞后约2个月）；以及新房待售月数（FRED MSACSR，月度）。均需要 FRED_API_KEY。最新值：30年期利率7.23%，利差约2.30个百分点（2026-12-10）；Case-Shiller同比约+2.1%（2026年9月）；新房待售8.0个月（2026年10月）。没有预警：没有有来源的临界值，预警待定（Q34-Q36）。ClearValue 的6.6%、7.28%、7%和1-2%等数字仅作为其引用的观察值显示。
+“美国房地产与房贷”标签页（T16，ClearValue · 非Shanghao；标明美国数据、非加拿大）：30年期固定房贷利率（FRED MORTGAGE30US，周度；2026-12-17为7.15%）；房贷与10年期国债利差（MORTGAGE30US 减 DGS10，周度）；Case-Shiller全国房价指数同比（FRED CSUSHPINSA，月度，滞后约2个月，2026年9月同比+2.1%）；新房待售月数（FRED MSACSR，月度，2026年10月8.0个月）；以及2026-12-22新增的“楼市冻结与建筑商供给管线”补充：Realtor.com挂牌在售天数中位数（FRED MEDDAYONMARUS，2026年11月67天，去年同期64天）、降价挂牌房源占比（PRIREDCOUUS / ACTLISCOUUS × 100，2026年11月29.8%，10月33.5%）、美国新屋开工与营建许可（FRED HOUST与PERMIT，2026年11月均为1,191千套年化；因NAR仅向FRED开放13个月滚动窗口故未采用EXHOSLUSM495S），以及美国建筑商ETF距52周高点回撤（Yahoo ITB -26.7%、XHB -21.8%，2026-12-21，无需API密钥）。FRED卡片需FRED_API_KEY。没有预警：无有来源临界值，预警待定（Q34-Q36、Q68-Q69）。ClearValue引用的数字仅作观察值显示。
 
 ## His thresholds / 他的阈值
 
@@ -25,6 +25,10 @@ New 'US housing & mortgage' tab (T16), labelled as US data, not Canadian: the 30
 | us_mortgage_spread | TBD (not stated / 未明确) | Alert level TBD (no sourced cut-off) | - |
 | us_home_prices_yoy | TBD (not stated / 未明确) | Alert level TBD (no sourced cut-off) | - |
 | us_housing_supply | TBD (not stated / 未明确) | Alert level TBD (no sourced cut-off for US new-house supply) | - |
+| us_housing_dom | TBD (not stated / 未明确) | Alert level TBD (no sourced cut-off; compare same calendar month YoY for seasonality) | - |
+| us_price_cut_share | TBD (not stated / 未明确) | Alert level TBD (no sourced cut-off; compare same calendar month YoY for seasonality) | - |
+| us_housing_starts_permits | TBD (not stated / 未明确) | Alert level TBD (no sourced cut-off) | - |
+| us_homebuilders_dd | TBD (not stated / 未明确) | Alert level TBD (no sourced cut-off) | - |
 
 ## Citations / 出处
 
@@ -78,6 +82,30 @@ Auto-transcribed (Whisper) speech; wording may be garbled and timestamps are app
   - EN: “So there's 4.6 months of supply of unsold homes on the market right now.”
 - Mortgage Rates Are Going Higher Because of the Government.srt (ClearValue) · 00:08:02 (no public link / 无公开链接)
   - EN: “it's basically depressed from historical norms. Like I would describe it as frozen in terms of the activity.”
+
+### us_housing_dom - ClearValue, NOT Shanghao / ClearValue，非Shanghao
+
+- The Housing Market Is Now In Serious Trouble.srt (ClearValue) · 00:04:35 (no public link / 无公开链接)
+  - EN: “And the longer that the home ends up sitting on the markets, the more likely it is that the seller is going to reduce their price. And this is coming from the National Association of Realtors... 120 days... average price reduction, yeah, might be 13.1%.”
+- The Housing Market Is Now In Serious Trouble.srt (ClearValue) · 00:00:23 (no public link / 无公开链接)
+  - EN: “So home sales have now plummeted to a 16-year low. And you can take a look at the chart of existing home sales to give you some context.”
+
+### us_price_cut_share - ClearValue, NOT Shanghao / ClearValue，非Shanghao
+
+- The Housing Market Is Now In Serious Trouble.srt (ClearValue) · 00:04:35 (no public link / 无公开链接)
+  - EN: “And the longer that the home ends up sitting on the markets, the more likely it is that the seller is going to reduce their price.”
+
+### us_housing_starts_permits - ClearValue, NOT Shanghao / ClearValue，非Shanghao
+
+- The Housing Market Is Now In Serious Trouble.srt (ClearValue) · 00:00:50 (no public link / 无公开链接)
+  - EN: “home builder's confidence has fallen to its lowest level in about 14 years... the biggest challenge being higher mortgage interest rates that are weighing on residential construction.”
+- The Housing Market Is Now In Serious Trouble.srt (ClearValue) · 00:01:19 (no public link / 无公开链接)
+  - EN: “if their confidence is weak with a pessimistic outlook, then that's not going to be a good sign for future housing supply... if they're going to build fewer homes, then that's obviously not going to be good for the situation.”
+
+### us_homebuilders_dd - ClearValue, NOT Shanghao / ClearValue，非Shanghao
+
+- The Housing Market Is Now In Serious Trouble.srt (ClearValue) · 00:00:50 (no public link / 无公开链接)
+  - EN: “home builder's confidence has fallen to its lowest level in about 14 years... the biggest challenge being higher mortgage interest rates that are weighing on residential construction.”
 
 ---
 Not investment advice. Generated by tools/gen_core_docs.py from config/cards.yaml / 非投资建议，由 tools/gen_core_docs.py 根据 config/cards.yaml 生成。

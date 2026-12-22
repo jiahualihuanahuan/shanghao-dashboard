@@ -163,7 +163,7 @@ indicators:
     title: US housing affordability, home prices, 30-year mortgage rate, housing supply
     topic: T16
     min_hits: 1
-    keywords: ["房贷", "房地产", "楼市", "房价", "mortgage", "housing", "home prices"]
+    keywords: ["房贷", "房地产", "楼市", "房价", "新屋开工", "营建许可", "mortgage", "housing", "home prices", "days on market", "housing starts", "building permits", "homebuilder", "\\bITB\\b", "\\bXHB\\b"]
   midterm_pattern:
     title: US midterm-election-year S&P 500 pattern (presidential cycle seasonality)
     topic: T17

@@ -75,6 +75,16 @@ FRED = {
     "fred_mortgage30": ("MORTGAGE30US", "US 30-year fixed mortgage rate average (Freddie Mac PMMS, weekly)", "%", 14, 2),
     "fred_case_shiller": ("CSUSHPINSA", "S&P Cotality Case-Shiller US national home price index (monthly, NSA)", "idx", 130, 1),
     "fred_new_home_supply": ("MSACSR", "US monthly supply of new houses for sale (Census/HUD, months)", "months", 100, 1),
+    # US housing freeze, seller price cuts & builder pipeline supplement (T16, ClearValue, NOT Shanghao; US data).
+    #  - MEDDAYONMARUS / ACTLISCOUUS / PRIREDCOUUS: MONTHLY Realtor.com via FRED (from Jul 2016); released early
+    #    the next month (Nov 2026 live by Dec 2026), so 75 days tolerates one missed release.
+    #  - HOUST / PERMIT: MONTHLY Census/HUD residential construction (SAAR, thousands of units); 75 days tolerates
+    #    one missed release. (EXHOSLUSM495S is omitted because NAR limits FRED to a rolling 13-month window.)
+    "fred_housing_dom": ("MEDDAYONMARUS", "US median days on market (Realtor.com, monthly)", "days", 75, 0),
+    "fred_active_listings": ("ACTLISCOUUS", "US active residential listing count (Realtor.com, monthly)", "listings", 75, 0),
+    "fred_price_reduced": ("PRIREDCOUUS", "US price-reduced residential listing count (Realtor.com, monthly)", "listings", 75, 0),
+    "fred_housing_starts": ("HOUST", "US housing starts (Census/HUD, monthly, SAAR, thousands)", "k SAAR", 75, 0),
+    "fred_building_permits": ("PERMIT", "US building permits (Census/HUD, monthly, SAAR, thousands)", "k SAAR", 75, 0),
     # China property & local-debt restructuring tab (T19, Shanghao S3). BIS quarterly series via FRED (need FRED_API_KEY).
     # BIS quarterly releases lag ~5-6 months; 300 days tolerates normal publication lag without false stale flags.
     "fred_cn_home_prices": ("QCNR628BIS", "China real residential property prices (BIS, quarterly, 2010=100)", "idx", 300, 1),
@@ -104,6 +114,7 @@ FULL_HISTORY = {"fred_hy_oas", "fred_bbb_oas", "fred_ccc_oas", "fred_ig_oas", "f
                 "fred_psavert", "fred_pce_nom", "fred_pce_real", "fred_cc_delinq",
                 "fred_debt_gdp", "fred_deficit_gdp", "fred_fed_interest", "fred_fed_receipts",
                 "fred_mortgage30", "fred_case_shiller", "fred_new_home_supply",
+                "fred_housing_dom", "fred_active_listings", "fred_price_reduced", "fred_housing_starts", "fred_building_permits",
                 "fred_cn_home_prices", "fred_cn_private_credit_gdp", "fred_cn_corp_credit_gdp", "fred_cn_hh_credit_gdp",
                 "fred_cpi_shelter", "fred_cpi_rent", "fred_cpi_oer", "fred_brent", "fred_cpi",
                 "fred_civpart", "fred_prime_epop", "fred_u6rate",

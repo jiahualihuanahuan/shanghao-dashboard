@@ -290,6 +290,14 @@ open_questions:
     question: "US commercial bank loans to nondepository financial institutions / NDFIs (new, T29, second creator / Shepherd Capital Markets, Not Shanghao; US Federal Reserve H.8 via FRED LNFACBM027NBOG, not Canadian): tracks big-bank indirect lending to nonbanks (private credit funds/BDCs plus mortgage, finance and securitization vehicles — broader than private credit alone). Latest Nov 2026 $2,138.6bn. Shepherd cites an earlier Fed exposure figure (~$1.57tn) descriptively without a numeric threshold. Should a level or YoY growth rate trigger an alert? Alert TBD."
     status: open
     answer: "Open: FRED LNFACBM027NBOG shown in $bn without an alert (null)."
+  Q68:
+    question: "US housing freeze & seller price-cut share (T16 supplement, ClearValue · Not Shanghao; US Realtor.com via FRED MEDDAYONMARUS and PRIREDCOUUS/ACTLISCOUUS, not Canadian): latest Nov 2026 median days on market 67 days (vs 64 Nov 2025) and 29.8% of active listings with price cuts (vs 33.5% Oct 2026, 30.5% Nov 2025). Both have strong seasonal cycles, and ClearValue's 120-day / 13.1% NAR discount example is descriptive, not an alert rule. Should a days-on-market level or YoY rise in price-cut share trigger an alert? Alert TBD."
+    status: open
+    answer: "Open: Realtor.com median days on market and price-reduced listing share shown without alerts (null)."
+  Q69:
+    question: "US residential construction pipeline & homebuilder ETFs (T16 supplement, ClearValue · Not Shanghao; US Census/HUD via FRED HOUST & PERMIT plus Yahoo ITB & XHB, not Canadian): latest Nov 2026 housing starts 1,191k SAAR & building permits 1,191k SAAR (vs 1,319k / 1,414k Nov 2025); on 2026-12-21 ITB is -26.7% and XHB -21.8% from 52w highs. ClearValue cites 14-year-low builder confidence as a future-supply warning without a numeric threshold. Should a permits/starts level or ITB/XHB drawdown trigger an alert? Alert TBD."
+    status: open
+    answer: "Open: FRED HOUST/PERMIT and Yahoo ITB/XHB drawdowns shown without alerts (null)."
 
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
@@ -4784,6 +4792,118 @@ cards:
       en: "Treat this as an observation lens rather than a reason to short tomorrow — timing is highly uncertain and structurally it differs from 2008."
     open_questions:
     - Q67
+  us_housing_dom:
+    coverage: partial
+    new_card: true
+    added_in: daily-2026-12-22
+    attribution: "ClearValue · Not Shanghao: US housing freeze & builder pipeline supplement (T16, 2026-12-22). US housing data, not Canadian."
+    measures: "US Median Days on Market (Realtor.com via FRED MEDDAYONMARUS, monthly, NSA, from Jul 2016): median number of days active residential listings stay on the market before going pending or being delisted. Latest: 67 days for Nov 2026 (up from 63 in Oct 2026, 64 in Nov 2025, and 46 in Nov 2021). Needs FRED_API_KEY."
+    how_to_read: "ClearValue (Not Shanghao): because the US housing market is frozen by elevated prices and >7% mortgage rates, homes sit on the market longer, increasing the likelihood that sellers reduce their asking price (he cites NAR data showing homes sitting ~120 days average a 13.1% price reduction, while warning some initial list prices start inflated). Industry best practice (Realtor.com Economic Research): days on market is a leading indicator of cooling buyer demand ahead of lagged closed-sale indices like Case-Shiller (~2-month lag), but has a strong seasonal cycle (longest in winter, shortest in spring/summer) — always compare the same calendar month year-over-year. US data only, not Canadian. Note: NAR existing home sales on FRED (EXHOSLUSM495S, 3.49M SAAR in Nov 2026) is limited by licensing to a 13-month rolling window, so Realtor.com DOM (10+ years) and Census starts/permits (65+ years) provide multi-cycle context instead."
+    his_view: "Shanghao does not track US median days on market. ClearValue (Not Shanghao) concept."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off; compare same calendar month YoY for seasonality)
+      value: null
+      unit: days
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: The Housing Market Is Now In Serious Trouble.srt (ClearValue)
+      at: '00:04:35'
+      en: "And the longer that the home ends up sitting on the markets, the more likely it is that the seller is going to reduce their price. And this is coming from the National Association of Realtors... 120 days... average price reduction, yeah, might be 13.1%."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: The Housing Market Is Now In Serious Trouble.srt (ClearValue)
+      at: '00:00:23'
+      en: "So home sales have now plummeted to a 16-year low. And you can take a look at the chart of existing home sales to give you some context."
+    - external: true
+      file: Realtor.com Economic Research, Real Estate Data and Housing Market Trends
+      url: https://www.realtor.com/research/data/
+      en: "Realtor.com monthly housing inventory metrics (median days on market, active listings, and price reductions, syndicated via FRED) track listing-level market velocity ahead of closed repeat-sales prices."
+    open_questions:
+    - Q68
+  us_price_cut_share:
+    coverage: partial
+    new_card: true
+    added_in: daily-2026-12-22
+    attribution: "ClearValue · Not Shanghao: US housing freeze & builder pipeline supplement (T16, 2026-12-22). US housing data, not Canadian."
+    measures: "Share of US active residential listings with price reductions (derived: FRED PRIREDCOUUS / ACTLISCOUUS × 100, Realtor.com, monthly, NSA, from Jul 2016). Latest: 29.8% for Nov 2026 (346,170 price-reduced listings out of 1,161,659 active listings; Oct 2026 33.5%, Nov 2025 30.5%, Nov 2021 26.6%). Needs FRED_API_KEY."
+    how_to_read: "ClearValue (Not Shanghao): longer time on market pushes motivated sellers to cut asking prices, giving buyers room to negotiate even before headline repeat-sales indices turn negative. Expressing price-reduced listings as a percentage of active listings normalizes for total inventory swings. Industry best practice (Realtor.com): rising price-cut share year-over-year signals widening seller concessions; because price cuts peak seasonally in late summer/autumn and dip into winter, compare the same calendar month YoY rather than month-to-month. US data only, not Canadian."
+    his_view: "Shanghao does not track US listing price-cut share. ClearValue (Not Shanghao) concept."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off; compare same calendar month YoY for seasonality)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: The Housing Market Is Now In Serious Trouble.srt (ClearValue)
+      at: '00:04:35'
+      en: "And the longer that the home ends up sitting on the markets, the more likely it is that the seller is going to reduce their price."
+    - external: true
+      file: Realtor.com Economic Research, Real Estate Data and Housing Market Trends
+      url: https://www.realtor.com/research/data/
+      en: "Price-reduced listing counts relative to active inventory measure the breadth of seller discounting across US listings."
+    open_questions:
+    - Q68
+  us_housing_starts_permits:
+    coverage: partial
+    new_card: true
+    added_in: daily-2026-12-22
+    attribution: "ClearValue · Not Shanghao: US housing freeze & builder pipeline supplement (T16, 2026-12-22). US housing data, not Canadian."
+    measures: "US Housing Starts (FRED HOUST) and New Private Housing Units Authorized by Building Permits (FRED PERMIT), Census Bureau / HUD, monthly, seasonally adjusted annual rate (thousands of units, from 1959/1960). Latest Nov 2026: 1,191k starts and 1,191k permits (down from 1,319k starts & 1,414k permits in Nov 2025, and 1,807k / 1,849k in Apr 2022). Needs FRED_API_KEY."
+    how_to_read: "ClearValue (Not Shanghao): homebuilder confidence has fallen to a 14-year low across all four US regions due to high mortgage rates weighing on residential construction; if builders construct fewer homes, future housing supply tightens further. Industry best practice: Building Permits (PERMIT) is one of the 10 components of the Conference Board Leading Economic Index (LEI) and leads Housing Starts (HOUST), residential fixed investment, and future completions by several months. Falling permits below starts warns of a shrinking pipeline. US data only, not Canadian."
+    his_view: "Shanghao does not track US housing starts or building permits as a rule. ClearValue (Not Shanghao) concept."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: k SAAR
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: The Housing Market Is Now In Serious Trouble.srt (ClearValue)
+      at: '00:00:50'
+      en: "home builder's confidence has fallen to its lowest level in about 14 years... the biggest challenge being higher mortgage interest rates that are weighing on residential construction."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: The Housing Market Is Now In Serious Trouble.srt (ClearValue)
+      at: '00:01:19'
+      en: "if their confidence is weak with a pessimistic outlook, then that's not going to be a good sign for future housing supply... if they're going to build fewer homes, then that's obviously not going to be good for the situation."
+    - external: true
+      file: United States Real Estate Investor, Conference Board LEI & Building Permits (2026)
+      url: https://www.unitedstatesrealestateinvestor.com/conference-board-lei-october-2026-permits-weakest-may-2020/
+      en: "Private housing building permits are a core component of the Conference Board Leading Economic Index (LEI), pulling the index lower when residential construction weakens."
+    open_questions:
+    - Q69
+  us_homebuilders_dd:
+    coverage: partial
+    new_card: true
+    added_in: daily-2026-12-22
+    attribution: "ClearValue · Not Shanghao: US housing freeze & builder pipeline supplement (T16, 2026-12-22). US equity ETFs (USD), not Canadian."
+    measures: "Drawdown from 52-week high (%) for iShares U.S. Home Construction ETF (ITB, pure-play US homebuilders) and SPDR S&P Homebuilders ETF (XHB, equal-weight homebuilders + building products), Yahoo Finance daily, no API key required. Latest 2026-12-21: ITB -26.7% ($83.29) and XHB -21.8% ($94.93)."
+    how_to_read: "ClearValue (Not Shanghao): homebuilder confidence has dropped to a 14-year low as >7% mortgage rates squeeze buyer affordability and residential construction. Because the NAHB/Wells Fargo Housing Market Index (HMI) is proprietary and not on FRED, ITB and XHB provide a daily, free, no-API-key market proxy for builder stress and margin pressure alongside monthly Census permits and starts. Industry best practice: ITB is heavily concentrated in major US homebuilders (D.R. Horton, Lennar, NVR, PulteGroup), making it more rate-sensitive than equal-weighted XHB, which also holds home-improvement retailers and building-products firms. US listings (USD), not Canadian."
+    his_view: "Shanghao does not track US homebuilder ETFs. ClearValue (Not Shanghao) concept."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: The Housing Market Is Now In Serious Trouble.srt (ClearValue)
+      at: '00:00:50'
+      en: "home builder's confidence has fallen to its lowest level in about 14 years... the biggest challenge being higher mortgage interest rates that are weighing on residential construction."
+    - external: true
+      file: Trade2Spike, The NAHB Housing Market Index Explained (2026-10-20)
+      url: https://www.trade2spike.com/guides/nahb-housing-market-index-explained
+      en: "NAHB builder confidence tracks mortgage-rate sensitivity and residential construction outlook across US homebuilders, reflected in homebuilder equities and ETFs such as ITB and XHB."
+    open_questions:
+    - Q69
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

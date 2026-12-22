@@ -645,6 +645,15 @@ DERIVED = {
                          "Yahoo (calculated)", ["yh_kkr"], lambda s: _drawdown(s.get("yh_kkr") or [])),
     "cg_drawdown_pct": ("Carlyle Group (CG) drawdown from 52w high (%)", "%", 1, 4,
                         "Yahoo (calculated)", ["yh_cg"], lambda s: _drawdown(s.get("yh_cg") or [])),
+    # US housing freeze, seller price cuts & builder pipeline supplement (T16, ClearValue, NOT Shanghao; US data).
+    "us_price_cut_share": ("US share of active listings with price reductions (%)", "%", 1, 75,
+                           "FRED / Realtor.com (calculated)", ["fred_price_reduced", "fred_active_listings"],
+                           lambda s: _spread(s.get("fred_price_reduced") or [], s.get("fred_active_listings") or [],
+                                             lambda r, a: (r / a) * 100.0 if a else float("nan"))),
+    "itb_drawdown_pct": ("iShares U.S. Home Construction ETF (ITB) drawdown from 52w high (%)", "%", 1, 4,
+                         "Yahoo (calculated)", ["yh_itb"], lambda s: _drawdown(s.get("yh_itb") or [])),
+    "xhb_drawdown_pct": ("SPDR S&P Homebuilders ETF (XHB) drawdown from 52w high (%)", "%", 1, 4,
+                         "Yahoo (calculated)", ["yh_xhb"], lambda s: _drawdown(s.get("yh_xhb") or [])),
 }
 
 

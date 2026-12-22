@@ -85,7 +85,7 @@ def test_fred_series_registered_with_lags_that_fit_release_schedule():
 def test_t16_panel_is_bilingual_and_flags_us_not_canadian():
     p = next(p for p in PANELS if p["id"] == "housing")
     assert p["topic"] == "T16" and "美国房地产与房贷" in p["title"] and "非加拿大" in p["title"]
-    assert [c["id"] for c in p["charts"]] == list(CARDS)
+    assert [c["id"] for c in p["charts"]][:len(CARDS)] == list(CARDS)
     for c in p["charts"]:
         assert any("\u4e00" <= ch <= "\u9fff" for ch in c["title"]), c["id"]
     ind = yaml.safe_load((CONFIG / "indicators.yaml").read_text(encoding="utf-8"))

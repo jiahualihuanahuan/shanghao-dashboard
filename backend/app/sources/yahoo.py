@@ -88,6 +88,9 @@ SYMBOLS = {
     "yh_apo": ("APO", "Apollo Global Management Inc (APO, USD)", "USD", 2),
     "yh_kkr": ("KKR", "KKR & Co Inc (KKR, USD)", "USD", 2),
     "yh_cg": ("CG", "Carlyle Group Inc (CG, USD)", "USD", 2),
+    # US housing freeze & builder pipeline supplement (T16, ClearValue, NOT Shanghao; US listings, USD).
+    "yh_itb": ("ITB", "iShares U.S. Home Construction ETF (ITB, USD)", "USD", 2),
+    "yh_xhb": ("XHB", "SPDR S&P Homebuilders ETF (XHB, USD)", "USD", 2),
 }
 # Daily trading VOLUME (M7, Shepherd, Not Shanghao). Stored as separate series yv_<name>.
 # Volume is NOT turnover: turnover = volume / float shares, and free Yahoo history has no float.
