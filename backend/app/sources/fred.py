@@ -107,6 +107,9 @@ FRED = {
     # Private credit bank-contagion proxy (T29, Shepherd Capital Markets, Not Shanghao; US data, not Canadian).
     # Federal Reserve H.8 monthly NSA series (2015-present); 60-day stale threshold tolerates normal monthly release lag.
     "fred_bank_ndfi_loans": ("LNFACBM027NBOG", "US commercial bank loans to nondepository financial institutions (Fed H.8, monthly, NSA)", "$bn", 60, 1),
+    # AI power & grid bottleneck supplement (T6, Shanghao, daily concept pick 2026-12-23; US BLS data, not Canadian).
+    # Monthly CPI: Electricity in U.S. City Average (SA); same 50-day stale threshold as headline CPI.
+    "fred_cpi_elec": ("CUSR0000SEHF01", "US CPI: Electricity in U.S. City Average (BLS, monthly, SA)", "idx", 50, 1),
 }
 # Series fetched with their FULL available history (the dashboard computes percentile bands and the Sahm gap from them);
 # everything else only needs ~800 days. FRED itself only carries ~3y of the ICE BofA spread series.

@@ -108,7 +108,7 @@ indicators:
     title: Power, permitting and supply bottlenecks
     topic: T6
     min_hits: 1
-    keywords: ["电力", "审批", "\\bGW\\b", "并网", "电网", "供应瓶颈", "turbine", "燃气轮机"]
+    keywords: ["电力", "审批", "\\bGW\\b", "并网", "电网", "供应瓶颈", "turbine", "燃气轮机", "\\bGEV\\b", "\\bBE\\b", "路条", "电价", "核电"]
   tariffs:
     title: Tariffs and trade
     topic: T7

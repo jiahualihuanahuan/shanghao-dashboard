@@ -654,6 +654,18 @@ DERIVED = {
                          "Yahoo (calculated)", ["yh_itb"], lambda s: _drawdown(s.get("yh_itb") or [])),
     "xhb_drawdown_pct": ("SPDR S&P Homebuilders ETF (XHB) drawdown from 52w high (%)", "%", 1, 4,
                          "Yahoo (calculated)", ["yh_xhb"], lambda s: _drawdown(s.get("yh_xhb") or [])),
+    # AI power & grid bottleneck supplement (T6, Shanghao, daily concept pick 2026-12-23).
+    "grid_smh_rs": ("Smart Grid ETF vs Semiconductors ETF relative strength (GRID / SMH)", "x", 4, 4,
+                    "Yahoo (calculated)", ["yh_grid", "yh_smh"],
+                    lambda s: _spread(s.get("yh_grid") or [], s.get("yh_smh") or [],
+                                      lambda a, b: a / b if b else float("nan"))),
+    "xlu_smh_rs": ("US Utilities ETF vs Semiconductors ETF relative strength (XLU / SMH)", "x", 4, 4,
+                   "Yahoo (calculated)", ["yh_xlu", "yh_smh"],
+                   lambda s: _spread(s.get("yh_xlu") or [], s.get("yh_smh") or [],
+                                     lambda a, b: a / b if b else float("nan"))),
+    "us_elec_cpi_yoy": ("US CPI: Electricity YoY % (FRED CUSR0000SEHF01)", "%", 2, 50,
+                        "FRED / BLS (calculated)", ["fred_cpi_elec"],
+                        lambda s: yoy_pct_monthly(s.get("fred_cpi_elec") or [])),
 }
 
 

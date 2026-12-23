@@ -40,6 +40,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 29 | Volume vs 21-day average: gold miners & Nasdaq leader (second creator, not Shanghao) / 成交量对比21日均值（非Shanghao） | [core-volume-vs-21d](docs/core-volume-vs-21d.md) |
 | 30 | US labor slack & Fed rate-path pricing: CIVPART, prime-age EPOP, U-6 & 2Y-FF spread (ClearValue, not Shanghao; US data) / 美国劳动力松弛与市场加息定价（ClearValue，非Shanghao；美国数据） | [core-us-labor-fed-path](docs/core-us-labor-fed-path.md) |
 | 31 | Private credit & BDC stress: listed BDCs, alt managers & bank NDFI lending (second creator, not Shanghao; US data) / 私人信贷与BDC压力：上市BDC、另类资管股与银行NDFI贷款（非Shanghao；美国数据） | [core-private-credit](docs/core-private-credit.md) |
+| 32 | AI power & grid bottleneck: turbines, off-grid power & US electricity CPI (Shanghao, T6) / AI电力与电网瓶颈：燃气轮机、离网供电与美国电价CPI（Shanghao，T6） | [core-ai-power-bottleneck](docs/core-ai-power-bottleneck.md) |
 
 ## His thresholds at a glance / 阈值速览
 

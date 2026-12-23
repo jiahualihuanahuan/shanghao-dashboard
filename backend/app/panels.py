@@ -88,7 +88,7 @@ PANELS = [
         C("positioning_pb", "Positioning (manual input): prime-book net leverage, %", ["manual_pos_prime_net"], "%",
           indicator="cta_flows"),
     ]),
-    dict(id="ai", title="AI & semiconductors", topic="T6", charts=[
+    dict(id="ai", title="AI, semiconductors & power bottleneck / AI、半导体与电力瓶颈", topic="T6", charts=[
         C("semis", "Semis basket, rebased to 100", ["yh_sox", "yh_nvda", "yh_tsm", "yh_amd", "yh_intc", "yh_mu", "yh_avgo"],
           "100=start", transform="rebase", indicator="semis_memory", days=180),
         C("csp", "Hyperscalers, rebased to 100", ["yh_msft", "yh_amzn", "yh_googl", "yh_meta", "yh_crwv"], "100=start",
@@ -98,6 +98,15 @@ PANELS = [
         C("capex", "Hyperscaler capex guidance (manual input)", ["manual_hyperscaler_capex_guidance"], "$bn",
           indicator="ai_demand"),
         C("aicapex", "Total AI capex estimate (manual input)", ["manual_ai_capex_total_est"], "$trn", indicator="ai_demand"),
+        C("ai_power_basket", "AI power bottleneck basket: GEV, BE, GRID & XLU (rebased 100) / AI电力瓶颈篮子：燃气轮机、离网供电、电网与公用事业（基期=100）",
+          ["yh_gev", "yh_be", "yh_grid", "yh_xlu"], "100=start", transform="rebase", indicator="power_supply", days=730,
+          note="Daily concept pick 2026-12-23 (Shanghao): tracks grid-scale gas turbines (GEV, 4-5yr lead times to 2031), behind-the-meter bypass (BE), grid equipment (GRID) and US utilities (XLU) per his 2026-09-01 & 2026-11-03 power-bottleneck thesis. Alert TBD (Q70)."),
+        C("ai_power_vs_semis", "AI power vs semiconductors relative strength (GRID/SMH & XLU/SMH, rebased 100) / AI电力相对半导体强弱（GRID÷SMH、XLU÷SMH，基期=100）",
+          ["grid_smh_rs", "xlu_smh_rs"], "100=start", transform="rebase", indicator="power_supply", days=730,
+          note="Daily concept pick 2026-12-23 (Shanghao): tests his 2026-11-03 'iron bucket / shortest plank' thesis — rising ratio means power & grid outperforming semis as CapEx diverts toward electricity bottlenecks. Alert TBD (Q70)."),
+        C("us_electricity_cpi_yoy", "US electricity CPI YoY vs headline CPI YoY (needs FRED key) / 美国电价CPI同比对比总体CPI同比（美国数据，非加拿大）",
+          ["us_elec_cpi_yoy", "us_cpi_yoy"], "%", indicator="power_supply", days=1500,
+          note="Daily concept pick 2026-12-23 (Shanghao; US BLS data via FRED CUSR0000SEHF01, not Canadian): tracks retail electricity inflation pressure behind state/voter pushback on data-center permitting (Nov 2026: +3.74% YoY). Alert TBD (Q71)."),
     ]),
     dict(id="gold", title="Gold & real rates / 黄金与实际利率", topic="T11", charts=[
         C("gold", "Gold futures (front) / 黄金期货", ["yh_gold"], "USD/oz", indicator="gold_metals",

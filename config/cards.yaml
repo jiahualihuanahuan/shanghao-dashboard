@@ -298,6 +298,14 @@ open_questions:
     question: "US residential construction pipeline & homebuilder ETFs (T16 supplement, ClearValue · Not Shanghao; US Census/HUD via FRED HOUST & PERMIT plus Yahoo ITB & XHB, not Canadian): latest Nov 2026 housing starts 1,191k SAAR & building permits 1,191k SAAR (vs 1,319k / 1,414k Nov 2025); on 2026-12-21 ITB is -26.7% and XHB -21.8% from 52w highs. ClearValue cites 14-year-low builder confidence as a future-supply warning without a numeric threshold. Should a permits/starts level or ITB/XHB drawdown trigger an alert? Alert TBD."
     status: open
     answer: "Open: FRED HOUST/PERMIT and Yahoo ITB/XHB drawdowns shown without alerts (null)."
+  Q70:
+    question: "AI power & grid bottleneck basket and power-vs-semis relative strength (T6 supplement, Shanghao; Yahoo GEV, BE, GRID, XLU, SMH, daily, no API key): Shanghao frames AI CapEx as an 'iron bucket' where the shortest plank has shifted to permitting, grid interconnection (only 11-14 GW permitted out of ~35 GW expected; 78% of 43 GW abandoned due to policy/permitting), and 4-5yr gas turbine lead times (GEV booked to 2031; BE bypassing grid permitting). He gives no numeric alert threshold for GEV/BE/GRID/XLU or GRID/SMH & XLU/SMH ratios. Should a drawdown or relative-strength level trigger an alert? Alert TBD."
+    status: open
+    answer: "Open: GEV, BE, GRID, XLU basket and GRID/SMH & XLU/SMH relative strength shown without alerts (null)."
+  Q71:
+    question: "US retail electricity CPI YoY vs headline CPI YoY (T6 supplement, Shanghao; US BLS data via FRED CUSR0000SEHF01, not Canadian; needs FRED_API_KEY): latest Nov 2026 electricity CPI is +3.74% YoY (index 311.324 vs 300.112 in Nov 2025). Tracks whether AI data-center power bottlenecks are feeding retail electricity inflation and voter/state political pushback on data-center permitting. Shanghao gives no numeric electricity-inflation alert line. Should a YoY % threshold or spread over headline CPI trigger an alert? Alert TBD."
+    status: open
+    answer: "Open: US electricity CPI YoY shown alongside headline CPI YoY without an alert (null)."
 
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
@@ -4904,6 +4912,102 @@ cards:
       en: "NAHB builder confidence tracks mortgage-rate sensitivity and residential construction outlook across US homebuilders, reflected in homebuilder equities and ETFs such as ITB and XHB."
     open_questions:
     - Q69
+  ai_power_basket:
+    coverage: covered
+    new_card: true
+    added_in: daily-concept-pick-2026-12-23
+    attribution: "Shanghao's view: higher interest rates do not stop AI data-center builds, but power, grid interconnection permits and turbine lead times do (2026-09-01, 2026-11-03, 2026-11-10)."
+    measures: "Four US-listed proxies for the AI power and grid bottleneck, rebased to 100 at window start (daily close from Yahoo Finance, free, no API key): GE Vernova (GEV, grid-scale gas turbines & electrification; $822.17 on 2026-12-21, -30.0% from 52w high), Bloom Energy (BE, behind-the-meter fuel-cell power; $210.72, -39.1%), First Trust Smart Grid Infrastructure ETF (GRID; $160.06, -19.9%), and Utilities Select Sector SPDR ETF (XLU; $42.84, -10.3%)."
+    how_to_read: "Compares four distinct legs of the US AI power chain: grid-connected heavy gas turbines (GEV), off-grid / behind-the-meter bypass solutions (BE), transmission & grid equipment (GRID), and broad electric utilities (XLU). Divergence between behind-the-meter / equipment leaders (BE, GEV, GRID) and regulated utilities (XLU) shows where markets price the tightest physical bottleneck. Industry queue data from Lawrence Berkeley National Laboratory (Queued Up: 2026 Edition) confirms multi-year US transmission interconnection wait times."
+    his_view: "On 2026-09-01 he argued that even 10% interest rates would not stop data-center construction — the real constraint is electricity, permitting, and state-level politics. Citing an industry US power report, he noted only 11-14 GW of ~35 GW expected next-year capacity has grid permits, 78% of 43 GW abandoned projects were killed by policy/permitting (only 1% by economics), GE Vernova (GEV) large turbines have 4-5 year lead times booked out to 2031, and Bloom Energy (BE) offers a behind-the-meter path that avoids grid permitting. On 2026-11-10 he flagged Texas permitting pauses and post-midterm political headwinds for data centers. He gives no numeric price target or alert threshold."
+    direction: "Sustained outperformance of GEV, BE, and GRID alongside XLU = markets pricing persistent grid/turbine scarcity; broad drawdown across all four = CapEx deceleration or AI-power trade unwind."
+    thresholds:
+    - name: "Alert level TBD (no numeric price or drawdown rule from Shanghao)"
+      value: null
+      unit: 100=start
+    citations:
+    - date: '2026-09-01'
+      file: 市场概述2026年9月1日
+      at: 00:11:08
+      zh: 它是电力的问题，是审批的问题，政策问题，这个会延缓数据中心，但是你加息加到10，对数据中心影响是0
+      en: It is a power, permitting, and policy problem — that delays data centers, whereas raising rates even to 10% has zero direct effect on data-center builds.
+    - date: '2026-09-01'
+      file: 市场概述2026年9月1日
+      at: 00:29:56
+      zh: 现在路条能够通电的就11到14GW……我中间有放弃的是43GW，这个放弃的43GW中间78%是被政策性kill掉的，只有1%是项目方自己说不建
+      en: Only 11 to 14 GW actually has grid interconnection permits; of 43 GW abandoned, 78% were killed by policy/permitting and only 1% by the developer walking away.
+    - date: '2026-09-01'
+      file: 市场概述2026年9月1日
+      at: 00:31:11
+      zh: 比方说用BE的那个方案，BE方案上去是不需要批准……但是如果你用GEV的这种大的发电机，你可能要等四年五年，现在的所有的这个发电机就GEV他们已经排到2031年
+      en: Bloom Energy's (BE) behind-the-meter approach does not require grid approval; whereas GE Vernova (GEV) large turbines have a 4-5 year wait, already booked out to 2031.
+    - date: '2026-11-10'
+      file: 市场概述2026年11月10日
+      at: 00:00:38
+      zh: 他们把那个德州给拿下了，那么德州本身之前已经停了很多项目，审批都已经停了，民主党明显对于建设AI数据中心看上去更加负面
+      en: Texas had already paused many project approvals, and political shifts make AI data-center permitting look more challenging.
+    - external: true
+      file: 'Lawrence Berkeley National Laboratory, "Queued Up: 2026 Edition" (May 2026)'
+      url: https://emp.lbl.gov/publications/queued-2026-edition-characteristics
+      en: Tracks >50 US transmission grid operators (~98% of US installed generating capacity), documenting long transmission interconnection queues that push developers toward behind-the-meter power.
+    open_questions:
+    - Q70
+  ai_power_vs_semis:
+    coverage: covered
+    new_card: true
+    added_in: daily-concept-pick-2026-12-23
+    attribution: "Shanghao's view: AI CapEx is an 'iron bucket' where the market rotates toward the shortest plank — shifting from chips/memory toward power, permitting, and grid equipment (2026-11-03)."
+    measures: "Relative-strength ratios of Smart Grid Infrastructure ETF (GRID) and Utilities ETF (XLU) divided by VanEck Semiconductor ETF (SMH), both rebased to 100 at window start (daily close from Yahoo Finance, free, no API key). Latest closes on 2026-12-21: GRID $160.06, XLU $42.84, SMH $465.93 (GRID/SMH 0.3435, XLU/SMH 0.0919)."
+    how_to_read: "Rising GRID/SMH or XLU/SMH = power & grid infrastructure outperforming semiconductors (market pricing electricity/permitting as the binding CapEx bottleneck or rotating defensively into utilities). Falling ratio = semiconductors leading again as compute demand outpaces power-constraint fears."
+    his_view: "On 2026-11-03 he compared AI compute CapEx to an iron bucket ('铁桶') whose binding limit is always its shortest plank ('最短的那个板'): market focus shifted from memory/GPUs to land permitting, grid interconnection ('电力路条'), power equipment, and funding. As constraints multiply, hyperscaler CapEx dollars get diverted into securing power and time, reducing the marginal spend allocated to memory and chips. He gives no numeric ratio threshold."
+    direction: "Rising ratio = CapEx bottleneck / rotation favoring power & grid over semis; falling ratio = semis regaining leadership."
+    thresholds:
+    - name: "Alert level TBD (no numeric relative-strength rule from Shanghao)"
+      value: null
+      unit: 100=start
+    citations:
+    - date: '2026-11-03'
+      file: 市场概述2026年11月3日
+      at: 00:13:01
+      zh: 就是你整一个算力的capex是一个铁桶，这个铁桶大家最关注的一定是你最短的那个板……关注点变成了regulation监管是不是批你的地，能不能拿电力路条、电力的设备、电网有没有电
+      en: Compute CapEx is an iron bucket and the market always focuses on the shortest plank — attention has shifted to land permitting, grid interconnection permits, power equipment, and whether the grid has power.
+    - date: '2026-11-03'
+      file: 市场概述2026年11月3日
+      at: 00:18:31
+      zh: 当制约因素越来越多的时候，这个50块钱就会被分流嘛，我要去弄一些电力，或者我时间也是一个成本，这些被分流以后，就会导致分配到存储头上的钱会变少
+      en: As constraints multiply, CapEx dollars get diverted toward securing power and time, leaving less marginal spend for memory and chips.
+    - external: true
+      file: 'Lawrence Berkeley National Laboratory, "Queued Up: 2026 Edition" (May 2026)'
+      url: https://emp.lbl.gov/publications/queued-2026-edition-characteristics
+      en: Industry benchmark for US transmission interconnection bottlenecks constraining new generation and large-load additions.
+    open_questions:
+    - Q70
+  us_electricity_cpi_yoy:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-23
+    attribution: "Shanghao's macro-policy lens (US BLS data, not Canadian): tracks retail electricity inflation pressure behind state and voter pushback against AI data-center permitting (2026-09-01, 2026-11-10)."
+    measures: "Year-over-year % change in US CPI: Electricity in U.S. City Average (FRED CUSR0000SEHF01, BLS monthly, seasonally adjusted) plotted alongside headline US CPI YoY % (FRED CPIAUCSL). Needs FRED_API_KEY. US data, not Canadian. Latest verified Nov 2026: Electricity CPI index 311.324 vs 300.112 in Nov 2025 (+3.74% YoY)."
+    how_to_read: "When US electricity CPI YoY runs persistently above headline CPI YoY, household utility bills rise faster than general inflation — intensifying local political and regulatory pushback against approving new AI data-center loads and grid interconnects. Read alongside the AI power basket and GRID/SMH ratio."
+    his_view: "On 2026-09-01 he explained that supply-side AI bottlenecks (chips, memory, power) cannot be solved by Fed rate hikes, and that rising voter frustration ('老百姓中间没有获益') at the state level before elections is driving permitting pushback against data centers. On 2026-11-10 he linked electoral outcomes in states like Texas to stricter scrutiny of data-center approvals. He does not cite a specific BLS electricity-CPI threshold."
+    direction: "Electricity CPI YoY accelerating above headline CPI YoY = rising utility-bill pressure and higher political/permitting risk for US AI data centers."
+    thresholds:
+    - name: "Alert level TBD (no numeric electricity-CPI threshold from Shanghao)"
+      value: null
+      unit: '%'
+    citations:
+    - date: '2026-09-01'
+      file: 市场概述2026年9月1日
+      at: 00:30:20
+      zh: 放弃的43GW中间78%是被政策性kill掉的……其实老百姓中间没有获益，你们要建这么多东西跟我有什么关系，在民意上、在州政府层面，他们对这东西的压力越来越大
+      en: 78% of the 43 GW abandoned projects were killed by policy — ordinary voters see little direct benefit, so political pressure on state governments against data centers keeps rising.
+    - external: true
+      file: 'FRED / US Bureau of Labor Statistics, CPI: Electricity in U.S. City Average (CUSR0000SEHF01)'
+      url: https://fred.stlouisfed.org/series/CUSR0000SEHF01
+      en: Official monthly seasonally adjusted US retail electricity CPI series used to monitor consumer power-cost inflation.
+    open_questions:
+    - Q71
+
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)
   drive_folder: 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv

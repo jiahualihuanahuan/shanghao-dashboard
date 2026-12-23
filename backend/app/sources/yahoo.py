@@ -91,6 +91,11 @@ SYMBOLS = {
     # US housing freeze & builder pipeline supplement (T16, ClearValue, NOT Shanghao; US listings, USD).
     "yh_itb": ("ITB", "iShares U.S. Home Construction ETF (ITB, USD)", "USD", 2),
     "yh_xhb": ("XHB", "SPDR S&P Homebuilders ETF (XHB, USD)", "USD", 2),
+    # AI power & grid bottleneck supplement (T6, Shanghao, daily concept pick 2026-12-23; US listings, USD).
+    "yh_gev": ("GEV", "GE Vernova Inc (GEV, gas turbines & grid, USD)", "USD", 2),
+    "yh_be": ("BE", "Bloom Energy Corp (BE, behind-the-meter fuel cells, USD)", "USD", 2),
+    "yh_grid": ("GRID", "First Trust NASDAQ Clean Edge Smart Grid Infrastructure ETF (GRID, USD)", "USD", 2),
+    "yh_xlu": ("XLU", "Utilities Select Sector SPDR Fund (XLU, USD)", "USD", 2),
 }
 # Daily trading VOLUME (M7, Shepherd, Not Shanghao). Stored as separate series yv_<name>.
 # Volume is NOT turnover: turnover = volume / float shares, and free Yahoo history has no float.
