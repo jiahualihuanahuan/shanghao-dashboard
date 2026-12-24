@@ -32,6 +32,7 @@ topics:
   T27: Volume vs 21-day average (Not Shanghao)
   T28: US labor slack & Fed rate-path pricing (ClearValue, Not Shanghao)
   T29: Private credit & BDC stress (Not Shanghao)
+  T30: Market breadth & concentration (Not Shanghao)
 
 indicators:
   rates_10y:
@@ -229,3 +230,8 @@ indicators:
     name: Private credit & BDC stress (Not Shanghao)
     min_hits: 1
     keywords: ["私人信贷", "私募信贷", "私募基金", "不透明", "赎回", "\\bBDC\\b", "\\bBIZD\\b", "\\bBlue Owl\\b", "\\bKKR\\b", "\\bApollo\\b", "\\bNDFI\\b"]
+  market_breadth:
+    topic: T30
+    name: Market breadth & concentration (Not Shanghao)
+    min_hits: 1
+    keywords: ["宽度", "涨跌比例", "涨跌的比例", "平等权重", "同等权重", "等权", "集中性风险", "\\bRSP\\b"]

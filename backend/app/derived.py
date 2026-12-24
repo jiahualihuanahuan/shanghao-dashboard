@@ -666,6 +666,18 @@ DERIVED = {
     "us_elec_cpi_yoy": ("US CPI: Electricity YoY % (FRED CUSR0000SEHF01)", "%", 2, 50,
                         "FRED / BLS (calculated)", ["fred_cpi_elec"],
                         lambda s: yoy_pct_monthly(s.get("fred_cpi_elec") or [])),
+    # Market breadth & concentration tab (T30, Shepherd Capital Markets, Not Shanghao, daily concept pick 2026-12-24).
+    # Rising RSP/SPY = the average S&P 500 member (equal weight) is gaining on the cap-weighted index, i.e. broader
+    # participation; falling = gains concentrated in the largest names. IWM/SPY adds the small-cap participation lens
+    # (the second creator's relative-strength template uses IWM / S&P 500 as an example pair).
+    "rsp_spy_ratio": ("S&P 500 equal weight vs cap weight (RSP / SPY)", "x", 5, 4,
+                      "Yahoo (calculated)", ["yh_rsp", "yh_spy"],
+                      lambda s: _spread(s.get("yh_rsp") or [], s.get("yh_spy") or [],
+                                        lambda a, b: a / b if b else float("nan"))),
+    "iwm_spy_ratio": ("Russell 2000 small caps vs S&P 500 (IWM / SPY)", "x", 5, 4,
+                      "Yahoo (calculated)", ["yh_iwm", "yh_spy"],
+                      lambda s: _spread(s.get("yh_iwm") or [], s.get("yh_spy") or [],
+                                        lambda a, b: a / b if b else float("nan"))),
 }
 
 

@@ -307,6 +307,11 @@ open_questions:
     status: open
     answer: "Open: US electricity CPI YoY shown alongside headline CPI YoY without an alert (null)."
 
+  Q72:
+    question: "S&P 500 market breadth & concentration — equal-weight vs cap-weight S&P 500 (RSP vs SPY, rebased) and the RSP/SPY and IWM/SPY ratios (new tab T30, second creator / Shepherd Capital Markets, Not Shanghao; US ETFs in USD, not Canadian; Yahoo daily, no API key): Shepherd reads market breadth as the share of stocks participating (advance/decline ratio, % of members above their 5/20/50-day averages) and compares the cap-weighted S&P 500 with its equal-weight version to show concentration ('the index has been held hostage by AI'). Free constituent-level breadth series (% above 50/200-day MA, advance/decline) were not available from a free machine-readable feed (Yahoo $S5FI/$S5TH not found; Stooq behind a browser check), so RSP/SPY is used as a free daily proxy. Latest close 2026-12-23: RSP/SPY 0.29418 (+4.8% over 1 year); IWM/SPY 0.36323 (-0.8% over 1 year). Should an alert be set on a fall in RSP/SPY while SPY rises (narrowing breadth), and at what level? Shepherd gives descriptive readings only, no numeric cut-off."
+    status: open
+    answer: "Open: RSP, SPY & IWM rebased and RSP/SPY & IWM/SPY ratios shown without alerts (null)."
+
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -5007,6 +5012,87 @@ cards:
       en: Official monthly seasonally adjusted US retail electricity CPI series used to monitor consumer power-cost inflation.
     open_questions:
     - Q71
+
+  breadth_eq_vs_cap:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-24
+    attribution: "Not Shanghao: market breadth and index concentration come from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). US-listed ETFs in USD, not Canadian."
+    measures: "Invesco S&P 500 Equal Weight ETF (RSP), SPDR S&P 500 ETF (SPY, cap-weighted) and iShares Russell 2000 ETF (IWM, US small caps), daily closes from Yahoo Finance (no API key), each rebased to 100 at the start of the chart window. US ETFs, USD."
+    how_to_read: "Second creator (Not Shanghao): the S&P 500 is market-cap weighted, so the top 10 members are close to 40% of the index; comparing it with the equal-weight S&P 500 shows whether the average member keeps up. When RSP lags SPY, gains are concentrated in the largest names (his 'concentration risk': 'the index has been held hostage by AI'); when RSP holds up or leads while mega caps lag, participation is broader. He used RSP's year-to-date gain (+5.59% in Feb 2026) to argue the market was not in a crash. IWM adds the small-cap lens. Latest close 2026-12-23, one-year rebased: RSP 111.5, SPY 106.4, IWM 105.6 (year to date: RSP +12.79%, SPY +7.70%, IWM +8.37%). Data note: constituent-level breadth (share of S&P 500 members above their 50/200-day averages, advance/decline counts), which he reads directly, has no reliable free daily machine-readable feed (Yahoo $S5FI/$S5TH returned 'Not Found'; Stooq is behind a browser check), so equal weight vs cap weight is used as the free daily proxy. Industry best practice (Invesco RSP overview; StockCharts ChartSchool 'Percent Above Moving Average') treats equal weight vs cap weight and breadth divergences as measures of participation behind an index move. US data, not Canadian."
+    his_view: "Shepherd market-breadth / concentration framework; not Shanghao."
+    thresholds:
+    - name: "100 reference line (start of window; NOT an alert)"
+      value: 100
+      unit: '100=start'
+      not_his: true
+      as_of: '2026-12-24'
+      note: "Rebased start-of-window reference only. Alert TBD (Q72)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '100=start'
+    citations:
+    - external: true
+      other_creator: true
+      file: "标普500不涨不跌，为什么你的股票跌惨了？九月美股复盘.srt"
+      at: 00:03:23
+      zh: 它对比的是标普500的这个指数 到标普500平等权重的这个指数 也就是说不再给大市值的权重更多的位置了
+      en: "His chart compares the S&P 500 index with the equal-weight S&P 500, where large caps no longer get more weight."
+    - external: true
+      other_creator: true
+      file: "标普500不涨不跌，为什么你的股票跌惨了？九月美股复盘.srt"
+      at: 00:04:58
+      zh: 这个就是我讲的集中性风险 这个集中性风险就叫做 现在的指数已经被AI绑架了
+      en: "This is the concentration risk I talk about: the index has now been held hostage by AI."
+    - external: true
+      other_creator: true
+      file: "好慌啊！美股暴跌就结束了？别急，还差一点点！.srt"
+      at: 00:11:52
+      zh: 尤其是你看RSP这边 RSP就是这个标普白 同等权重的ETF……从年初到现在居然涨了5.59%
+      en: "Look at RSP, the equal-weight S&P 500 ETF: it was up 5.59% year to date, which would not happen in a crash; tech was under pressure but other stocks were doing fine."
+    - external: true
+      file: 'Invesco, Invesco S&P 500 Equal Weight ETF (RSP) overview'
+      url: https://www.invesco.com/us/financial-products/etfs/product-detail?audienceType=Investor&ticker=RSP
+      en: "RSP tracks the S&P 500 Equal Weight Index, weights constituents equally, rebalances quarterly, and reduces the concentration risk of the market-cap-weighted S&P 500."
+    open_questions:
+    - Q72
+  breadth_rsp_spy_ratio:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-24
+    attribution: "Not Shanghao: the breadth-proxy ratios build on the second creator's (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv) breadth and relative-strength framework. US-listed ETFs in USD, not Canadian."
+    measures: "RSP / SPY (S&P 500 equal weight divided by cap weight) and IWM / SPY (Russell 2000 small caps divided by the S&P 500), derived from Yahoo Finance daily closes. US ETFs, USD."
+    how_to_read: "Second creator (Not Shanghao): breadth divergences matter when price and participation disagree — e.g. on 2026-03-30 the S&P 500 advance/decline ratio rose from 0.27 to 1.2 over three sessions while the index kept falling, and on 2025-08-11 only ~46% of S&P 500 members were above their 5- and 20-day averages near record highs ('cracks' in the rally). A rising RSP/SPY means the average member is gaining on the cap-weighted index (broadening); a falling RSP/SPY while SPY rises means fewer, larger stocks carry the index (narrowing). His relative-strength template also uses IWM / S&P 500 as an example pair. Latest 2026-12-23: RSP/SPY 0.29418 (+4.8% over one year, +7.3% over 60 trading days; two-year range 0.27097 on 2026-10-07 to 0.31108 on 2025-04-04); IWM/SPY 0.36323 (-0.8% over one year). Data note: constituent-level breadth (% of members above their 50/200-day MA, advance/decline) has no reliable free daily feed, so RSP/SPY and IWM/SPY serve as the free daily proxy. Industry practice (StockCharts ChartSchool) reads breadth divergences from price as early warnings, and practitioners track the RSP/SPY ratio as an equal-weight vs cap-weight leadership gauge. US data, not Canadian."
+    his_view: "Shepherd market-breadth / relative-strength framework; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: x
+    citations:
+    - external: true
+      other_creator: true
+      file: "标普500涨跌比例提高的同时价格走低？宽度与价格的分歧.srt"
+      at: 00:01:28
+      zh: 我们其实是看到了一个价格的方向 跟这个涨跌比例的方向 出现了一个分歧
+      en: "We are seeing the direction of price diverge from the direction of the advance/decline ratio."
+    - external: true
+      other_creator: true
+      file: "美股大盘价格与宽度产生分歧 裂痕逐渐浮现 TSLA与AAPL转强信号.srt"
+      at: 00:07:45
+      zh: 在市场宽度这个角度 你去看 能看到一些现在涨幅的裂痕
+      en: "From the market-breadth angle you can see some cracks in the current rally."
+    - external: true
+      other_creator: true
+      file: "相对强度模版的制作与理解.srt"
+      at: 00:02:26
+      zh: 我比如说我不想看这个NASDAQ100除以标普500的 我想换成这个罗素2000IWM除以标普500
+      en: "His relative-strength template can swap Nasdaq-100 / S&P 500 for Russell 2000 (IWM) / S&P 500."
+    - external: true
+      file: "StockCharts ChartSchool, Percent Above Moving Average"
+      url: https://chartschool.stockcharts.com/table-of-contents/market-indicators/percent-above-moving-average
+      en: "Breadth measures participation; bearish divergences (index higher high, breadth lower high) can foreshadow a reversal."
+    open_questions:
+    - Q72
 
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)

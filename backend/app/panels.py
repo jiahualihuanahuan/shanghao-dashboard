@@ -429,6 +429,18 @@ PANELS = [
           ["fred_bank_ndfi_loans"], "$bn", indicator="private_credit", days=3650,
           note="Shepherd Capital Markets (Not Shanghao; US Federal Reserve H.8 data, not Canadian). Tracks big-bank indirect exposure to nonbank lenders (private credit funds/BDCs plus mortgage, finance & securitization vehicles — broader than private credit alone). Latest Nov 2026: $2,138.6bn (updated 2026-12-18). No alert (Q67)."),
     ]),
+    dict(id="market_breadth",
+         title="Market breadth & concentration: equal weight vs cap weight (Not Shanghao) / 市场宽度与集中度：等权对比市值加权（非Shanghao，美国数据）",
+         topic="T30", charts=[
+        C("breadth_eq_vs_cap",
+          "Equal-weight S&P 500 (RSP) vs cap-weight S&P 500 (SPY) & small caps (IWM), rebased = 100 / 等权标普500（RSP）对比市值加权标普500（SPY）与小盘股（IWM），基期=100",
+          ["yh_rsp", "yh_spy", "yh_iwm"], "100=start", transform="rebase", indicator="market_breadth", days=730,
+          note="Shepherd Capital Markets (Not Shanghao; US ETFs, USD). He compares SPY with the equal-weight S&P 500 to show whether the average stock keeps up with the cap-weighted index. Latest close 2026-12-23, 1-year rebased: RSP 111.5, SPY 106.4, IWM 105.6. 100 is the start-of-window reference, not an alert (Q72)."),
+        C("breadth_rsp_spy_ratio",
+          "Breadth proxy: equal weight / cap weight (RSP / SPY) & small caps / S&P 500 (IWM / SPY) / 宽度代理：等权÷市值加权（RSP÷SPY）与小盘÷标普500（IWM÷SPY）",
+          ["rsp_spy_ratio", "iwm_spy_ratio"], "x", indicator="market_breadth", days=730,
+          note="Shepherd Capital Markets (Not Shanghao; US ETFs, USD). Rising RSP/SPY = broader participation by the average S&P 500 member; falling = gains concentrated in mega caps ('the index is held hostage by AI'). Latest 2026-12-23: RSP/SPY 0.29418 (+4.8% over 1 year, +7.3% over 60 trading days from the 2026-10-07 low area), IWM/SPY 0.36323 (-0.8% over 1 year). No alert (Q72)."),
+    ]),
     dict(id="macro", title="Tariffs, energy, Japan & crypto", topic="T7", charts=[
         C("brent", "Brent", ["brent"], "USD/bbl", indicator="energy"),
         C("crack", "ULSD-Brent crack", ["diesel_crack"], "USD/bbl", indicator="energy",

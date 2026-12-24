@@ -96,6 +96,9 @@ SYMBOLS = {
     "yh_be": ("BE", "Bloom Energy Corp (BE, behind-the-meter fuel cells, USD)", "USD", 2),
     "yh_grid": ("GRID", "First Trust NASDAQ Clean Edge Smart Grid Infrastructure ETF (GRID, USD)", "USD", 2),
     "yh_xlu": ("XLU", "Utilities Select Sector SPDR Fund (XLU, USD)", "USD", 2),
+    # Market breadth & concentration tab (T30, Shepherd Capital Markets, Not Shanghao; US listings, USD).
+    "yh_rsp": ("RSP", "Invesco S&P 500 Equal Weight ETF (RSP, USD)", "USD", 2),
+    "yh_iwm": ("IWM", "iShares Russell 2000 ETF (IWM, US small caps, USD)", "USD", 2),
 }
 # Daily trading VOLUME (M7, Shepherd, Not Shanghao). Stored as separate series yv_<name>.
 # Volume is NOT turnover: turnover = volume / float shares, and free Yahoo history has no float.
