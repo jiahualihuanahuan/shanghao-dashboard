@@ -42,6 +42,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 31 | Private credit & BDC stress: listed BDCs, alt managers & bank NDFI lending (second creator, not Shanghao; US data) / 私人信贷与BDC压力：上市BDC、另类资管股与银行NDFI贷款（非Shanghao；美国数据） | [core-private-credit](docs/core-private-credit.md) |
 | 32 | AI power & grid bottleneck: turbines, off-grid power & US electricity CPI (Shanghao, T6) / AI电力与电网瓶颈：燃气轮机、离网供电与美国电价CPI（Shanghao，T6） | [core-ai-power-bottleneck](docs/core-ai-power-bottleneck.md) |
 | 33 | Market breadth & concentration: equal-weight vs cap-weight S&P 500 (second creator, not Shanghao; US data) / 市场宽度与集中度：等权对比市值加权标普500（非Shanghao；美国数据） | [core-market-breadth](docs/core-market-breadth.md) |
+| 34 | Yen carry trade: US-Japan rate gap, USD/JPY & Japan's Treasury holdings (ClearValue, not Shanghao; US & Japan data) / 日元套息交易：美日利差、美元兑日元与日本持有美债（ClearValue，非Shanghao；美国与日本数据） | [core-yen-carry-trade](docs/core-yen-carry-trade.md) |
 
 ## His thresholds at a glance / 阈值速览
 

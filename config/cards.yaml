@@ -312,6 +312,16 @@ open_questions:
     status: open
     answer: "Open: RSP, SPY & IWM rebased and RSP/SPY & IWM/SPY ratios shown without alerts (null)."
 
+  Q73:
+    question: "Yen carry trade — US minus Japan yield gap (10Y and 2Y), USD/JPY and Nikkei (new tab T31, ClearValue, Not Shanghao; US & Japan data, not Canadian; Yahoo, US Treasury and Japan MOF daily, no API key): ClearValue explains the carry trade as borrowing yen at about 1% and buying US Treasuries yielding 3.75% to 5%+, and says it 'may shrink in activity as the spread narrows'. Latest 2026-12-24: US-Japan 10Y gap 2.25 pp (5.03% - 2.77%), 2Y gap 2.96 pp (4.85% - 1.89%); USD/JPY 161.81. Daily changes in the 10Y gap and USD/JPY were almost uncorrelated over the last 250 common trading days (about 0.01). Should an alert fire when the gap narrows by a set amount, or when USD/JPY falls sharply (unwind), and at what levels? ClearValue gives no numeric cut-off."
+    status: open
+    answer: "Open: US-Japan 10Y/2Y yield gaps and USD/JPY shown without alerts (null)."
+
+  Q74:
+    question: "Japan's holdings of US Treasury securities (TIC Table 5, monthly; new tab T31, ClearValue, Not Shanghao): ClearValue says Japan holds about $1.1 trillion of US Treasuries and could sell them for dollars to defend the yen, which would push US yields up. Latest Oct 2026: $1,094.0bn (Sep 2026 $1,063.1bn; Apr 2026 $1,209.9bn). Holdings also change with bond prices, and TIC counts by custodian country, so a decline is not proof of selling. Should an alert be set on a monthly or multi-month fall in Japan's holdings, and at what size? No sourced cut-off."
+    status: open
+    answer: "Open: Japan's TIC Treasury holdings shown without an alert (null)."
+
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -5093,6 +5103,114 @@ cards:
       en: "Breadth measures participation; bearish divergences (index higher high, breadth lower high) can foreshadow a reversal."
     open_questions:
     - Q72
+
+  yen_carry_rate_gap:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-25
+    attribution: "ClearValue · Not Shanghao: the yen carry trade and its spillover to US Treasuries come from the ClearValue channel (English personal-finance and investing videos, Drive folder 1kRiiKkMOJ0IyFMioDQDEYL3IaB8xqfc4), video 'Japan's Yen Crisis is Becoming America's Problem'. US and Japan data, not Canadian."
+    measures: "US 10Y yield (Yahoo ^TNX, US Treasury par yield fallback) minus Japan 10Y JGB yield (Japan MOF daily CSV), and US 2Y (US Treasury) minus Japan 2Y (MOF), in percentage points. For each MOF date the latest US yield on or before it is used. Free, no API key."
+    how_to_read: "ClearValue (Not Shanghao): the yen carry trade is borrowing yen cheaply (about 1%), selling the yen for dollars and buying higher-yielding US Treasuries (3.75% to 5%+) or stocks, keeping the difference. The US-Japan yield gap is that difference: a wide gap keeps the trade attractive and leans toward a weaker yen; he says the trade 'may shrink in activity as the spread narrows' but will not go away while Japan cannot raise rates close to US levels. Industry practice (BIS: a carry trade is 'a leveraged cross-currency position designed to take advantage of interest rate differentials and low volatility'; LSEG, Dec 2026: rate differentials remain the dominant driver of USD/JPY) tracks the short-end policy or 1-2Y gap plus volatility; the 2Y gap is the closer free proxy, the 10Y gap adds the bond-market leg. Caveat: the gap alone does not time an unwind, and daily changes in the 10Y gap and USD/JPY were almost uncorrelated over the last 250 common trading days (about 0.01). Latest 2026-12-24: 10Y gap 2.25 pp (US 5.03% - Japan 2.77%), 2Y gap 2.96 pp (4.85% - 1.89%); 10Y gap ranged from 1.66 pp (2026-07-06) to 3.57 pp (2025-01-10) over two years. US & Japan data, not Canadian."
+    his_view: "ClearValue's yen carry trade explanation; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: pp
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Japan's Yen Crisis is Becoming America's Problem.srt (ClearValue)"
+      at: 00:01:09
+      en: "I would borrow as much money as I can from Japan and I'd stick that money into US treasuries and earn 3.75% up to, you know, a little bit more than 5% and I'd make the difference."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Japan's Yen Crisis is Becoming America's Problem.srt (ClearValue)"
+      at: 00:01:28
+      en: "This is called the yen carry trade."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Japan's Yen Crisis is Becoming America's Problem.srt (ClearValue)"
+      at: 00:12:45
+      en: "It may shrink in activity as the spread narrows, but it's not going to go away because Japan cannot raise their interest rate from 1% to 3.5%."
+    - external: true
+      file: "BIS, 'Sizing up carry trades in BIS statistics' (BIS Quarterly Review box, 16 Sep 2024)"
+      url: https://www.bis.org/publications/sizing-carry-trades-bis-statistics
+      en: "A carry trade is a leveraged cross-currency position designed to take advantage of interest rate differentials and low volatility."
+    - external: true
+      file: "LSEG, 'Why rate differentials remain dominant despite Japan's intervention' (2026-12-14)"
+      url: https://www.lseg.com/en/insights/data-analytics/why-rate-differentials-remain-dominant-despite-japans-intervention
+      en: "The intervention triggered a sharp correction in USD/JPY but left the underlying interest-rate differential largely unchanged."
+    open_questions:
+    - Q73
+
+  yen_carry_fx:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-25
+    attribution: "ClearValue · Not Shanghao: context chart for the yen carry trade tab (T31), from ClearValue's video 'Japan's Yen Crisis is Becoming America's Problem'. Not the Shanghao USD/JPY card on the Japan tab. USD/JPY and Japanese equities, not Canadian."
+    measures: "USD/JPY (Yahoo JPY=X, daily) and the Nikkei 225 (Yahoo ^N225), each rebased to 100 at the start of the chart window. A rising USD/JPY means a weaker yen."
+    how_to_read: "ClearValue (Not Shanghao): carry traders borrow yen, sell it and buy dollars, so years of carry trade weaken the yen; a weak yen makes Japan's imported energy, food and materials more expensive. When leveraged carry positions unwind, the yen can strengthen sharply. The Nikkei is shown as context because Japanese stocks and the yen often move with global risk appetite. Latest USD/JPY 161.81 (Yahoo, 2026-12-24); over the past year it ranged from 152.45 (2026-01-28) to 163.86 (2026-07-28). CFTC yen futures leveraged funds were net short 18,220 contracts on 2026-12-21 (existing COT series on the Japan tab)."
+    his_view: "ClearValue's yen carry trade explanation; not Shanghao."
+    thresholds:
+    - name: "100 reference line (start of window; NOT an alert)"
+      value: 100
+      unit: '100=start'
+      not_his: true
+      as_of: '2026-12-25'
+      note: "Rebased start-of-window reference only. Alert TBD (Q73)."
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '100=start'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Japan's Yen Crisis is Becoming America's Problem.srt (ClearValue)"
+      at: 00:01:52
+      en: "You have to sell that yen, you know, when you get the loan in yen, you sell that yen [and convert it to US dollars]."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Japan's Yen Crisis is Becoming America's Problem.srt (ClearValue)"
+      at: 00:02:18
+      en: "So this yen carry trade has been going on for years. [Institutions borrow in Japan,] they're selling the yen [and buying dollars]."
+    open_questions:
+    - Q73
+
+  yen_carry_japan_ust:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-25
+    attribution: "ClearValue · Not Shanghao: the Japan-sells-Treasuries spillover comes from ClearValue's video 'Japan's Yen Crisis is Becoming America's Problem'. US Treasury TIC data, not Canadian."
+    measures: "Japan's holdings of US Treasury securities, US Treasury TIC 'Major Foreign Holders of Treasury Securities' (Table 5, slt_table5.txt), monthly, billions of dollars, no API key. The older mfh.txt file stopped at Jan 2023 and is not used."
+    how_to_read: "ClearValue (Not Shanghao): Japan holds about $1.1 trillion of US Treasuries and could sell them for dollars to buy imports or yen; a fire sale would push US Treasury prices down and US yields up, which is why he says the US offered dollars through the Fed's FIMA repo facility (foreign officials borrow dollars against Treasuries instead of selling them). Watch for sustained declines, but holdings also change with bond prices, and TIC attributes holdings to the custodian country, so a fall is not proof of Japanese selling. Latest Oct 2026: $1,094.0bn, up from $1,063.1bn in Sep 2026 but down from $1,209.9bn in Apr 2026."
+    his_view: "ClearValue's yen crisis / US Treasury spillover view; not Shanghao."
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off)
+      value: null
+      unit: '$bn'
+    citations:
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Japan's Yen Crisis is Becoming America's Problem.srt (ClearValue)"
+      at: 00:07:23
+      en: "And you know what Japan can do? They can sell their US treasuries for dollars."
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: "Japan's Yen Crisis is Becoming America's Problem.srt (ClearValue)"
+      at: 00:08:22
+      en: "in like a fire sale type of situation, then the price of US treasuries is going to go down ... And then interest rates in America will shoot up."
+    - external: true
+      file: "US Treasury TIC, Major Foreign Holders of Treasury Securities (Table 5)"
+      url: https://ticdata.treasury.gov/resource-center/data-chart-center/tic/Documents/slt_table5.txt
+      en: "Japan: $1,094.0bn at end of Oct 2026."
+    open_questions:
+    - Q74
 
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)

@@ -33,6 +33,7 @@ topics:
   T28: US labor slack & Fed rate-path pricing (ClearValue, Not Shanghao)
   T29: Private credit & BDC stress (Not Shanghao)
   T30: Market breadth & concentration (Not Shanghao)
+  T31: Yen carry trade & Japan's Treasury holdings (ClearValue, Not Shanghao)
 
 indicators:
   rates_10y:
@@ -235,3 +236,8 @@ indicators:
     name: Market breadth & concentration (Not Shanghao)
     min_hits: 1
     keywords: ["宽度", "涨跌比例", "涨跌的比例", "平等权重", "同等权重", "等权", "集中性风险", "\\bRSP\\b"]
+  yen_carry:
+    topic: T31
+    name: Yen carry trade & Japan's Treasury holdings (ClearValue, Not Shanghao)
+    min_hits: 1
+    keywords: ["套息", "套利交易", "carrytrade", "carry trade", "日本央行", "日债", "\\bFIMA\\b", "\\bJGB\\b"]

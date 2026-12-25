@@ -678,6 +678,19 @@ DERIVED = {
                       "Yahoo (calculated)", ["yh_iwm", "yh_spy"],
                       lambda s: _spread(s.get("yh_iwm") or [], s.get("yh_spy") or [],
                                         lambda a, b: a / b if b else float("nan"))),
+    # Yen carry trade tab (T31, ClearValue, NOT Shanghao, daily concept pick 2026-12-25).
+    # The carry = the interest-rate gap between the target currency (USD) and the funding currency (JPY).
+    # A wide gap pays carry traders to borrow yen, sell it and buy US assets (yen weakens); a narrowing gap
+    # shrinks that incentive and, with a rising yen, can force an unwind (BIS). Japan MOF dates are Tokyo
+    # business days; for each MOF date the latest US yield on or before it is used (ffill_align).
+    "us_jp_10y_spread": ("US 10Y minus Japan 10Y yield (carry incentive, long end)", "pp", 2, 5,
+                         "Yahoo ^TNX / US Treasury & Japan MOF (calculated)", ["us10y", "mof_jgb10y"],
+                         lambda s: _spread(s.get("mof_jgb10y") or [], s.get("us10y") or [],
+                                           lambda jp, us: us - jp)),
+    "us_jp_2y_spread": ("US 2Y minus Japan 2Y yield (carry incentive, policy-sensitive short end)", "pp", 2, 5,
+                        "US Treasury & Japan MOF (calculated)", ["ust_2y", "mof_jgb2y"],
+                        lambda s: _spread(s.get("mof_jgb2y") or [], s.get("ust_2y") or [],
+                                          lambda jp, us: us - jp)),
 }
 
 

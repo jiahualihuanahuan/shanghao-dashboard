@@ -1,5 +1,5 @@
 """Per-source adapters. Every adapter is stdlib-only and takes an injectable `get(url)->bytes`."""
-from . import cboe, cftc, eia, fred, fx_crypto, nyfed, treasury, yahoo
+from . import cboe, cftc, eia, fred, fx_crypto, mof_jgb, nyfed, tic, treasury, yahoo
 
 # group -> (fetch callable, default interval minutes, series list, needs_key_env)
 GROUPS = {
@@ -20,6 +20,11 @@ GROUPS = {
                       key=None, label="CoinGecko"),
     "eia": dict(fetch=eia.fetch, interval=360, series=eia.SERIES, key=None, label="US EIA Petroleum (weekly)"),
     "fred": dict(fetch=fred.fetch, interval=180, series=fred.SERIES, key="FRED_API_KEY", label="FRED"),
+    # Yen carry trade tab (T31, ClearValue, NOT Shanghao; daily concept pick 2026-12-25). Both free, no key.
+    "mof_jgb": dict(fetch=mof_jgb.fetch, interval=360, series=mof_jgb.SERIES, key=None,
+                    label="Japan MOF JGB yields (daily CSV)"),
+    "tic": dict(fetch=tic.fetch, interval=720, series=tic.SERIES, key=None,
+                label="US Treasury TIC major foreign holders (monthly)"),
 }
 
 
