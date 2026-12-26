@@ -691,6 +691,20 @@ DERIVED = {
                         "US Treasury & Japan MOF (calculated)", ["ust_2y", "mof_jgb2y"],
                         lambda s: _spread(s.get("mof_jgb2y") or [], s.get("ust_2y") or [],
                                           lambda jp, us: us - jp)),
+    # China deflation, PMI & money-supply pulse tab (T32, Shanghao Jin, daily concept pick 2026-12-26).
+    # CPI minus PPI YoY: consumer vs producer price inflation. PPI well above CPI = upstream/cost-driven price gains
+    # that are not (yet) reaching consumers; PPI below CPI with both low = weak downstream demand.
+    "cn_cpi_ppi_gap": ("China CPI YoY minus PPI YoY", "pp", 1, 80,
+                       "Eastmoney / NBS (calculated)", ["em_cn_cpi_yoy", "em_cn_ppi_yoy"],
+                       lambda s: _spread(s.get("em_cn_cpi_yoy") or [], s.get("em_cn_ppi_yoy") or [],
+                                         lambda cpi, ppi: cpi - ppi)),
+    # M1 minus M2 YoY (the "M1-M2 scissors"): Shanghao's test of whether policy money moves "from M2 to M1"
+    # (2024-11-12). M1 is money ready to spend; a less negative / rising gap means deposits are being activated.
+    # Sign convention here: M1 YoY - M2 YoY (some Chinese commentary uses M2 - M1, the opposite sign).
+    "cn_m1_m2_scissors": ("China M1 YoY minus M2 YoY (M1-M2 scissors)", "pp", 1, 80,
+                          "Eastmoney / PBOC (calculated)", ["em_cn_m1_yoy", "em_cn_m2_yoy"],
+                          lambda s: _spread(s.get("em_cn_m1_yoy") or [], s.get("em_cn_m2_yoy") or [],
+                                            lambda m1, m2: m1 - m2)),
 }
 
 

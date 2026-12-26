@@ -34,6 +34,7 @@ topics:
   T29: Private credit & BDC stress (Not Shanghao)
   T30: Market breadth & concentration (Not Shanghao)
   T31: Yen carry trade & Japan's Treasury holdings (ClearValue, Not Shanghao)
+  T32: China deflation, PMI & money-supply pulse
 
 indicators:
   rates_10y:
@@ -241,3 +242,8 @@ indicators:
     name: Yen carry trade & Japan's Treasury holdings (ClearValue, Not Shanghao)
     min_hits: 1
     keywords: ["套息", "套利交易", "carrytrade", "carry trade", "日本央行", "日债", "\\bFIMA\\b", "\\bJGB\\b"]
+  cn_deflation:
+    topic: T32
+    name: China deflation, PMI & money-supply pulse
+    min_hits: 1
+    keywords: ["通缩", "中国的?CPI", "中国的?PMI", "社融", "\\bM1\\b", "\\bM2\\b", "\\bPMI\\b.*中国", "输出通缩"]

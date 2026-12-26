@@ -322,6 +322,15 @@ open_questions:
     status: open
     answer: "Open: Japan's TIC Treasury holdings shown without an alert (null)."
 
+  Q75:
+    question: "China CPI & PPI YoY and the CPI-PPI gap (new tab T32, Shanghao, daily pick 2026-12-26; NBS via Eastmoney, no API key): Shanghao says China's deflation is severe and exported to the US, but gives no numeric line. Latest Nov 2026: CPI +0.6% YoY, PPI +5.3% YoY, gap -4.7 pp, so headline prices no longer show outright deflation. 0% YoY is shown only as the standard falling/rising boundary. Should an alert fire when CPI YoY falls below 0%, or when the CPI-PPI gap widens by a set amount? Alert TBD."
+    status: open
+    answer: "Open: China CPI YoY, PPI YoY and CPI-PPI gap shown without alerts (null)."
+  Q76:
+    question: "China NBS PMI and M1/M2 money pulse (new tab T32, Shanghao, daily pick 2026-12-26; NBS/PBOC via Eastmoney, no API key): latest Nov 2026 manufacturing PMI 49.4 and non-manufacturing 49.7 (both below the official 50 line); M2 +7.1% YoY, M1 +4.2% YoY, M1-M2 scissors -2.9 pp. Shanghao says policy works only if money moves from M2 to M1, but gives no numeric threshold. Should an alert fire when PMI stays below 50 for several months, or on a scissors level or change? Alert TBD."
+    status: open
+    answer: "Open: China PMI and M1/M2 shown without alerts (null)."
+
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -5211,6 +5220,140 @@ cards:
       en: "Japan: $1,094.0bn at end of Oct 2026."
     open_questions:
     - Q74
+
+  cn_cpi_ppi_yoy:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-26
+    attribution: "Shanghao's view: China is in 'severe deflation' and exports deflation to the US, which holds down US inflation (2025-12-30 year-end outlook, 2026-09-01, 2026-09-29)."
+    measures: "China CPI (national) YoY % and PPI (industrial producer prices) YoY %, monthly, from NBS via Eastmoney's public data centre JSON (no API key), plus the derived gap CPI YoY minus PPI YoY (pp). The FRED mirrors of China CPI (CHNCPIALLMINMEI, CPALTT01CNM659N) stopped in 2025 and are not used. Latest Nov 2026: CPI +0.6%, PPI +5.3%, gap -4.7 pp."
+    how_to_read: "Deflation means a sustained fall in the general price level; 0% YoY is the line between rising and falling prices. Compare CPI (consumer prices) with PPI (factory-gate prices): PPI leads when costs change upstream, and a PPI far above CPI means upstream price gains are not reaching consumers. Industry practice looks beyond headline CPI: CEIBS (Oct 2026) notes that after three years of decline (2023-2025) the GDP deflator returned to about +0.9% in the first three quarters of 2026 and PPI turned positive in March 2026 after 41 months of YoY declines, but that the rebound was driven largely by international commodity and electronics prices rather than broad domestic demand; the IIF (June 2026) calls it a 'two-speed' reflation. Latest Nov 2026: CPI +0.6% YoY (Oct +0.7%), PPI +5.3% (Oct +5.7%). So the latest headline readings no longer show outright deflation, even though Shanghao still calls China's deflation severe. Caveat: Eastmoney republishes NBS data and the endpoint is undocumented."
+    his_view: "In his 2025-12-30 year-end outlook (file named 市场概述2026年12月30日) he says China will keep deflating, that its deflation is still fairly severe, that property has not bottomed and leverage is too high, and that China is printing money on a large scale but CPI still does not rise; the effect on the US is exported deflation. On 2026-09-29 he again calls China severely deflationary and an important force exporting deflation to the world and easing inflation; on 2026-09-01 he says China's severe deflation squeezes oil demand. On 2025-12-16 he lists the causes: demographics, overcapacity, and huge debt with the property bust. He gives no numeric deflation threshold."
+    direction: "Falling CPI/PPI toward or below 0% = deflation deepening (his view); CPI and PPI rising together = reflation. PPI far above CPI = upstream-driven, not broad demand."
+    thresholds:
+    - name: "0% YoY: prices falling vs rising (standard definition boundary, NOT his; not an alert)"
+      value: 0
+      op: '<'
+      unit: '%'
+      as_of: '2026-12-26'
+      not_his: true
+    - name: "Alert level TBD (no numeric deflation threshold from Shanghao)"
+      value: null
+      unit: '%'
+    citations:
+    - date: '2025-12-30'
+      file: 市场概述2026年12月30日
+      at: 00:11:27
+      zh: 中国是不是继续通缩 中国会继续通缩的 中国通缩的情况还是比较严重
+      en: "Will China keep deflating? China will keep deflating; China's deflation is still fairly severe. (Filename says 2026-12-30; the episode is the 2025-12-30 year-end outlook.)"
+    - date: '2025-12-30'
+      file: 市场概述2026年12月30日
+      at: 00:11:49
+      zh: 你看中国现在大规模在印钱 但是CPI还是上不去
+      en: "Look, China is printing money on a large scale now, but CPI still does not rise."
+    - date: '2025-12-30'
+      file: 市场概述2026年12月30日
+      at: 00:12:13
+      zh: 对美国的影响就是通缩 它输出的通缩
+      en: "The effect on the US is deflation; it exports deflation."
+    - date: '2026-09-29'
+      file: 市场概述2026年9月29日
+      at: 00:05:08
+      zh: 中国是严重的通缩
+      en: "China is in severe deflation."
+    - date: '2026-09-29'
+      file: 市场概述2026年9月29日
+      at: 00:06:13
+      zh: 中国是向世界输出通缩的就是缓和通胀的一个重要的重要的那个力量
+      en: "China exports deflation to the world, an important force that eases inflation."
+    - date: '2026-09-01'
+      file: 市场概述2026年9月1日
+      at: 00:14:31
+      zh: 因为中国严重的通缩 所以中国经济体本身就在挤压
+      en: "Because of China's severe deflation, the Chinese economy itself is squeezing (oil demand)."
+    - external: true
+      file: 'CEIBS, "Has China escaped deflation? Looking beyond the headline numbers" (2026-10-28)'
+      url: https://www.ceibs.edu/new-papers-columns/30181
+      en: "After three consecutive years of decline from 2023 to 2025, the GDP deflator has finally returned to positive territory ... driven largely by rising international commodity and electronic product prices, rather than a broad-based recovery in domestic end-user demand."
+    - external: true
+      file: 'NBS, 2026年11月份居民消费价格同比上涨0.6% (2026-12-09)'
+      url: https://www.stats.gov.cn/sj/zxfb/202612/t20261209_1966050.html
+      en: "In November 2026 China's CPI rose 0.6% year on year."
+    open_questions:
+    - Q75
+
+  cn_pmi:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-26
+    attribution: "Shanghao's view: China PMI is one of the activity signals he cites alongside property when discussing China's cycle (2025-04-03); shown as the activity side of his China deflation theme."
+    measures: "China official NBS manufacturing PMI and non-manufacturing PMI, monthly index, via Eastmoney's public data centre JSON (no API key). Latest Nov 2026: manufacturing 49.4, non-manufacturing 49.7."
+    how_to_read: "NBS: a PMI reading above 50 indicates expansion compared with the previous month, below 50 a contraction. PMI is a month-on-month diffusion index of activity, not a price index, so it complements CPI/PPI: weak activity with low prices points to weak demand. Latest Nov 2026: manufacturing 49.4 (Oct 49.3), non-manufacturing 49.7 (Oct 49.7), both just below 50."
+    his_view: "In the episode filed as 2025年4月3日 (videos.csv dates it 2025-03-04) he noted that many people watch the US ISM manufacturing PMI, while China's PMI had moved above 50 and China property transactions were recovering, which fed the 'East rises, West falls' debate among Hong Kong hedge funds; he added that PMI does not matter much for the US economy. He gives no PMI threshold of his own."
+    direction: "PMI below 50 = activity contracting month on month; above 50 = expanding."
+    thresholds:
+    - name: "50.0: NBS expansion/contraction line (official definition, NOT his; not an alert)"
+      value: 50
+      op: '<'
+      unit: idx
+      as_of: '2026-07-01'
+      not_his: true
+    - name: "Alert level TBD (no numeric PMI threshold from Shanghao)"
+      value: null
+      unit: idx
+    citations:
+    - date: '2025-03-04'
+      file: 2025年4月3日
+      at: 00:06:15
+      zh: 那么就说中国的PMI跑过50以上了 包括我们看到中国的房地产在反弹
+      en: "China's PMI has moved above 50, and we see China's property market rebounding."
+    - date: '2025-03-04'
+      file: 2025年4月3日
+      at: 00:06:45
+      zh: 那么那个PMI在上升 那么美国的PMI大下降 那么是不是东升西降
+      en: "PMI is rising while US PMI falls sharply - is it 'the East rises, the West falls'?"
+    - external: true
+      file: "NBS, Purchasing Managers' Index for June 2026 (English release)"
+      url: https://www.stats.gov.cn/english/PressRelease/202607/t20260701_1964047.html
+      en: "A PMI reading above 50% indicates an expansion in the overall economy compared to the previous month, while a reading below 50% reflects a contraction."
+    open_questions:
+    - Q76
+
+  cn_money_pulse:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-26
+    attribution: "Shanghao's view: whether China's policy works depends on whether money moves 'from M2 to M1' (2024-11-12); large-scale money printing has not lifted CPI (2025-12-30)."
+    measures: "China M1 YoY % and M2 YoY %, monthly, from PBOC via Eastmoney's public data centre JSON (no API key), plus the derived M1-M2 scissors = M1 YoY minus M2 YoY (pp). Latest Nov 2026: M2 +7.1%, M1 +4.2%, scissors -2.9 pp."
+    how_to_read: "M1 is money ready to spend (cash plus demand deposits); M2 adds savings and time deposits. When M1 grows more slowly than M2, money is sitting in deposits rather than being spent, which fits weak demand and low inflation. The scissors is shown here as M1 YoY minus M2 YoY, so a rise (less negative) means money is being activated; some Chinese commentary defines it as M2 minus M1, the opposite sign. Caveat: PBOC revised the M1 definition from January 2025 (adding personal demand deposits and customer reserves of non-bank payment institutions), with comparable back-history. Latest Nov 2026: M1 +4.2% YoY, M2 +7.1%, scissors -2.9 pp (Oct -2.7 pp; Dec 2024 -8.7 pp)."
+    his_view: "On 2024-11-12 he said the key to whether China's policy works is not the size of the number but whether money can move from M2 to M1; debt resolution stayed inside M2. On 2025-12-30 he said China is printing money on a large scale but CPI still does not rise. He gives no numeric threshold for M1, M2 or the scissors."
+    direction: "Scissors rising toward or above 0 = money moving into spendable M1 (activation); deeply negative = money parked in deposits."
+    thresholds:
+    - name: "Alert level TBD (no numeric M1/M2 or scissors threshold from Shanghao)"
+      value: null
+      unit: pp
+    citations:
+    - date: '2024-11-12'
+      file: 2024年11月12日
+      at: 00:29:42
+      zh: 本质上是看这个钱能不能从M2到M1去
+      en: "Essentially it depends on whether this money can move from M2 to M1."
+    - date: '2025-12-30'
+      file: 市场概述2026年12月30日
+      at: 00:11:49
+      zh: 你看中国现在大规模在印钱 但是CPI还是上不去
+      en: "China is printing money on a large scale now, but CPI still does not rise."
+    - date: '2025-12-16'
+      file: 市场概述2025年12月16日
+      at: 00:23:10
+      zh: 其实甚至我们看到去年九月份开始 让基础货币M0增加了这么多 快翻倍了 然后都没有对实际通缩造成很好的控制
+      en: "Even base money M0 rose so much, nearly doubling, without controlling the actual deflation well."
+    - external: true
+      file: 'PBOC, 2026年11月金融统计数据报告 (via China Banking Association repost, 2026-12)'
+      url: https://www.toutiao.com/article/7720194634550444559/
+      en: "End-Nov 2026: M2 +7.1% YoY, M1 +4.2% YoY. PBOC uses the revised M1 definition from January 2025 data."
+    open_questions:
+    - Q76
 
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)

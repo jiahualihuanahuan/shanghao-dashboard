@@ -1,5 +1,5 @@
 """Per-source adapters. Every adapter is stdlib-only and takes an injectable `get(url)->bytes`."""
-from . import cboe, cftc, eia, fred, fx_crypto, mof_jgb, nyfed, tic, treasury, yahoo
+from . import cboe, cftc, eastmoney_cn, eia, fred, fx_crypto, mof_jgb, nyfed, tic, treasury, yahoo
 
 # group -> (fetch callable, default interval minutes, series list, needs_key_env)
 GROUPS = {
@@ -25,6 +25,9 @@ GROUPS = {
                     label="Japan MOF JGB yields (daily CSV)"),
     "tic": dict(fetch=tic.fetch, interval=720, series=tic.SERIES, key=None,
                 label="US Treasury TIC major foreign holders (monthly)"),
+    # China deflation, PMI & money-supply pulse tab (T32, Shanghao Jin, daily concept pick 2026-12-26). Free, no key.
+    "eastmoney_cn": dict(fetch=eastmoney_cn.fetch, interval=720, series=eastmoney_cn.SERIES, key=None,
+                        label="Eastmoney data centre: China CPI, PPI, PMI (NBS) & M1/M2 (PBOC)"),
 }
 
 
