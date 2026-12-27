@@ -99,6 +99,10 @@ SYMBOLS = {
     # Market breadth & concentration tab (T30, Shepherd Capital Markets, Not Shanghao; US listings, USD).
     "yh_rsp": ("RSP", "Invesco S&P 500 Equal Weight ETF (RSP, USD)", "USD", 2),
     "yh_iwm": ("IWM", "iShares Russell 2000 ETF (IWM, US small caps, USD)", "USD", 2),
+    # Core-satellite portfolio tab (T33, Shepherd Capital Markets, Not Shanghao; US listings, USD).
+    # SPY and NVDA are already registered above.
+    "yh_tsla": ("TSLA", "Tesla, Inc. (TSLA, USD)", "USD", 2),
+    "yh_soxx": ("SOXX", "iShares Semiconductor ETF (SOXX, USD)", "USD", 2),
 }
 # Daily trading VOLUME (M7, Shepherd, Not Shanghao). Stored as separate series yv_<name>.
 # Volume is NOT turnover: turnover = volume / float shares, and free Yahoo history has no float.

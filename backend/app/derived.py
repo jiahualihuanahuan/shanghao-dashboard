@@ -4,6 +4,8 @@ Naming: base ids are source-prefixed (yh_, cboe_, ust_, fred_, ...). Clean ids (
 freshest of several sources or a calculation. Nothing here produces trade signals - these are indicators."""
 from __future__ import annotations
 
+from . import core_satellite
+
 Series = list  # [(date 'YYYY-MM-DD', float)] ascending
 
 
@@ -705,20 +707,63 @@ DERIVED = {
                           "Eastmoney / PBOC (calculated)", ["em_cn_m1_yoy", "em_cn_m2_yoy"],
                           lambda s: _spread(s.get("em_cn_m1_yoy") or [], s.get("em_cn_m2_yoy") or [],
                                             lambda m1, m2: m1 - m2)),
+    # Core-satellite portfolio tab (T33, Shepherd Capital Markets, Not Shanghao, daily concept pick 2026-12-27).
+    # Holdings and weights are read from config/indicators.yaml (core_satellite); dependencies are resolved
+    # dynamically below so editing that mapping also changes which base series are collected.
+    "cs_portfolio": ("Core-satellite portfolio, buy and hold (SPY 70%, NVDA/TSLA/SOXX 10% each) / 核心卫星组合，买入持有", "100=start", 2, 4, "Yahoo (calculated)", [],
+            lambda s, _k="cs_portfolio": core_satellite.output(s, _k)),
+    "cs_concentrated": ("Concentrated portfolio, equal-weight NVDA, TSLA, SOXX / 集中组合，NVDA、TSLA、SOXX等权", "100=start", 2, 4, "Yahoo (calculated)", [],
+            lambda s, _k="cs_concentrated": core_satellite.output(s, _k)),
+    "cs_core_only": ("Core only (SPY) / 仅核心（SPY）", "100=start", 2, 4, "Yahoo (calculated)", [],
+            lambda s, _k="cs_core_only": core_satellite.output(s, _k)),
+    "cs_weight_core": ("Core weight: SPY / 核心权重：SPY", "%", 2, 4, "Yahoo (calculated)", [],
+            lambda s, _k="cs_weight_core": core_satellite.output(s, _k)),
+    "cs_weight_sat1": ("Satellite weight: NVDA / 卫星权重：NVDA", "%", 2, 4, "Yahoo (calculated)", [],
+            lambda s, _k="cs_weight_sat1": core_satellite.output(s, _k)),
+    "cs_weight_sat2": ("Satellite weight: TSLA / 卫星权重：TSLA", "%", 2, 4, "Yahoo (calculated)", [],
+            lambda s, _k="cs_weight_sat2": core_satellite.output(s, _k)),
+    "cs_weight_sat3": ("Satellite weight: SOXX / 卫星权重：SOXX", "%", 2, 4, "Yahoo (calculated)", [],
+            lambda s, _k="cs_weight_sat3": core_satellite.output(s, _k)),
+    "cs_portfolio_dd": ("Core-satellite drawdown / 核心卫星组合回撤", "%", 2, 4, "Yahoo (calculated)", [],
+            lambda s, _k="cs_portfolio_dd": core_satellite.output(s, _k)),
+    "cs_concentrated_dd": ("Concentrated portfolio drawdown / 集中组合回撤", "%", 2, 4, "Yahoo (calculated)", [],
+            lambda s, _k="cs_concentrated_dd": core_satellite.output(s, _k)),
+    "cs_core_only_dd": ("Core-only drawdown / 仅核心回撤", "%", 2, 4, "Yahoo (calculated)", [],
+            lambda s, _k="cs_core_only_dd": core_satellite.output(s, _k)),
 }
 
 
 def deps_for(metric: str) -> list:
+    if metric in core_satellite.OUTPUTS:
+        return core_satellite.dependencies()
     if metric in DERIVED:
         return list(DERIVED[metric][5])
     return [metric]
 
 
-def compute_derived(base: dict, only=None) -> dict:
+def compute_derived(base: dict, only=None, config_dir=None) -> dict:
+    token = core_satellite.config_dir_override.set(config_dir) if config_dir is not None else None
+    try:
+        return _compute_derived(base, only)
+    finally:
+        if token is not None:
+            core_satellite.config_dir_override.reset(token)
+
+
+def _compute_derived(base: dict, only=None) -> dict:
     out = dict(base)
+    cs_deps = None
     for sid, (_l, _u, _d, _st, _src, deps, fn) in DERIVED.items():
         if only and sid not in only:
             continue
+        if sid in core_satellite.OUTPUTS:
+            if cs_deps is None:
+                cs_deps = core_satellite.dependencies()
+            deps = cs_deps
+            # If the configuration is broken, still let the entry point log the error when T33 inputs exist.
+            if not deps:
+                # dependencies() already logged the configuration error; leave T33 empty.
+                continue
         if any(base.get(d) for d in deps):
             try:
                 res = [(d, v) for d, v in fn(base) if v == v]  # drop NaN
@@ -729,7 +774,13 @@ def compute_derived(base: dict, only=None) -> dict:
     return out
 
 
-def derived_meta() -> dict:
-    return {sid: dict(id=sid, label=lab, unit=unit, decimals=dec, stale_days=st, source=src, group="derived",
-                      derived=True, deps=deps)
-            for sid, (lab, unit, dec, st, src, deps, _f) in DERIVED.items()}
+def derived_meta(config_dir=None) -> dict:
+    token = core_satellite.config_dir_override.set(config_dir) if config_dir is not None else None
+    try:
+        cs_deps = core_satellite.dependencies()
+        return {sid: dict(id=sid, label=lab, unit=unit, decimals=dec, stale_days=st, source=src, group="derived",
+                          derived=True, deps=list(cs_deps) if sid in core_satellite.OUTPUTS else deps)
+                for sid, (lab, unit, dec, st, src, deps, _f) in DERIVED.items()}
+    finally:
+        if token is not None:
+            core_satellite.config_dir_override.reset(token)

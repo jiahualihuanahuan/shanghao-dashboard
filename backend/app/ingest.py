@@ -63,7 +63,7 @@ def evaluate_alerts(db: DB, settings, config_dir: Path, now: datetime | None = N
     need = needed_base([r["metric"] for r in rules])
     base = db.all_series([n for n in need if not n.startswith("manual_")])
     base.update(man_series)
-    full = derived.compute_derived(base)
+    full = derived.compute_derived(base, config_dir=config_dir)
     results = alerts_core.evaluate(rules, full, meta, now, cfg)
     state = db.get_alert_state()
     fresh, suppressed = alerts_core.apply_cooldown(results, state, rules, cfg, now)

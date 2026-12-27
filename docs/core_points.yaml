@@ -308,3 +308,15 @@ points:
     logic_zh: "Shanghao多次称中国通缩严重，并认为中国向美国输出通缩，压低美国通胀。在2025-12-30年终展望（文件名为市场概述2026年12月30日）中，他说中国会继续通缩，房地产没有走到底、杠杆率太高，中国大规模印钱但CPI仍上不去。2026-09-29他再次称中国严重通缩，是向世界输出通缩的力量；2026-09-01他把这与挤压石油需求联系起来。对于政策，他认为关键在于钱能否从M2流向M1（2024-11-12）。行业通行做法不只看CPI：CEIBS（2026年10月）指出GDP平减指数在连续三年下降后，2026年前三季度回到约+0.9%，PPI在连续41个月同比下降后于2026年3月转正，但反弹主要来自大宗商品和电子产品价格，而非内需全面恢复；国家统计局定义PMI高于50为扩张、低于50为收缩。最新2026年11月（国家统计局/人民银行，经东方财富）：CPI同比+0.6%，PPI同比+5.3%，整体价格已不再显示明显通缩；制造业PMI 49.4、非制造业PMI 49.7，均低于50；M2同比+7.1%，M1同比+4.2%，M1-M2剪刀差-2.9个百分点。不设自动预警（Q75、Q76）。"
     dashboard_en: "New tab T32 (Shanghao): China CPI YoY (+0.6%, Nov 2026), PPI YoY (+5.3%) and CPI minus PPI gap (-4.7 pp); NBS manufacturing PMI (49.4) and non-manufacturing PMI (49.7) against the official 50 line; M1 YoY (+4.2%), M2 YoY (+7.1%) and the M1-M2 scissors (-2.9 pp). Eastmoney public data centre (NBS/PBOC), monthly, no API key. No automated alerts set (Q75, Q76)."
     dashboard_zh: "新标签页T32（Shanghao）：中国CPI同比（2026年11月+0.6%）、PPI同比（+5.3%）及CPI减PPI差值（-4.7个百分点）；官方制造业PMI（49.4）与非制造业PMI（49.7），对照50荣枯线；M1同比（+4.2%）、M2同比（+7.1%）及M1-M2剪刀差（-2.9个百分点）。东方财富公开数据中心（国家统计局/人民银行），月度，无需API密钥。不设自动预警（Q75、Q76）。"
+  - id: core-satellite
+    include_other_creator: true
+    cards:
+    - cs_performance
+    - cs_weights
+    - cs_drawdown
+    title_en: Core-satellite portfolios & weight drift (second creator, not Shanghao; US data)
+    title_zh: 核心卫星组合与权重漂移（第二创作者，非Shanghao；美国数据）
+    logic_en: 'Second creator (Shepherd Capital Markets, NOT Shanghao) describes a core-satellite portfolio: a large core, typically a low-cost diversified index fund, captures market returns, and smaller satellites seek additional returns while limiting the damage if one fails. His illustrative example is 70% S&P 500 and 10% each in NVIDIA, Tesla and SOXX, reviewed quarterly, with bands of 65%-75% for the core and 7%-13% for each satellite. He compares it with an equal-weight concentrated portfolio and stresses risk control over higher returns. Vanguard similarly describes a diversified low-cost core with satellites, and calendar, threshold or combined rebalancing that accounts for costs and taxes. The weights are illustrative only. US securities in USD, not Canadian.'
+    logic_zh: 第二创作者（Shepherd Capital Markets，非Shanghao）介绍核心卫星组合：较大的核心通常是低成本、分散化的指数基金，用于获取市场回报；较小的卫星仓位争取额外收益，同时限制单个标的失败造成的损失。他的示例为70%标普500，以及英伟达、特斯拉和SOXX各10%，每季度检查，核心区间65%-75%，每个卫星7%-13%。他将其与等权集中组合比较，强调控制风险而非追求更高收益。Vanguard同样介绍了分散、低成本的核心加卫星的做法，以及考虑成本和税收的定期、阈值或组合式再平衡。权重仅为示例。美国证券，美元计价，非加拿大数据。
+    dashboard_en: 'New tab T33 (Shepherd Capital Markets · Not Shanghao): rolling one-year buy-and-hold performance, weight drift and drawdown for the illustrative core-satellite portfolio, concentrated satellites and SPY only (Yahoo daily, no API key). Holdings and weights: config/indicators.yaml, core_satellite. Rebalancing is not simulated (Q78). No automated alerts (Q77).'
+    dashboard_zh: 新标签页T33（Shepherd Capital Markets · 非Shanghao）：示例核心卫星组合、集中卫星组合与仅持有SPY的滚动一年买入持有表现、权重漂移与回撤（Yahoo日频，无需API密钥）。持仓与权重见config/indicators.yaml中的core_satellite。未模拟再平衡（Q78）。不设自动预警（Q77）。

@@ -35,6 +35,7 @@ topics:
   T30: Market breadth & concentration (Not Shanghao)
   T31: Yen carry trade & Japan's Treasury holdings (ClearValue, Not Shanghao)
   T32: China deflation, PMI & money-supply pulse
+  T33: Core-satellite portfolio & weight drift (Not Shanghao)
 
 indicators:
   rates_10y:
@@ -247,3 +248,36 @@ indicators:
     name: China deflation, PMI & money-supply pulse
     min_hits: 1
     keywords: ["通缩", "中国的?CPI", "中国的?PMI", "社融", "\\bM1\\b", "\\bM2\\b", "\\bPMI\\b.*中国", "输出通缩"]
+  core_satellite:
+    topic: T33
+    name: Core-satellite portfolio & weight drift (Not Shanghao)
+    min_hits: 1
+    keywords: ["核心卫星", "核心与卫星", "核心跟卫星", "核心以及卫星", "卫星与核心", "卫星以及核心", "再平衡", "core-satellite", "core satellite", "\\bSOXX\\b"]
+
+# T33 portfolio illustration (Shepherd Capital Markets, Not Shanghao).
+# Initial weights and tolerance bands are percentages from his illustrative example, not personal recommendations.
+# The dashboard simulates buy-and-hold only; rebalancing execution is undecided (Q78).
+# lookback_days: rolling window ending on the latest date shared by all holdings (365 = about one year).
+# Series must already be registered data sources. If you change tickers or weights, also update the chart labels
+# in backend/app/panels.py, backend/app/derived.py and the card text in config/cards.yaml.
+core_satellite:
+  mode: buy_and_hold
+  lookback_days: 365
+  core:
+    series: yh_spy
+    weight: 70
+    lower: 65
+    upper: 75
+  satellites:
+    - series: yh_nvda
+      weight: 10
+      lower: 7
+      upper: 13
+    - series: yh_tsla
+      weight: 10
+      lower: 7
+      upper: 13
+    - series: yh_soxx
+      weight: 10
+      lower: 7
+      upper: 13

@@ -331,6 +331,15 @@ open_questions:
     status: open
     answer: "Open: China PMI and M1/M2 shown without alerts (null)."
 
+  Q77:
+    question: 'Core-satellite portfolios & weight drift (new tab T33, Shepherd Capital Markets, Not Shanghao; illustrative US securities in USD, not Canadian): should automated alerts be set for portfolio performance, for weights outside Shepherd''s illustrative quarterly bands (core 65%-75%, each satellite 7%-13%), or for drawdowns, and at what levels? No automated alert threshold was sourced.'
+    status: open
+    answer: 'Open: T33 shown without automated alerts (null).'
+  Q78:
+    question: 'Core-satellite rebalancing simulation (T33, Shepherd Capital Markets, Not Shanghao): Shepherd reviews quarterly and brings a position outside its band back to target (00:08:52-00:09:40), but does not say whether only that position or the whole portfolio is reset, or on which exact day. T33 currently shows buy-and-hold portfolios. Should a rebalanced simulation be added, and which execution rule should it use?'
+    status: open
+    answer: 'Open: only buy-and-hold illustrative portfolios are calculated.'
+
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -5354,6 +5363,143 @@ cards:
       en: "End-Nov 2026: M2 +7.1% YoY, M1 +4.2% YoY. PBOC uses the revised M1 definition from January 2025 data."
     open_questions:
     - Q76
+
+  cs_performance:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-27
+    attribution: 'Not Shanghao: core-satellite portfolio construction comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). Illustrative US-listed securities in USD, not Canadian.'
+    measures: 'Illustrative portfolios starting at 100: core-satellite (SPY 70%, NVDA 10%, TSLA 10%, SOXX 10%), concentrated (one third each in NVDA, TSLA and SOXX), and SPY only. Hypothetical buy-and-hold portfolios over a rolling 365-calendar-day window ending on the latest common trading day, using Yahoo Finance daily prices (unofficial, no API key). Only dates shared by all four securities are used. Price changes only: dividends, fees, taxes and USD/CAD moves are excluded. 权重仅为示例 / All weights are illustrative only.'
+    how_to_read: 'Shepherd Capital Markets (Not Shanghao): a broad core captures market returns, while smaller satellites seek additional returns and limit the damage if one pick fails. Compare the three lines over the same window; a higher return does not by itself mean lower risk. 2025-12-24 to 2026-12-24: core-satellite 104.57, concentrated 98.40, SPY only 107.22. Shepherd''s core-satellite example was reviewed quarterly and rebalanced; the dashboard shows buy-and-hold drift and does not simulate his rebalancing (Q78). For a Canadian investor, returns in CAD also depend on USD/CAD, and selling to rebalance can have tax and trading costs.'
+    how_to_read_zh: Shepherd Capital Markets（非Shanghao）：广泛分散的核心获取市场回报，较小的卫星仓位争取额外收益，并限制选错时的损失。请在同一时间段比较三条线；收益更高不等于风险更低。权重仅为示例，图中为买入持有，未模拟他的季度再平衡（Q78）。
+    his_view: 'Shepherd Capital Markets (Not Shanghao): core-satellite investing is about controlling risk rather than guaranteeing higher returns; the 70/30 split is an illustrative example.'
+    thresholds:
+    - name: Performance alert level TBD (no sourced cut-off) / 收益预警线待定
+      value: null
+      unit: 100=start
+    citations:
+    - external: true
+      other_creator: true
+      file: 核心卫星组合：一个能帮你“活下去”的核心投资概念.srt
+      at: 00:08:39
+      zh: 他投了70%给标普500做这个核心……另外的30%在TESLA英伟达半导体ETF上面……每一个占10%左右当做这个卫星
+      en: His example puts 70% in the S&P 500 as the core and 30% in Tesla, NVIDIA and a semiconductor ETF, about 10% each as satellites.
+    - external: true
+      other_creator: true
+      file: 核心卫星组合：一个能帮你“活下去”的核心投资概念.srt
+      at: 00:08:23
+      zh: 英伟达TESLA半导体的ETF……每一个都投了三分之一……然后买了就不管了
+      en: The comparison portfolio puts one third each into NVIDIA, Tesla and a semiconductor ETF and leaves them untouched.
+    - external: true
+      other_creator: true
+      file: 核心卫星组合：一个能帮你“活下去”的核心投资概念.srt
+      at: 00:04:29
+      zh: 是这些卫星它够小……小到说有一个卫星崩了……你整体的这个账户……还是能站得住的
+      en: Satellites should be small enough that if one collapses, the overall account still stands.
+    - external: true
+      other_creator: true
+      file: 核心卫星组合：一个能帮你“活下去”的核心投资概念.srt
+      at: 00:19:26
+      zh: 具体这个核心是多少百分比……卫星是多少百分比……怎么样去分配
+      en: He leaves the specific allocation between core and satellites for a later discussion.
+    - &id001
+      external: true
+      file: Vanguard Australia, What is a core-satellite portfolio?
+      url: https://www.vanguard.com.au/content/dam/intl/australia/shared/documents/resources/Vanguard-What-is-a-core-satellite-portfolio.pdf
+      en: Vanguard describes a core that is typically low-cost, highly diversified index funds, with satellites for selected assets or themes; its example is illustrative only.
+    open_questions:
+    - Q77
+    - Q78
+  cs_weights:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-27
+    attribution: 'Not Shanghao: core-satellite portfolio construction comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). Illustrative US-listed securities in USD, not Canadian.'
+    measures: 'Percentage weight of each holding in the illustrative core-satellite portfolio when it is bought and held without rebalancing. Each holding''s value = initial weight × price / starting price; weight = holding value / total portfolio value. Hypothetical buy-and-hold portfolios over a rolling 365-calendar-day window ending on the latest common trading day, using Yahoo Finance daily prices (unofficial, no API key). Only dates shared by all four securities are used. Price changes only: dividends, fees, taxes and USD/CAD moves are excluded. 权重仅为示例 / All weights are illustrative only.'
+    how_to_read: 'Shepherd Capital Markets (Not Shanghao): without rebalancing, winners take up a growing share of a portfolio. In his example the investor checks quarterly: core 65%-75%, each satellite 7%-13%. On 2026-12-24 the un-rebalanced weights were SPY 71.77%, NVDA 7.19%, TSLA 7.75% and SOXX 13.28%, so only SOXX was outside its band. The chart shows daily drift; he checks only quarterly. Shepherd''s core-satellite example was reviewed quarterly and rebalanced; the dashboard shows buy-and-hold drift and does not simulate his rebalancing (Q78). Vanguard recommends a consistent rebalancing plan and weighing costs and taxes.'
+    how_to_read_zh: Shepherd Capital Markets（非Shanghao）：不再平衡时，涨得多的资产占比会越来越大。他的示例每季度检查一次：核心65%-75%，每个卫星7%-13%。权重仅为示例；图中显示每日漂移，不触发自动预警。
+    his_view: 'Shepherd Capital Markets (Not Shanghao): review quarterly and restore positions that move outside their bands to target.'
+    thresholds:
+    - name: Core SPY lower band / 核心SPY下限
+      value: 65
+      unit: '%'
+      as_of: '2026-12-27'
+      note: Shepherd Capital Markets (Not Shanghao), illustrative example at 00:08:52-00:09:28; recording date unknown, as_of is the date added. Quarterly review band, not an automated alert.
+    - name: Core SPY upper band / 核心SPY上限
+      value: 75
+      unit: '%'
+      as_of: '2026-12-27'
+      note: Shepherd Capital Markets (Not Shanghao), illustrative example at 00:08:52-00:09:28; recording date unknown, as_of is the date added. Quarterly review band, not an automated alert.
+    - name: Each satellite (NVDA, TSLA, SOXX) lower band / 每个卫星下限
+      value: 7
+      unit: '%'
+      as_of: '2026-12-27'
+      note: Shepherd Capital Markets (Not Shanghao), illustrative example at 00:08:52-00:09:28; recording date unknown, as_of is the date added. Quarterly review band, not an automated alert.
+    - name: Each satellite (NVDA, TSLA, SOXX) upper band / 每个卫星上限
+      value: 13
+      unit: '%'
+      as_of: '2026-12-27'
+      note: Shepherd Capital Markets (Not Shanghao), illustrative example at 00:08:52-00:09:28; recording date unknown, as_of is the date added. Quarterly review band, not an automated alert.
+    - name: Automated alert level TBD / 自动预警线待定
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: 核心卫星组合：一个能帮你“活下去”的核心投资概念.srt
+      at: 00:08:52
+      zh: 每一个季度……黄色线的这个投资人……就会回来再看一眼他的这个账户
+      en: The core-satellite investor reviews the account every quarter.
+    - external: true
+      other_creator: true
+      file: 核心卫星组合：一个能帮你“活下去”的核心投资概念.srt
+      at: 00:09:09
+      zh: 目标是70%上下浮动……5%……每一个卫星……也有一个7%到13%中间的浮动
+      en: The core target is 70%, allowed to move 5 percentage points either way; each satellite may move between 7% and 13%.
+    - external: true
+      other_creator: true
+      file: 核心卫星组合：一个能帮你“活下去”的核心投资概念.srt
+      at: 00:13:12
+      zh: 五年之后呢……英伟达这个个股……已经占了权重整体的67.7%了
+      en: After five years without rebalancing, NVIDIA had grown from one third to 67.7% of the concentrated portfolio.
+    - &id002
+      external: true
+      file: Vanguard, Rebalancing your portfolio
+      url: https://investor.vanguard.com/investor-resources-education/portfolio-management/rebalancing-your-portfolio
+      en: Vanguard describes calendar, threshold and combined rebalancing, and advises considering transaction costs and taxes; its 70/30 stock/bond example is separate from Shepherd's equity example.
+    open_questions:
+    - Q77
+    - Q78
+  cs_drawdown:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-27
+    attribution: 'Not Shanghao: core-satellite portfolio construction comes from the second creator (Shepherd Capital Markets, Drive folder 1gzpr439f_KKOyJpNIChqlFRLqLrWVJnv). Illustrative US-listed securities in USD, not Canadian.'
+    measures: 'Drawdown (%) of the same three illustrative buy-and-hold portfolios from their highest value since the start of the rolling window. Hypothetical buy-and-hold portfolios over a rolling 365-calendar-day window ending on the latest common trading day, using Yahoo Finance daily prices (unofficial, no API key). Only dates shared by all four securities are used. Price changes only: dividends, fees, taxes and USD/CAD moves are excluded. 权重仅为示例 / All weights are illustrative only.'
+    how_to_read: 'Shepherd Capital Markets (Not Shanghao) judges the approach by volatility and maximum drawdown, not only by return. In his five-year example the rebalanced core-satellite portfolio fell at most about 33.9%, versus about 55.5% for the concentrated one; with a different set of satellites the concentrated portfolio fell about 75.4%. Those are historical observations, not alert levels. Dashboard window 2025-12-24 to 2026-12-24, maximum drawdown: core-satellite -19.33%, concentrated -36.59%, SPY only -17.81%. Shepherd''s core-satellite example was reviewed quarterly and rebalanced; the dashboard shows buy-and-hold drift and does not simulate his rebalancing (Q78).'
+    how_to_read_zh: Shepherd Capital Markets（非Shanghao）：除了收益，还要看波动率和最大回撤。图中为各示例组合自窗口起点以来相对最高点的回撤；他提到的历史回撤不是预警线。
+    his_view: 'Shepherd Capital Markets (Not Shanghao): the main benefit is limiting losses when the chosen satellites turn out to be poor picks.'
+    thresholds:
+    - name: Drawdown alert level TBD (no sourced cut-off) / 回撤预警线待定
+      value: null
+      unit: '%'
+    citations:
+    - external: true
+      other_creator: true
+      file: 核心卫星组合：一个能帮你“活下去”的核心投资概念.srt
+      at: 00:10:54
+      zh: 并不是让我们赚的更多……而是让我们走的更平稳
+      en: The purpose is not to earn more, but to make the path steadier.
+    - external: true
+      other_creator: true
+      file: 核心卫星组合：一个能帮你“活下去”的核心投资概念.srt
+      at: 00:11:15
+      zh: 在这个再平衡加上核心卫星这一边呢……最大回撤差不多33.9%左右
+      en: In his historical example, the rebalanced core-satellite portfolio had a maximum drawdown of about 33.9%, versus about 55.5% for the concentrated portfolio.
+    - *id001
+    - *id002
+    open_questions:
+    - Q77
 
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)

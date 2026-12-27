@@ -58,6 +58,10 @@ class Service:
         self.tindex.scan()
         _, self.manual_meta = ingest.load_manual(cd / "manual_inputs.yaml")
         self.meta.update(self.manual_meta)
+        # Keep T33 dependencies in sync with this Service's configuration directory.
+        cs_meta = derived.derived_meta(config_dir=cd)
+        for sid in derived.core_satellite.OUTPUTS:
+            self.meta[sid] = cs_meta[sid]
         self._cache = (0.0, None)
 
     # ---- data --------------------------------------------------------
@@ -69,7 +73,7 @@ class Service:
             base = self.db.all_series()
             man, _ = ingest.load_manual(self.s.config_dir / "manual_inputs.yaml")
             base.update(man)
-            val = derived.compute_derived(base)
+            val = derived.compute_derived(base, config_dir=self.s.config_dir)
             self._cache = (time.time(), val)
             return val
 
