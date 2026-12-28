@@ -340,6 +340,17 @@ open_questions:
     status: open
     answer: 'Open: only buy-and-hold illustrative portfolios are calculated.'
 
+  Q79:
+    question: 'US margin debt & deleveraging (new tab T34, ClearValue, Not Shanghao; US FINRA data, not Canadian): should automated alerts be set for the level of margin
+      debt or for its decline from a record, and at what levels? ClearValue gives no aggregate cut-off.'
+    status: open
+    answer: 'Open: T34 margin-debt levels and decline from peak shown without automated alerts (null).'
+  Q80:
+    question: 'US margin debt growth vs S&P 500 and debt-to-free-credit ratio (T34, ClearValue, Not Shanghao; US data, not Canadian): should automated alerts be set
+      for margin-debt growth, the growth gap versus the S&P 500, or the ratio of margin debt to free credit balances, and at what levels? No alert threshold was sourced.'
+    status: open
+    answer: 'Open: T34 growth, gap and ratio shown without automated alerts (null).'
+
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -5500,6 +5511,233 @@ cards:
     - *id002
     open_questions:
     - Q77
+
+  margin_debt_levels:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-28
+    attribution: 'ClearValue · Not Shanghao: the concept comes from ClearValue''s video ''Margin Debt： How Investors Lose Everything in The Stock Market''. US FINRA
+      data, USD, not Canadian.'
+    measures: US margin debt (customer debit balances in securities margin accounts) and total free credit balances (cash accounts plus margin accounts), from FINRA's
+      monthly public workbook, converted from millions to billions of US dollars. No API key. Free credit balances before February 2010 were already reported as a combined
+      amount.
+    how_to_read: 'ClearValue (Not Shanghao): borrowing from a broker amplifies gains and losses, and margin debt tends to reach records when investors are overly confident.
+      Rising debt means more borrowed money is invested; falling debt can reflect repayment, voluntary selling or forced liquidation. Free credit balances are only
+      cash held at brokers, not all cash investors have. Nov 2026: margin debt $1,360.7bn (Oct $1,448.4bn); free credit $427.1bn. Data are monthly and lagged, and FINRA
+      notes that firms'' reporting methods can change. Canadian investor / 加拿大投资者: FINRA data cover US broker-dealers, not Canadian margin accounts. US rules (Regulation
+      T: generally 50% initial margin; FINRA: generally 25% maintenance margin for long stocks) do not set Canadian requirements; Canadian dealers follow CIRO rules,
+      which vary by security, and may set higher house requirements. TFSA, RRSP and FHSA accounts do not themselves provide margin loans; margin borrowing uses a separate
+      non-registered margin account. US IRS Form 4952 does not apply in Canada: CRA allows most interest on money borrowed to earn investment income such as interest
+      or dividends (line 22100), but not if the investment can produce only capital gains, and not interest on money borrowed to contribute to a TFSA, RRSP or FHSA.
+      Canadian returns in CAD also depend on USD/CAD. ClearValue（非Shanghao）：融资会同时放大收益和亏损；投资者过度自信时，融资余额可能创下新高。'
+    how_to_read_zh: ClearValue（非Shanghao）：融资会同时放大收益和亏损；投资者过度自信时，融资余额可能创下新高。加拿大投资者注意：FINRA是美国券商数据。美国Reg T/FINRA保证金规则不直接适用于加拿大，加拿大券商遵循CIRO规则；TFSA、RRSP和FHSA本身不能进行融资借款。CRA允许扣除大多数为赚取利息或股息而借款的利息，但仅产生资本利得的投资以及为供款TFSA、RRSP或FHSA而借款的利息不可扣除。
+    his_view: ClearValue's view on margin debt and forced selling; not Shanghao. ClearValue gives no aggregate margin-debt alert level.
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off) / 预警线待定
+      value: null
+      unit: $bn
+    citations:
+    - &t34id008
+      external: true
+      other_creator: true
+      creator: ClearValue
+      file: Margin Debt： How Investors Lose Everything in The Stock Market.srt (ClearValue)
+      at: 00:01:07
+      zh: 融资债务是投资者向券商借的钱
+      en: margin debt is money that an investor borrows from their broker
+    - &t34id001
+      external: true
+      other_creator: true
+      creator: ClearValue
+      file: Margin Debt： How Investors Lose Everything in The Stock Market.srt (ClearValue)
+      at: 00:02:20
+      zh: 融资债务会放大你的潜在收益
+      en: Margin debt is going to amplify your potential gains.
+    - &t34id002
+      external: true
+      file: FINRA Margin Statistics
+      url: https://www.finra.org/rules-guidance/key-topics/margin-accounts/margin-statistics
+      en: FINRA publishes monthly customer debit balances and free credit balances, generally in the third week of the following month.
+    - &t34id010
+      external: true
+      file: FINRA Rule 4521(d) FAQ
+      url: https://www.finra.org/rules-guidance/key-topics/margin-accounts/frequently-asked-questions-under-finra-rule-4521d
+      en: Debit balances are reported gross; free credit balances exclude short accounts and special memorandum accounts.
+    - &t34id007
+      external: true
+      file: 'CIRO: List of securities eligible for reduced margin'
+      url: https://www.ciro.ca/rules-and-enforcement/dealer-member-rules/supporting-schedules/list-securities-eligible-reduced-margin-lserm
+      en: Canadian margin requirements are set under CIRO rules; eligible securities can have a reduced 30% client margin rate, and dealers may set higher house rates.
+    - external: true
+      file: 'CRA: Line 22100 – Carrying charges, interest expenses and other expenses'
+      url: https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-22100-carrying-charges-interest-expenses.html
+      en: Interest deductibility depends on earning investment income; interest on borrowing to contribute to an RRSP, TFSA or FHSA is not deductible.
+    open_questions:
+    - Q79
+  margin_debt_growth:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-28
+    attribution: 'ClearValue · Not Shanghao: the concept comes from ClearValue''s video ''Margin Debt： How Investors Lose Everything in The Stock Market''. US FINRA
+      data, USD, not Canadian.'
+    measures: Year-over-year percentage change in FINRA margin debt and in the S&P 500, aligned to the same months. The S&P 500 value is the last Yahoo daily close
+      of each completed month; a partial current month is excluded. Yahoo provides about two years of daily history, so the equity comparison is shorter than the FINRA
+      history.
+    how_to_read: 'ClearValue (Not Shanghao): leverage builds during bull markets. Comparing borrowing growth with the market shows whether margin debt is expanding
+      faster than stock prices. Nov 2026: margin debt +12.06% YoY, down from +49.02% in Jun 2026; S&P 500 +7.24% YoY. The S&P 500 is a price index, not total market
+      capitalization. This comparison is a dashboard calculation, not a formula given by ClearValue. Canadian investor / 加拿大投资者: FINRA data cover US broker-dealers,
+      not Canadian margin accounts. US rules (Regulation T: generally 50% initial margin; FINRA: generally 25% maintenance margin for long stocks) do not set Canadian
+      requirements; Canadian dealers follow CIRO rules, which vary by security, and may set higher house requirements. TFSA, RRSP and FHSA accounts do not themselves
+      provide margin loans; margin borrowing uses a separate non-registered margin account. US IRS Form 4952 does not apply in Canada: CRA allows most interest on money
+      borrowed to earn investment income such as interest or dividends (line 22100), but not if the investment can produce only capital gains, and not interest on money
+      borrowed to contribute to a TFSA, RRSP or FHSA. Canadian returns in CAD also depend on USD/CAD. ClearValue（非Shanghao）：牛市中投资者更愿意借钱投资。对比融资余额与标普500的同比变化，可看融资是否比股价增长更快。'
+    how_to_read_zh: ClearValue（非Shanghao）：牛市中投资者更愿意借钱投资。对比融资余额与标普500的同比变化，可看融资是否比股价增长更快。加拿大投资者注意：FINRA是美国券商数据。美国Reg T/FINRA保证金规则不直接适用于加拿大，加拿大券商遵循CIRO规则；TFSA、RRSP和FHSA本身不能进行融资借款。CRA允许扣除大多数为赚取利息或股息而借款的利息，但仅产生资本利得的投资以及为供款TFSA、RRSP或FHSA而借款的利息不可扣除。
+    his_view: ClearValue's view on margin debt and forced selling; not Shanghao. ClearValue gives no aggregate margin-debt alert level.
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off) / 预警线待定
+      value: null
+      unit: '%'
+    citations:
+    - &t34id003
+      external: true
+      other_creator: true
+      creator: ClearValue
+      file: Margin Debt： How Investors Lose Everything in The Stock Market.srt (ClearValue)
+      at: 00:04:31
+      zh: 金融体系中的融资债务总额创下新高
+      en: the total margin debts in the financial system hits record highs.
+    - *t34id001
+    - *t34id002
+    - &t34id004
+      external: true
+      file: 'Yahoo Finance: S&P 500 (^GSPC)'
+      url: https://finance.yahoo.com/quote/%5EGSPC/
+      en: Daily S&P 500 closes, sampled at the last trading day of each completed month.
+    open_questions:
+    - Q80
+  margin_debt_gap:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-28
+    attribution: 'ClearValue · Not Shanghao: the concept comes from ClearValue''s video ''Margin Debt： How Investors Lose Everything in The Stock Market''. US FINRA
+      data, USD, not Canadian.'
+    measures: Difference, in percentage points, between the year-over-year change in US margin debt and the year-over-year change in the month-end S&P 500.
+    how_to_read: 'ClearValue (Not Shanghao) describes how rising leverage can amplify a market decline; he does not specify this gap. Above zero, margin debt grew faster
+      than the S&P 500; below zero, it grew slower or fell faster. Nov 2026: +4.82 pp. Zero is only the mathematical dividing line, not an alert level. Canadian investor
+      / 加拿大投资者: FINRA data cover US broker-dealers, not Canadian margin accounts. US rules (Regulation T: generally 50% initial margin; FINRA: generally 25% maintenance
+      margin for long stocks) do not set Canadian requirements; Canadian dealers follow CIRO rules, which vary by security, and may set higher house requirements. TFSA,
+      RRSP and FHSA accounts do not themselves provide margin loans; margin borrowing uses a separate non-registered margin account. US IRS Form 4952 does not apply
+      in Canada: CRA allows most interest on money borrowed to earn investment income such as interest or dividends (line 22100), but not if the investment can produce
+      only capital gains, and not interest on money borrowed to contribute to a TFSA, RRSP or FHSA. Canadian returns in CAD also depend on USD/CAD. ClearValue（非Shanghao）描述了杠杆放大下跌的过程；此差值是看板计算的指标。大于零表示融资余额增速高于标普500。'
+    how_to_read_zh: ClearValue（非Shanghao）描述了杠杆放大下跌的过程；此差值是看板计算的指标。大于零表示融资余额增速高于标普500。加拿大投资者注意：FINRA是美国券商数据。美国Reg T/FINRA保证金规则不直接适用于加拿大，加拿大券商遵循CIRO规则；TFSA、RRSP和FHSA本身不能进行融资借款。CRA允许扣除大多数为赚取利息或股息而借款的利息，但仅产生资本利得的投资以及为供款TFSA、RRSP或FHSA而借款的利息不可扣除。
+    his_view: ClearValue's view on margin debt and forced selling; not Shanghao. ClearValue gives no aggregate margin-debt alert level.
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off) / 预警线待定
+      value: null
+      unit: pp
+    citations:
+    - *t34id003
+    - &t34id005
+      external: true
+      other_creator: true
+      creator: ClearValue
+      file: Margin Debt： How Investors Lose Everything in The Stock Market.srt (ClearValue)
+      at: 00:04:58
+      zh: 这就像一个负反馈循环
+      en: it's like a negative feedback loop.
+    - *t34id002
+    - *t34id004
+    - &t34id006
+      external: true
+      file: 'Federal Reserve Financial Stability Report, May 2026: Purpose and Framework'
+      url: https://www.federalreserve.gov/publications/2026-may-financial-stability-report-purpose-and-framework.htm
+      en: Excessive financial leverage can force institutions to cut lending or sell assets when hit by adverse shocks.
+    open_questions:
+    - Q80
+  margin_debt_deleveraging:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-28
+    attribution: 'ClearValue · Not Shanghao: the concept comes from ClearValue''s video ''Margin Debt： How Investors Lose Everything in The Stock Market''. US FINRA
+      data, USD, not Canadian.'
+    measures: Percentage change in US margin debt from its highest month-end value up to that month, using FINRA history since January 1997. Zero means a new or equal
+      record.
+    how_to_read: 'ClearValue (Not Shanghao): falling prices can trigger margin calls; forced sales push prices lower and create a negative feedback loop, and a liquidated
+      investor may miss the recovery. His expectation that the Federal Reserve would step in after a crash is his own opinion. Nov 2026: -9.41% from the Jun 2026 record
+      of $1,502.1bn. The Federal Reserve monitors leverage because it can force asset sales. A decline in aggregate debt does not prove that forced selling occurred.
+      Canadian investor / 加拿大投资者: FINRA data cover US broker-dealers, not Canadian margin accounts. US rules (Regulation T: generally 50% initial margin; FINRA: generally
+      25% maintenance margin for long stocks) do not set Canadian requirements; Canadian dealers follow CIRO rules, which vary by security, and may set higher house
+      requirements. TFSA, RRSP and FHSA accounts do not themselves provide margin loans; margin borrowing uses a separate non-registered margin account. US IRS Form
+      4952 does not apply in Canada: CRA allows most interest on money borrowed to earn investment income such as interest or dividends (line 22100), but not if the
+      investment can produce only capital gains, and not interest on money borrowed to contribute to a TFSA, RRSP or FHSA. Canadian returns in CAD also depend on USD/CAD.
+      ClearValue（非Shanghao）：下跌可能引发追加保证金和强制平仓，形成负反馈循环；被强制平仓的投资者可能错过反弹。他认为美联储会在崩盘后救助，这只是他的个人观点。'
+    how_to_read_zh: ClearValue（非Shanghao）：下跌可能引发追加保证金和强制平仓，形成负反馈循环；被强制平仓的投资者可能错过反弹。他认为美联储会在崩盘后救助，这只是他的个人观点。加拿大投资者注意：FINRA是美国券商数据。美国Reg T/FINRA保证金规则不直接适用于加拿大，加拿大券商遵循CIRO规则；TFSA、RRSP和FHSA本身不能进行融资借款。CRA允许扣除大多数为赚取利息或股息而借款的利息，但仅产生资本利得的投资以及为供款TFSA、RRSP或FHSA而借款的利息不可扣除。
+    his_view: ClearValue's view on margin debt and forced selling; not Shanghao. ClearValue gives no aggregate margin-debt alert level.
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off) / 预警线待定
+      value: null
+      unit: '%'
+    citations:
+    - &t34id009
+      external: true
+      other_creator: true
+      creator: ClearValue
+      file: Margin Debt： How Investors Lose Everything in The Stock Market.srt (ClearValue)
+      at: 00:03:40
+      zh: 他们执行一项严格的规则，称为维持保证金
+      en: They enforce a strict rule called the maintenance margin.
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: Margin Debt： How Investors Lose Everything in The Stock Market.srt (ClearValue)
+      at: 00:04:43
+      zh: 很多投资者被迫卖出股票
+      en: a lot of investors are forced to sell their stocks
+    - *t34id005
+    - external: true
+      other_creator: true
+      creator: ClearValue
+      file: Margin Debt： How Investors Lose Everything in The Stock Market.srt (ClearValue)
+      at: 00:05:14
+      zh: 在我看来，美联储会出手救助
+      en: Well, in my opinion, the Federal Reserve will come to the rescue.
+    - *t34id002
+    - *t34id006
+    - external: true
+      file: 'FINRA: Margin calls'
+      url: https://www.finra.org/investors/insights/margin-calls
+      en: US initial margin is generally 50% under Regulation T and FINRA maintenance margin generally 25% for long stocks; brokers may require more.
+    - *t34id007
+    open_questions:
+    - Q79
+  margin_debt_credit:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2026-12-28
+    attribution: 'ClearValue · Not Shanghao: the concept comes from ClearValue''s video ''Margin Debt： How Investors Lose Everything in The Stock Market''. US FINRA
+      data, USD, not Canadian.'
+    measures: US margin debt divided by total free credit balances in customer cash and margin accounts, for the same month.
+    how_to_read: 'This dashboard ratio compares borrowed money with cash customers hold at brokers; ClearValue does not specify it. A rising ratio means debt is growing
+      relative to those cash balances. Nov 2026: 3.19x ($1,360.7bn / $427.1bn). It is not a measure of any individual account''s margin, and it excludes money-market
+      funds and cash held elsewhere. Canadian investor / 加拿大投资者: FINRA data cover US broker-dealers, not Canadian margin accounts. US rules (Regulation T: generally
+      50% initial margin; FINRA: generally 25% maintenance margin for long stocks) do not set Canadian requirements; Canadian dealers follow CIRO rules, which vary
+      by security, and may set higher house requirements. TFSA, RRSP and FHSA accounts do not themselves provide margin loans; margin borrowing uses a separate non-registered
+      margin account. US IRS Form 4952 does not apply in Canada: CRA allows most interest on money borrowed to earn investment income such as interest or dividends
+      (line 22100), but not if the investment can produce only capital gains, and not interest on money borrowed to contribute to a TFSA, RRSP or FHSA. Canadian returns
+      in CAD also depend on USD/CAD. 此比值为看板计算：融资余额除以客户在券商处的自由贷方余额，不代表任何个人账户的保证金水平。'
+    how_to_read_zh: 此比值为看板计算：融资余额除以客户在券商处的自由贷方余额，不代表任何个人账户的保证金水平。加拿大投资者注意：FINRA是美国券商数据。美国Reg T/FINRA保证金规则不直接适用于加拿大，加拿大券商遵循CIRO规则；TFSA、RRSP和FHSA本身不能进行融资借款。CRA允许扣除大多数为赚取利息或股息而借款的利息，但仅产生资本利得的投资以及为供款TFSA、RRSP或FHSA而借款的利息不可扣除。
+    his_view: ClearValue's view on margin debt and forced selling; not Shanghao. ClearValue gives no aggregate margin-debt alert level.
+    thresholds:
+    - name: Alert level TBD (no sourced cut-off) / 预警线待定
+      value: null
+      unit: x
+    citations:
+    - *t34id008
+    - *t34id009
+    - *t34id002
+    - *t34id010
+    open_questions:
+    - Q80
 
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)

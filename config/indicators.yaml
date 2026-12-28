@@ -36,6 +36,7 @@ topics:
   T31: Yen carry trade & Japan's Treasury holdings (ClearValue, Not Shanghao)
   T32: China deflation, PMI & money-supply pulse
   T33: Core-satellite portfolio & weight drift (Not Shanghao)
+  T34: US margin debt & deleveraging (ClearValue, Not Shanghao)
 
 indicators:
   rates_10y:
@@ -253,6 +254,11 @@ indicators:
     name: Core-satellite portfolio & weight drift (Not Shanghao)
     min_hits: 1
     keywords: ["核心卫星", "核心与卫星", "核心跟卫星", "核心以及卫星", "卫星与核心", "卫星以及核心", "再平衡", "core-satellite", "core satellite", "\\bSOXX\\b"]
+  margin_debt:
+    topic: T34
+    name: US margin debt & deleveraging (ClearValue, Not Shanghao)
+    min_hits: 1
+    keywords: ["融资余额", "融资债务", "保证金债务", "追加保证金", "强制平仓", "margin debt", "margin call", "\\bFINRA\\b"]
 
 # T33 portfolio illustration (Shepherd Capital Markets, Not Shanghao).
 # Initial weights and tolerance bands are percentages from his illustrative example, not personal recommendations.
@@ -281,3 +287,22 @@ core_satellite:
       weight: 10
       lower: 7
       upper: 13
+
+# T34 US margin debt & deleveraging (ClearValue, Not Shanghao).
+# FINRA publishes month-end balances in millions of USD. Free credit balances were reported as one combined
+# amount before separate_credit_from; from that month the two credit columns are added together.
+# equity_series may be changed to another registered Yahoo daily price series; update chart labels if changed.
+# comparison_months: 12 = year-over-year. peak_basis expanding = highest value up to and including each month.
+margin_debt:
+  url: "https://www.finra.org/sites/default/files/2021-03/margin-statistics.xlsx"
+  month_header: "Year-Month"
+  debt_header: "Debit Balances in Customers' Securities Margin Accounts"
+  cash_credit_header: "Free Credit Balances in Customers' Cash Accounts"
+  margin_credit_header: "Free Credit Balances in Customers' Securities Margin Accounts"
+  debt_series: finra_margin_debt
+  credit_series: finra_free_credit
+  equity_series: yh_spx
+  to_billions: 0.001
+  separate_credit_from: "2010-02"
+  comparison_months: 12
+  peak_basis: expanding

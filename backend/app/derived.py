@@ -4,7 +4,7 @@ Naming: base ids are source-prefixed (yh_, cboe_, ust_, fred_, ...). Clean ids (
 freshest of several sources or a calculation. Nothing here produces trade signals - these are indicators."""
 from __future__ import annotations
 
-from . import core_satellite
+from . import core_satellite, margin_debt
 
 Series = list  # [(date 'YYYY-MM-DD', float)] ascending
 
@@ -730,10 +730,24 @@ DERIVED = {
             lambda s, _k="cs_concentrated_dd": core_satellite.output(s, _k)),
     "cs_core_only_dd": ("Core-only drawdown / 仅核心回撤", "%", 2, 4, "Yahoo (calculated)", [],
             lambda s, _k="cs_core_only_dd": core_satellite.output(s, _k)),
+    # US margin debt & deleveraging tab (T34, ClearValue, NOT Shanghao, daily concept pick 2026-12-28).
+    # Mapping and calculation settings: config/indicators.yaml (margin_debt).
+    "margin_debt_yoy": ("US margin debt, 12-month change / 美国融资余额同比", "%", 2, 100, "FINRA (calculated)", [],
+            lambda s, _k="margin_debt_yoy": margin_debt.output(s, _k)),
+    "margin_equity_yoy": ("S&P 500 month-end, 12-month change / 标普500月末同比", "%", 2, 100, "FINRA & Yahoo (calculated)", [],
+            lambda s, _k="margin_equity_yoy": margin_debt.output(s, _k)),
+    "margin_growth_gap": ("Margin debt growth minus S&P 500 growth / 融资余额增速减标普500增速", "pp", 2, 100, "FINRA & Yahoo (calculated)", [],
+            lambda s, _k="margin_growth_gap": margin_debt.output(s, _k)),
+    "margin_debt_dd": ("US margin debt vs highest prior month-end / 美国融资余额距历史月末高点", "%", 2, 100, "FINRA (calculated)", [],
+            lambda s, _k="margin_debt_dd": margin_debt.output(s, _k)),
+    "margin_debt_credit_ratio": ("US margin debt / total free credit balances / 美国融资余额与自由贷方余额之比", "x", 2, 100, "FINRA (calculated)", [],
+            lambda s, _k="margin_debt_credit_ratio": margin_debt.output(s, _k)),
 }
 
 
 def deps_for(metric: str) -> list:
+    if metric in margin_debt.OUTPUTS:
+        return margin_debt.dependencies(metric)
     if metric in core_satellite.OUTPUTS:
         return core_satellite.dependencies()
     if metric in DERIVED:
@@ -743,11 +757,14 @@ def deps_for(metric: str) -> list:
 
 def compute_derived(base: dict, only=None, config_dir=None) -> dict:
     token = core_satellite.config_dir_override.set(config_dir) if config_dir is not None else None
+    mtoken = margin_debt.config_dir_override.set(config_dir) if config_dir is not None else None
     try:
         return _compute_derived(base, only)
     finally:
         if token is not None:
             core_satellite.config_dir_override.reset(token)
+        if mtoken is not None:
+            margin_debt.config_dir_override.reset(mtoken)
 
 
 def _compute_derived(base: dict, only=None) -> dict:
@@ -764,6 +781,10 @@ def _compute_derived(base: dict, only=None) -> dict:
             if not deps:
                 # dependencies() already logged the configuration error; leave T33 empty.
                 continue
+        if sid in margin_debt.OUTPUTS:
+            deps = margin_debt.dependencies(sid)
+            if not deps:
+                continue  # dependencies() logged the configuration error
         if any(base.get(d) for d in deps):
             try:
                 res = [(d, v) for d, v in fn(base) if v == v]  # drop NaN
@@ -776,11 +797,22 @@ def _compute_derived(base: dict, only=None) -> dict:
 
 def derived_meta(config_dir=None) -> dict:
     token = core_satellite.config_dir_override.set(config_dir) if config_dir is not None else None
+    mtoken = margin_debt.config_dir_override.set(config_dir) if config_dir is not None else None
     try:
         cs_deps = core_satellite.dependencies()
+
+        def deps_of(sid, deps):
+            if sid in core_satellite.OUTPUTS:
+                return list(cs_deps)
+            if sid in margin_debt.OUTPUTS:
+                return margin_debt.dependencies(sid)
+            return deps
+
         return {sid: dict(id=sid, label=lab, unit=unit, decimals=dec, stale_days=st, source=src, group="derived",
-                          derived=True, deps=list(cs_deps) if sid in core_satellite.OUTPUTS else deps)
+                          derived=True, deps=deps_of(sid, deps))
                 for sid, (lab, unit, dec, st, src, deps, _f) in DERIVED.items()}
     finally:
         if token is not None:
             core_satellite.config_dir_override.reset(token)
+        if mtoken is not None:
+            margin_debt.config_dir_override.reset(mtoken)

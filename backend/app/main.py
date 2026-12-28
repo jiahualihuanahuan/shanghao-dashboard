@@ -27,7 +27,10 @@ def get_service() -> Service:
 
 def _refresh_group(g: str):
     s = get_service()
-    r = ingest.run_group(s.db, g, dict(settings.env, FRED_API_KEY=settings.fred_key))
+    env = dict(settings.env, FRED_API_KEY=settings.fred_key)
+    if g == "finra_margin":
+        env["CONFIG_DIR"] = str(settings.config_dir)
+    r = ingest.run_group(s.db, g, env)
     s.invalidate()
     s.run_alerts()
     return r

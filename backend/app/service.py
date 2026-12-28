@@ -60,7 +60,7 @@ class Service:
         self.meta.update(self.manual_meta)
         # Keep T33 dependencies in sync with this Service's configuration directory.
         cs_meta = derived.derived_meta(config_dir=cd)
-        for sid in derived.core_satellite.OUTPUTS:
+        for sid in [*derived.core_satellite.OUTPUTS, *derived.margin_debt.OUTPUTS]:
             self.meta[sid] = cs_meta[sid]
         self._cache = (0.0, None)
 

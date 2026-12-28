@@ -45,6 +45,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 34 | Yen carry trade: US-Japan rate gap, USD/JPY & Japan's Treasury holdings (ClearValue, not Shanghao; US & Japan data) / 日元套息交易：美日利差、美元兑日元与日本持有美债（ClearValue，非Shanghao；美国与日本数据） | [core-yen-carry-trade](docs/core-yen-carry-trade.md) |
 | 35 | China deflation, PMI & money-supply pulse (Shanghao, T32) / 中国通缩、PMI与货币供应脉搏（Shanghao，T32） | [core-china-deflation-pmi-money](docs/core-china-deflation-pmi-money.md) |
 | 36 | Core-satellite portfolios & weight drift: illustrative core vs satellites, performance & drawdown (second creator, not Shanghao; US data) / 核心卫星组合与权重漂移：示例核心与卫星、表现与回撤（非Shanghao；美国数据） | [core-core-satellite](docs/core-core-satellite.md) |
+| 37 | US margin debt & deleveraging: FINRA margin debt, free credit balances & S&P 500 (ClearValue, not Shanghao; US data) / 美国融资余额与去杠杆：FINRA融资余额、自由贷方余额与标普500（ClearValue，非Shanghao；美国数据） | [core-margin-debt](docs/core-margin-debt.md) |
 
 ## His thresholds at a glance / 阈值速览
 
