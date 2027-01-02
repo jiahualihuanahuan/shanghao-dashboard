@@ -85,7 +85,8 @@ def test_eastmoney_source_registered_without_key():
     g = GROUPS["eastmoney_cn"]
     assert g["key"] is None
     assert {s[0] for s in g["series"]} == {
-        "em_cn_cpi_yoy", "em_cn_ppi_yoy", "em_cn_pmi_mfg", "em_cn_pmi_nonmfg", "em_cn_m1_yoy", "em_cn_m2_yoy"}
+        "em_cn_cpi_yoy", "em_cn_ppi_yoy", "em_cn_pmi_mfg", "em_cn_pmi_nonmfg", "em_cn_m1_yoy", "em_cn_m2_yoy",
+            "em_cn_fx_reserves", "em_cn_gold_reserves_usd"}
 
 
 # ---------------------------------------------------------------- derived math

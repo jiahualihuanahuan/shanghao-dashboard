@@ -351,6 +351,17 @@ open_questions:
     status: open
     answer: 'Open: T34 growth, gap and ratio shown without automated alerts (null).'
 
+  Q81:
+    question: 'Managed renminbi (new tab T35, Shanghao): should an automated alert be set on USD/CNY, and at what level? His January 2025 remarks about defending around
+      7.2-7.5 are dated views, and USD/CNY was 6.6665 on 2026-12-31, so they are not used as current thresholds.'
+    status: open
+    answer: 'Open: T35 USD/CNY shown without an automated alert (null).'
+  Q82:
+    question: 'China FX reserves and gold reserve value (T35, Shanghao): should automated alerts be set for the level or year-over-year change of FX reserves or gold
+      reserve value, and at what levels? Shanghao gives no reserve cut-off. Gold reserves are published here as a market value, which moves with the gold price.'
+    status: open
+    answer: 'Open: T35 reserve levels and changes shown without automated alerts (null).'
+
 proposals:
 - name: Goldman Sachs Financial Conditions Index (GS FCI)
   why: He cites it as his main liquidity gauge (2026-08-04, 10-06, 10-27, 12-01, 12-08) but it is proprietary. The free Chicago Fed NFCI card is the nearest substitute.
@@ -5738,6 +5749,97 @@ cards:
     - *t34id010
     open_questions:
     - Q80
+
+  cn_usdcny_managed:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2027-01-02
+    attribution: Shanghao Jin. USD/CNY is the ECB reference rate via Frankfurter, not the PBOC daily fixing.
+    measures: USD/CNY ECB euro reference rate, daily, via Frankfurter (no API key). Higher USD/CNY means a weaker renminbi. This is not the onshore fixing and not offshore
+      CNH. Yahoo offshore CNH history was not usable (only one recent bar).
+    how_to_read: 'Shanghao calls the renminbi a controlled currency and left it out of his emerging-market FX basket. In January 2025 he said China would keep defending
+      it and release it only when it could no longer hold, and he discussed 7.2-7.5 as levels it might defend. Those are dated views from January 2025, not current
+      alert levels. Latest ECB reference rate: 6.6665 on 2026-12-31. Canadian investor / 加拿大投资者: these are China and ECB reference data, not Canadian data. A Canadian
+      holding China assets also faces USD/CAD, and USD/CNY is not USD/CAD.'
+    how_to_read_zh: Shanghao称人民币是受控货币，并把它从新兴市场外汇篮子中剔除。2025年1月他说中国会尽量守住人民币，守不住时才放开，并谈到7.2至7.5一带的防守位置。这些是2025年1月的当时判断，不是当前预警线。最新欧洲央行参考汇率：2026-12-31为6.6665。加拿大投资者持有中国资产还要考虑美元兑加元。
+    his_view: 'Shanghao: the renminbi is a controlled currency; China will defend it until it cannot.'
+    thresholds:
+    - name: USD/CNY alert level TBD (his 7.2-7.5 remarks are dated Jan 2025 views) / 美元兑人民币预警线待定
+      value: null
+      unit: CNY
+    citations:
+    - date: '2025-01-07'
+      file: 2025年1月7日
+      at: 00:13:39
+      zh: 人民币是一个非常被控制的currency
+      en: The renminbi is a very tightly controlled currency.
+    - date: '2025-01-14'
+      file: 2025年1月14日
+      at: 00:25:34
+      zh: 所以它会尽量守到它守不住
+      en: So it will try to defend it until it can no longer hold.
+    - date: '2026-10-13'
+      file: 市场概述2026年10月13日
+      at: 00:13:08
+      zh: 因为人民币是一个 相当于是个control currency 是一个受控的currency
+      en: Because the renminbi is, so to speak, a controlled currency.
+    open_questions:
+    - Q81
+  cn_reserves_levels:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2027-01-02
+    attribution: Shanghao Jin. Reserve data are PBOC figures republished by Eastmoney's public data centre, monthly, no API key.
+    measures: China official foreign-exchange reserves and official gold reserves at market value, both in USD 100 million (亿美元), monthly, dated the first of the month.
+      Gold reserves are a market value, not ounces.
+    how_to_read: 'Shanghao (2025-01-14): China had a large trade surplus, but that surplus did not increase FX reserves or its US Treasury holdings, because the money
+      was used to defend the renminbi. Read reserves next to USD/CNY. A fall in reserves can reflect intervention, but also valuation changes in the currencies held.
+      Gold reserve value also moves with the gold price, so a change is not by itself central-bank buying or selling. Nov 2026: FX reserves 33,841.31 (USD 100 million),
+      gold reserves 2,883.98 (USD 100 million). Canadian investor / 加拿大投资者: these are China and ECB reference data, not Canadian data. A Canadian holding China assets
+      also faces USD/CAD, and USD/CNY is not USD/CAD.'
+    how_to_read_zh: Shanghao（2025-01-14）：中国有 较大的 贸易顺差，但顺差没有增加外汇储备，因为资金被用来守人民币。外汇储备要和美元兑人民币一起看。储备下降可能来自干预，也可能来自所持货币的估值变化。黄金储备是市值，会随金价变动，不能直接当作央行买卖数量。2026年11月：外汇储备33,841.31亿美元，黄金储备市值2,883.98亿美元。
+    his_view: 'Shanghao: the trade surplus did not show up as higher FX reserves, because reserves were used to defend the renminbi.'
+    thresholds:
+    - name: Reserve alert level TBD (no sourced cut-off) / 储备预警线待定
+      value: null
+      unit: $100mn
+    citations:
+    - date: '2025-01-14'
+      file: 2025年1月14日
+      at: 00:25:40
+      zh: 那么这个贸易的顺差并没有增加我们的这个外汇储备
+      en: That trade surplus did not increase our foreign-exchange reserves.
+    - date: '2025-01-21'
+      file: 2025年1月21日
+      at: 00:10:28
+      zh: 那么CNH呢 是一个完全被操控的 那就是完全政府监管的这个汇率
+      en: CNH is a fully managed exchange rate, fully supervised by the government.
+    open_questions:
+    - Q82
+  cn_reserves_yoy:
+    coverage: partial
+    new_card: true
+    added_in: daily-concept-pick-2027-01-02
+    attribution: Shanghao Jin. Calculated from PBOC reserve data republished by Eastmoney.
+    measures: Year-over-year percentage change in China's FX reserves and in the market value of its gold reserves, matched by calendar month.
+    how_to_read: 'Use this to see whether reserves are rising or falling over a year, alongside USD/CNY. Shanghao''s point is that defending the renminbi can absorb
+      inflows that would otherwise raise reserves. The gold-value change mixes gold-price moves with any change in holdings. Nov 2026: FX reserves +1.13% YoY; gold
+      reserve value -7.16% YoY. Canadian investor / 加拿大投资者: these are China and ECB reference data, not Canadian data. A Canadian holding China assets also faces USD/CAD,
+      and USD/CNY is not USD/CAD.'
+    how_to_read_zh: 用来观察一年内外汇储备是增加还是减少，并与美元兑人民币对照。Shanghao的观点是，守人民币可能吸收本会增加储备的流入。黄金储备市值的变化同时包含金价变动和持仓变动。2026年11月：外汇储备同比+1.13%，黄金储备市值同比-7.16%。
+    his_view: Shanghao links reserve outcomes to the defence of the renminbi; he gives no reserve-change alert level.
+    thresholds:
+    - name: Reserve-change alert level TBD (no sourced cut-off) / 储备变化预警线待定
+      value: null
+      unit: '%'
+    citations:
+    - date: '2025-01-14'
+      file: 2025年1月14日
+      at: 00:25:40
+      zh: 那么这个贸易的顺差并没有增加我们的这个外汇储备
+      en: That trade surplus did not increase our foreign-exchange reserves.
+    open_questions:
+    - Q82
 
 other_sources:
 - name: Second creator (unnamed, NOT Shanghao)

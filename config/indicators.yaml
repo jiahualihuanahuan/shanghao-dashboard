@@ -37,6 +37,7 @@ topics:
   T32: China deflation, PMI & money-supply pulse
   T33: Core-satellite portfolio & weight drift (Not Shanghao)
   T34: US margin debt & deleveraging (ClearValue, Not Shanghao)
+  T35: Managed renminbi & reserve defence (Shanghao)
 
 indicators:
   rates_10y:
@@ -259,6 +260,11 @@ indicators:
     name: US margin debt & deleveraging (ClearValue, Not Shanghao)
     min_hits: 1
     keywords: ["融资余额", "融资债务", "保证金债务", "追加保证金", "强制平仓", "margin debt", "margin call", "\\bFINRA\\b"]
+  cny_reserves:
+    topic: T35
+    name: Managed renminbi & reserve defence (Shanghao)
+    min_hits: 1
+    keywords: ["人民币", "外汇储备", "黄金储备", "CNH", "离岸人民币", "受控"]
 
 # T33 portfolio illustration (Shepherd Capital Markets, Not Shanghao).
 # Initial weights and tolerance bands are percentages from his illustrative example, not personal recommendations.

@@ -45,6 +45,13 @@ REPORTS = {
         ("em_cn_m2_yoy", "BASIC_CURRENCY_SAME", "China M2 YoY % (PBOC, monthly)", "%", 80, 1),
         ("em_cn_m1_yoy", "CURRENCY_SAME", "China M1 YoY % (PBOC, monthly)", "%", 80, 1),
     ],
+    # Managed renminbi & reserve defence tab (T35, Shanghao, daily concept pick 2027-01-02).
+    # Eastmoney labels both columns 亿美元 (USD 100 million). Gold reserves are a market value, so they
+    # change with the gold price as well as with purchases or sales.
+    "RPT_ECONOMY_GOLD_CURRENCY": [
+        ("em_cn_fx_reserves", "FOREX", "China official FX reserves / 中国外汇储备 (PBOC, monthly)", "$100mn", 80, 1),
+        ("em_cn_gold_reserves_usd", "GOLD_RESERVES", "China official gold reserves, market value / 中国黄金储备市值 (PBOC, monthly)", "$100mn", 80, 1),
+    ],
 }
 SERIES = [(sid, lab, unit, st, dec, SOURCE)
           for specs in REPORTS.values() for sid, _f, lab, unit, st, dec in specs]

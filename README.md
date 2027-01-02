@@ -46,6 +46,7 @@ A self-hosted macro dashboard built around the views of the YouTuber Shanghao Ji
 | 35 | China deflation, PMI & money-supply pulse (Shanghao, T32) / 中国通缩、PMI与货币供应脉搏（Shanghao，T32） | [core-china-deflation-pmi-money](docs/core-china-deflation-pmi-money.md) |
 | 36 | Core-satellite portfolios & weight drift: illustrative core vs satellites, performance & drawdown (second creator, not Shanghao; US data) / 核心卫星组合与权重漂移：示例核心与卫星、表现与回撤（非Shanghao；美国数据） | [core-core-satellite](docs/core-core-satellite.md) |
 | 37 | US margin debt & deleveraging: FINRA margin debt, free credit balances & S&P 500 (ClearValue, not Shanghao; US data) / 美国融资余额与去杠杆：FINRA融资余额、自由贷方余额与标普500（ClearValue，非Shanghao；美国数据） | [core-margin-debt](docs/core-margin-debt.md) |
+| 38 | Managed renminbi & reserve defence: USD/CNY, FX reserves & gold reserve value (Shanghao, T35) / 受管理的人民币与储备防守：美元兑人民币、外汇储备与黄金储备市值（Shanghao，T35） | [core-cny-reserves](docs/core-cny-reserves.md) |
 
 ## His thresholds at a glance / 阈值速览
 

@@ -730,6 +730,15 @@ DERIVED = {
             lambda s, _k="cs_concentrated_dd": core_satellite.output(s, _k)),
     "cs_core_only_dd": ("Core-only drawdown / 仅核心回撤", "%", 2, 4, "Yahoo (calculated)", [],
             lambda s, _k="cs_core_only_dd": core_satellite.output(s, _k)),
+    # Managed renminbi & reserve defence tab (T35, Shanghao, daily concept pick 2027-01-02).
+    # Year-over-year % change, matched by calendar month. Reserve values also move with exchange rates
+    # and, for gold, with the gold price; a change is not by itself proof of intervention.
+    "cn_fx_reserves_yoy": ("China FX reserves, 12-month change / 中国外汇储备同比", "%", 2, 80,
+                          "Eastmoney / PBOC (calculated)", ["em_cn_fx_reserves"],
+                          lambda s: yoy_pct_monthly(s.get("em_cn_fx_reserves") or [])),
+    "cn_gold_reserves_yoy": ("China gold reserves market value, 12-month change / 中国黄金储备市值同比", "%", 2, 80,
+                             "Eastmoney / PBOC (calculated)", ["em_cn_gold_reserves_usd"],
+                             lambda s: yoy_pct_monthly(s.get("em_cn_gold_reserves_usd") or [])),
     # US margin debt & deleveraging tab (T34, ClearValue, NOT Shanghao, daily concept pick 2026-12-28).
     # Mapping and calculation settings: config/indicators.yaml (margin_debt).
     "margin_debt_yoy": ("US margin debt, 12-month change / 美国融资余额同比", "%", 2, 100, "FINRA (calculated)", [],
